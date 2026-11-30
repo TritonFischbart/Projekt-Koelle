@@ -742,7 +742,8 @@ main { overflow-x: clip; }
 .btn.small.chosen-no { background: var(--bg); border-color: var(--muted); color: var(--muted); }
 .invite-title-row { display: flex; gap: 8px; }
 .invite-title-row .invite-emoji { width: 56px; flex: none; text-align: center; font-size: 1.3rem; padding: 6px; }
-#i-time { margin-top: 8px; }
+.invite-when-row { display: flex; gap: 8px; }
+.invite-when-row input:not([hidden]) { margin-top: 8px; flex: 1 1 0; min-width: 0; }
 #i-templates .chip-btn { font-size: 0.88rem; }
 
 /* ---------- Einstellungen ---------- */

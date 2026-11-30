@@ -311,8 +311,9 @@ Einkäufe, die schon als Ausgabe eingetragen wurden, haben `expensed: true`.
 
 ### 🙋 Wer hat Bock? (Idee von Lukas/Jana)
 - Auf der Startseite über den Abstimmungen: spontane Aktionen („Ich koche – wer isst mit?“,
-  Film, Bouldern, Kneipe, Sport, Spieleabend oder eigener Text) mit „Jetzt“ oder Uhrzeit
-  heute/morgen und optionaler Notiz. Andere tippen „Bin dabei 👍“ / „Diesmal nicht“
+  Film, Bouldern, Kneipe, Sport, Spieleabend oder eigener Text) mit „Jetzt“, Uhrzeit
+  heute/morgen oder **„📅 Anderer Tag …“** (freies Datum + Uhrzeit, auch Monate/Jahre voraus; Wunsch von Lukas,
+  30. Nov. 2026 – vergangene Zeitpunkte werden abgelehnt; Anzeige „Do, 11.02.2027 11:11“) und optionaler Notiz. Andere tippen „Bin dabei 👍“ / „Diesmal nicht“
   (nochmal tippen = zurücknehmen). **Symbol passt sich beim Tippen an** (`guessInviteEmoji` in
   `invites.js`, Stichwort am Wortanfang, z. B. Pizza 🍕, Kino 🎬, Kölsch 🍻; sonst 🙋) – trägt man
   selbst eins ein, bleibt es (Wunsch von Lukas: freie Wahl erhalten); Feld leeren = wieder automatisch.

@@ -25,7 +25,11 @@ function inviteWhen(at, now = new Date()) {
   const sameDay = d.toDateString() === now.toDateString();
   const tomorrow = new Date(now);
   tomorrow.setDate(tomorrow.getDate() + 1);
-  return sameDay ? `heute ${time}` : d.toDateString() === tomorrow.toDateString() ? `morgen ${time}` : time;
+  if (sameDay) return `heute ${time}`;
+  if (d.toDateString() === tomorrow.toDateString()) return `morgen ${time}`;
+  // Anderer Tag (auch weit in der Zukunft): Datum mit angeben
+  const date = d.toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: d.getFullYear() !== now.getFullYear() ? 'numeric' : undefined });
+  return `${date} ${time}`;
 }
 
 // ---------- Ereignisse ----------
