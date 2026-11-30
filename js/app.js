@@ -2,30 +2,30 @@
 
 // Die Nummer hinter ?v= bei jeder Änderung erhöhen (auch in index.html),
 // damit Handys sofort die neuen Dateien laden statt alter gespeicherter.
-import { PEOPLE, CATEGORIES, CHORES, PUSH_TYPES } from './config.js?v=53';
-import { parseEuro, formatEuro, splitAmount, itemShares, expenseShares, computeBalances, suggestTransfers } from './money.js?v=53';
+import { PEOPLE, CATEGORIES, CHORES, PUSH_TYPES } from './config.js?v=54';
+import { parseEuro, formatEuro, splitAmount, itemShares, expenseShares, computeBalances, suggestTransfers } from './money.js?v=54';
 import {
   mondayOf, addDays, isoWeek, weekKey, weekIndex, planWeek, weeksUntilDue,
   guessAreaIcon, DEFAULT_AREA_ICON, AREA_ICON_CHOICES,
-} from './chores.js?v=53';
-import { fetchEvents, groupByDay, newEventLink, eventResource, eventFormValues } from './calendar.js?v=53';
-import { SHOP_CATEGORIES, guessCategory, parseShoppingInput } from './shopcats.js?v=53';
-import { isAwayForWeek, isAwayOn, upcomingAbsences } from './absences.js?v=53';
-import { compressImage, RECEIPT_OPTIONS } from './images.js?v=53';
-import { INVITE_TEMPLATES, isInviteActive, inviteWhen, guessInviteEmoji, inviteParticipants, isRatingOpen, ratingSummary, bestEvenings } from './invites.js?v=53';
-import { allStations, isStreamUrl, isWebUrl, playlistService } from './radio.js?v=53';
-import { visibleQuickNotes, agoText, QUICK_NOTE_MAX } from './quicknotes.js?v=53';
-import { monthKey, addMonths, initialLastBooked, dueMonths, recurringExpenseId } from './recurring.js?v=53';
-import { monthStats, monthTrend, currentMonth } from './stats.js?v=53';
-import { toPlain, expensesCsv } from './export.js?v=53';
-import { firebaseConfig } from './firebase-config.js?v=53';
-import { weisheitDesTages } from './koelsch.js?v=53';
-import { noteTextHtml, continueList } from './notetext.js?v=53';
-import { loadTips, upcomingTips, tipDay, searchTips, TIP_FILTERS } from './tipps.js?v=53';
-import { guessDateFromText, pollExpired, pollDay } from './polls.js?v=53';
+} from './chores.js?v=54';
+import { fetchEvents, groupByDay, newEventLink, eventResource, eventFormValues } from './calendar.js?v=54';
+import { SHOP_CATEGORIES, guessCategory, parseShoppingInput } from './shopcats.js?v=54';
+import { isAwayForWeek, isAwayOn, upcomingAbsences } from './absences.js?v=54';
+import { compressImage, RECEIPT_OPTIONS } from './images.js?v=54';
+import { INVITE_TEMPLATES, isInviteActive, inviteWhen, guessInviteEmoji, inviteParticipants, isRatingOpen, ratingSummary, bestEvenings } from './invites.js?v=54';
+import { allStations, isStreamUrl, isWebUrl, playlistService } from './radio.js?v=54';
+import { visibleQuickNotes, agoText, QUICK_NOTE_MAX } from './quicknotes.js?v=54';
+import { monthKey, addMonths, initialLastBooked, dueMonths, recurringExpenseId } from './recurring.js?v=54';
+import { monthStats, monthTrend, currentMonth } from './stats.js?v=54';
+import { toPlain, expensesCsv } from './export.js?v=54';
+import { firebaseConfig } from './firebase-config.js?v=54';
+import { weisheitDesTages } from './koelsch.js?v=54';
+import { noteTextHtml, continueList } from './notetext.js?v=54';
+import { loadTips, upcomingTips, tipDay, searchTips, TIP_FILTERS } from './tipps.js?v=54';
+import { guessDateFromText, pollExpired, pollDay } from './polls.js?v=54';
 
 const PERSON_IDS = PEOPLE.map((p) => p.id);
-// Versionsnummer aus der Adresse dieser Datei (app.js?v=53) – zeigt, ob das Handy die neueste Version hat
+// Versionsnummer aus der Adresse dieser Datei (app.js?v=54) – zeigt, ob das Handy die neueste Version hat
 const APP_VERSION = new URL(import.meta.url).searchParams.get('v') ?? '?';
 const $ = (selector) => document.querySelector(selector);
 
@@ -192,9 +192,9 @@ async function start() {
   const configured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('HIER');
   try {
     if (params.has('demo')) {
-      backend = (await import('./demo.js?v=53')).createDemoBackend();
+      backend = (await import('./demo.js?v=54')).createDemoBackend();
     } else if (configured) {
-      backend = (await import('./firebase.js?v=53')).createFirebaseBackend(firebaseConfig);
+      backend = (await import('./firebase.js?v=54')).createFirebaseBackend(firebaseConfig);
     } else {
       showScreen('setup');
       return;
@@ -2834,6 +2834,12 @@ function openInviteForm() {
   $('#i-note').value = '';
   $('#invite-form input[name=iWhen][value=now]').checked = true;
   $('#i-time').hidden = true;
+  $('#i-date').hidden = true;
+  // Datum: frühestens heute, vorausgewählt übermorgen (heute/morgen haben eigene Knöpfe)
+  const later = new Date();
+  later.setDate(later.getDate() + 2);
+  $('#i-date').min = isoDay(new Date());
+  $('#i-date').value = isoDay(later);
   $('#i-error').textContent = '';
   state.inviteKind = 'other';
   state.inviteEmojiChosen = false;
@@ -2859,9 +2865,21 @@ function onSubmitInvite(event) {
   let at = null;
   if (when !== 'now') {
     const [h, m] = ($('#i-time').value || '19:00').split(':').map(Number);
-    const d = new Date();
+    let d = new Date();
     if (when === 'tomorrow') d.setDate(d.getDate() + 1);
+    if (when === 'date') {
+      const [y, mo, day] = ($('#i-date').value || '').split('-').map(Number);
+      if (!y || !mo || !day) {
+        $('#i-error').textContent = 'Bitte ein Datum auswählen.';
+        return;
+      }
+      d = new Date(y, mo - 1, day);
+    }
     d.setHours(h, m, 0, 0);
+    if (when === 'date' && d.getTime() < Date.now()) {
+      $('#i-error').textContent = 'Dieser Zeitpunkt ist schon vorbei – bitte ein späteres Datum wählen.';
+      return;
+    }
     at = d.toISOString();
   }
   // "Kochen" erkennt die App auch am Text, damit Portionen gezählt werden
@@ -3750,7 +3768,11 @@ $('#e-from').addEventListener('change', () => {
 $('#poll-form').addEventListener('submit', onSubmitPoll);
 $('#invite-form').addEventListener('submit', onSubmitInvite);
 $('#invite-form').addEventListener('change', (event) => {
-  if (event.target.name === 'iWhen') $('#i-time').hidden = event.target.value === 'now';
+  if (event.target.name === 'iWhen') {
+    $('#i-time').hidden = event.target.value === 'now';
+    $('#i-date').hidden = event.target.value !== 'date';
+    $('#i-error').textContent = '';
+  }
 });
 // Eigener Text statt Vorlage -> normale Aktion (außer der Text klingt nach Kochen)
 // Das Symbol passt sich beim Tippen an – außer man hat selbst eins eingetragen.

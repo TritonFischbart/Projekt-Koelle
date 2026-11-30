@@ -68,7 +68,8 @@ export function inviteEndsAt(invite, createdMillis) {
 
 export const isInviteActive = (invite, createdMillis, now = Date.now()) => now < inviteEndsAt(invite, createdMillis);
 
-// "jetzt", "heute 19:30", "morgen 18:00", "Sa., 19:30"
+// "jetzt", "heute 19:30", "morgen 18:00", "Sa. 19:30" (diese Woche),
+// "Sa., 14.03. 19:30" (später), "Sa., 14.03.2027 19:30" (anderes Jahr)
 export function inviteWhen(invite, now = new Date()) {
   if (!invite.at) return 'jetzt';
   const at = new Date(invite.at);
@@ -78,7 +79,12 @@ export function inviteWhen(invite, now = new Date()) {
   const diff = Math.round((day - today) / 86400000);
   if (diff === 0) return `heute ${time}`;
   if (diff === 1) return `morgen ${time}`;
-  return `${at.toLocaleDateString('de-DE', { weekday: 'short' })} ${time}`;
+  const weekday = at.toLocaleDateString('de-DE', { weekday: 'short' });
+  if (diff > 1 && diff < 7) return `${weekday} ${time}`;
+  const dd = String(at.getDate()).padStart(2, '0');
+  const mm = String(at.getMonth() + 1).padStart(2, '0');
+  const year = at.getFullYear() !== now.getFullYear() ? at.getFullYear() : '';
+  return `${weekday}, ${dd}.${mm}.${year} ${time}`;
 }
 
 // ---------- Wie war's? (Bewertung für den WG-Abend) ----------
