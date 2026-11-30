@@ -1,7 +1,7 @@
 {
-  "updated": "2026-11-23",
-  "from": "2026-11-23",
-  "to": "2026-12-06",
+  "updated": "2026-11-30",
+  "from": "2026-11-30",
+  "to": "2026-12-13",
   "tips": [
     {
       "emoji": "🎄",
@@ -53,6 +53,21 @@
       ]
     },
     {
+      "emoji": "🎄",
+      "title": "Weihnachtsmarkt Köln-West",
+      "date": "2026-11-19",
+      "dateTo": "2026-12-23",
+      "time": "Sa/So ab 12 Uhr",
+      "place": "Ehemaliges 4711-Gelände, Bickendorf",
+      "text": "Neu in diesem Jahr: Weihnachtsmarkt in Bickendorf",
+      "url": "https://www.koeln.de/?p=187606",
+      "tags": [
+        "weihnachtsmarkt",
+        "markt",
+        "fest"
+      ]
+    },
+    {
       "emoji": "🍷",
       "title": "X-Mas Wintergarten im Herbrand's",
       "date": "2026-11-20",
@@ -71,125 +86,35 @@
       ]
     },
     {
-      "emoji": "🥕",
-      "title": "Wochenmarkt Neptunplatz",
+      "emoji": "🎄",
+      "title": "Max & Moritz Markt am Lenauplatz",
       "date": "2026-11-27",
-      "time": "freitags 7–14 Uhr",
-      "place": "Neptunplatz",
-      "text": "Obst, Gemüse, Käse und mehr – auch am 4.12.",
-      "url": "https://www.stadt-koeln.de/wirtschaft/maerkte/wochenmaerkte/wochenmaerkte-nach-wochentagen",
+      "dateTo": "2026-12-23",
+      "time": "Mo–Do 17–21:30 Uhr, Fr–So 14–21:30 Uhr",
+      "place": "Lenauplatz, Neuehrenfeld",
+      "text": "Weihnachtsmarkt im Veedel",
+      "url": "https://koeln.mitvergnuegen.com/2026/weihnachtsmaerkte/",
       "tags": [
+        "weihnachtsmarkt",
         "markt",
-        "wochenmarkt",
-        "einkaufen",
+        "fest",
         "veedel"
       ]
     },
     {
-      "emoji": "🎸",
-      "title": "AUERBACH – 5 Jahre Jubiläumskonzert",
-      "date": "2026-11-27",
-      "time": "20 Uhr",
-      "place": "Club Bahnhof Ehrenfeld, Bartholomäus-Schink-Str. 65",
-      "text": "Jubiläums-Konzert der Band, Tickets ab 29,50 €",
-      "url": "https://www.mvp.de/koeln/veranstaltungen/auerbach-5-jahre-auerbach-das-jubilaeumskonzert-koeln/",
+      "emoji": "👶",
+      "title": "PhilharmonieVeedel Baby „Funkelzeit“",
+      "date": "2026-12-02",
+      "time": "11 Uhr",
+      "place": "Bürgerzentrum Ehrenfeld, Venloer Str. 429",
+      "text": "Musik für die ganz Kleinen",
+      "url": "https://www.koelner-philharmonie.de/en/events/philharmonieveedel-baby/9532",
       "tags": [
-        "konzert",
-        "band",
-        "live",
-        "rock",
-        "pop"
-      ]
-    },
-    {
-      "emoji": "🤘",
-      "title": "Xaon live",
-      "date": "2026-11-27",
-      "time": "20 Uhr",
-      "place": "Artheater, Ehrenfeldgürtel 127",
-      "text": "Metal-Konzert im Artheater",
-      "url": "https://www.koeln.de/?p=187249",
-      "tags": [
-        "konzert",
-        "band",
-        "live",
-        "metal"
-      ]
-    },
-    {
-      "emoji": "👑",
-      "title": "„Richard II. – Solo eines Königs“",
-      "date": "2026-11-27",
-      "time": "19:30 Uhr",
-      "place": "Theater&Ehrenfeld, Platenstraße 32",
-      "text": "Shakespeare als Ein-Mann-Stück, Tickets 34,90 €",
-      "url": "https://www.koeln.de/events/2026-11-27/",
-      "tags": [
-        "theater",
-        "schauspiel",
-        "shakespeare"
-      ]
-    },
-    {
-      "emoji": "🎤",
-      "title": "DARI – Better Love Tour",
-      "date": "2026-11-28",
-      "time": "19 Uhr",
-      "place": "Club Bahnhof Ehrenfeld, Bartholomäus-Schink-Str. 65",
-      "text": "Pop-Konzert, Tickets ab 33,90 €",
-      "url": "https://www.mvp.de/koeln/veranstaltungen/dari-better-love-tour-2026-club-bahnhof-ehrenfeld-koeln/",
-      "tags": [
-        "konzert",
-        "live",
-        "pop"
-      ]
-    },
-    {
-      "emoji": "🚲",
-      "title": "Gebrauchtradmarkt Ehrenfeld",
-      "date": "2026-11-28",
-      "time": "8–16 Uhr",
-      "place": "Neptunplatz",
-      "text": "Gebrauchte Fahrräder kaufen und verkaufen",
-      "url": "https://www.koeln.de/event/gebrauchtradmarkt-ehrenfeld/2026-11-28/",
-      "tags": [
-        "markt",
-        "fahrrad",
-        "flohmarkt",
-        "trödel"
-      ]
-    },
-    {
-      "emoji": "🛍️",
-      "title": "Großer Flohmarkt bei Tante Astrid",
-      "date": "2026-11-28",
-      "time": "13–17 Uhr",
-      "place": "Tante Astrid e.V., Vogelsanger Str. 282",
-      "text": "Flohmarkt für Erwachsene: Kleidung, Vintage, Bücher, Pflanzen; Eintritt frei",
-      "url": "https://www.koeln.de/event/der-grosse-flohmarkt-in-ehrenfeld-im-tante-astrid-e-v/2026-11-28/",
-      "tags": [
-        "flohmarkt",
-        "trödel",
-        "vintage",
-        "kostenlos",
-        "veedel"
-      ]
-    },
-    {
-      "emoji": "🧸",
-      "title": "Kinder- und Familienflohmarkt",
-      "date": "2026-11-29",
-      "time": "11–14 Uhr",
-      "place": "Tante Astrid e.V., Vogelsanger Str. 282 (Innenhof)",
-      "text": "Baby- und Kindersachen, Spielzeug, Eintritt frei",
-      "url": "https://www.kindaling.de/flohmaerkte/der-grosse-kinderflohmarkt-in-koeln/koeln-ehrenfeld",
-      "tags": [
-        "flohmarkt",
-        "trödel",
         "kinder",
         "familie",
-        "kostenlos",
-        "markt"
+        "konzert",
+        "musik",
+        "veedel"
       ]
     },
     {
@@ -205,6 +130,51 @@
         "band",
         "live",
         "rock"
+      ]
+    },
+    {
+      "emoji": "🎤",
+      "title": "Lelo – Pink Tiles Tour",
+      "date": "2026-12-04",
+      "time": "Uhrzeit siehe Link",
+      "place": "Club Bahnhof Ehrenfeld, Bartholomäus-Schink-Str. 65",
+      "text": "Rap-Konzert im Club Bahnhof Ehrenfeld",
+      "url": "https://www.regioactive.de/location/koeln/club-bahnhof-ehrenfeld-dv7Q0537xs",
+      "tags": [
+        "konzert",
+        "live",
+        "rap",
+        "musik"
+      ]
+    },
+    {
+      "emoji": "🎸",
+      "title": "Dove Ellis live",
+      "date": "2026-12-04",
+      "time": "20 Uhr",
+      "place": "Artheater, Ehrenfeldgürtel 127",
+      "text": "Konzert im Artheater",
+      "url": "https://www.regioactive.de/location/koeln/artheater-rnnNHZKdQn",
+      "tags": [
+        "konzert",
+        "live",
+        "band",
+        "musik"
+      ]
+    },
+    {
+      "emoji": "🥕",
+      "title": "Wochenmarkt Neptunplatz",
+      "date": "2026-12-04",
+      "time": "freitags 7–14 Uhr",
+      "place": "Neptunplatz",
+      "text": "Obst, Gemüse, Käse und mehr – auch am 4.12.",
+      "url": "https://www.stadt-koeln.de/wirtschaft/maerkte/wochenmaerkte/wochenmaerkte-nach-wochentagen",
+      "tags": [
+        "markt",
+        "wochenmarkt",
+        "einkaufen",
+        "veedel"
       ]
     },
     {
@@ -255,6 +225,65 @@
         "live",
         "hiphop",
         "rap"
+      ]
+    },
+    {
+      "emoji": "🎶",
+      "title": "viko & penglord – Aquarium on Tour",
+      "date": "2026-12-08",
+      "time": "20 Uhr (Einlass 19 Uhr)",
+      "place": "Club Bahnhof Ehrenfeld, Bartholomäus-Schink-Str. 65",
+      "text": "Konzert im Club Bahnhof Ehrenfeld",
+      "url": "https://krasserstoff.com/en/events/viko-penglord-aquarium-on-tour-2026-club-bahnhof-ehrenfeld",
+      "tags": [
+        "konzert",
+        "live",
+        "musik"
+      ]
+    },
+    {
+      "emoji": "🚲",
+      "title": "Gebrauchtradmarkt Ehrenfeld",
+      "date": "2026-12-12",
+      "time": "8–16 Uhr",
+      "place": "Neptunplatz",
+      "text": "Gebrauchte Fahrräder kaufen und verkaufen",
+      "url": "https://www.koeln.de/event/gebrauchtradmarkt-ehrenfeld/2026-12-12/",
+      "tags": [
+        "flohmarkt",
+        "markt",
+        "fahrrad",
+        "veedel"
+      ]
+    },
+    {
+      "emoji": "🎤",
+      "title": "wylhem – Tankstellenpoesie 1 Tour",
+      "date": "2026-12-12",
+      "time": "Uhrzeit siehe Link",
+      "place": "Helios37, Heliosstraße 35–37",
+      "text": "Konzert im Helios37",
+      "url": "https://www.regioactive.de/location/koeln/helios37-ljQkms2KR5",
+      "tags": [
+        "konzert",
+        "live",
+        "musik"
+      ]
+    },
+    {
+      "emoji": "🎧",
+      "title": "Tonic Walter – II Tour",
+      "date": "2026-12-13",
+      "time": "20 Uhr",
+      "place": "Helios37, Heliosstraße 35–37",
+      "text": "Electro/Techno live",
+      "url": "https://www.mvp.de/koeln/veranstaltungen/tonic-walter-ii-tour-2026-helios37-koeln/",
+      "tags": [
+        "konzert",
+        "live",
+        "party",
+        "techno",
+        "musik"
       ]
     }
   ]
