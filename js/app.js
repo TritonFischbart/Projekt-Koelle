@@ -2,30 +2,34 @@
 
 // Die Nummer hinter ?v= bei jeder Änderung erhöhen (auch in index.html),
 // damit Handys sofort die neuen Dateien laden statt alter gespeicherter.
-import { PEOPLE, CATEGORIES, CHORES, PUSH_TYPES } from './config.js?v=54';
-import { parseEuro, formatEuro, splitAmount, itemShares, expenseShares, computeBalances, suggestTransfers } from './money.js?v=54';
+import { PEOPLE, CATEGORIES, CHORES, PUSH_TYPES } from './config.js?v=55';
+import { parseEuro, formatEuro, splitAmount, itemShares, expenseShares, computeBalances, suggestTransfers } from './money.js?v=55';
 import {
   mondayOf, addDays, isoWeek, weekKey, weekIndex, planWeek, weeksUntilDue,
   guessAreaIcon, DEFAULT_AREA_ICON, AREA_ICON_CHOICES,
-} from './chores.js?v=54';
-import { fetchEvents, groupByDay, newEventLink, eventResource, eventFormValues } from './calendar.js?v=54';
-import { SHOP_CATEGORIES, guessCategory, parseShoppingInput } from './shopcats.js?v=54';
-import { isAwayForWeek, isAwayOn, upcomingAbsences } from './absences.js?v=54';
-import { compressImage, RECEIPT_OPTIONS } from './images.js?v=54';
-import { INVITE_TEMPLATES, isInviteActive, inviteWhen, guessInviteEmoji, inviteParticipants, isRatingOpen, ratingSummary, bestEvenings } from './invites.js?v=54';
-import { allStations, isStreamUrl, isWebUrl, playlistService } from './radio.js?v=54';
-import { visibleQuickNotes, agoText, QUICK_NOTE_MAX } from './quicknotes.js?v=54';
-import { monthKey, addMonths, initialLastBooked, dueMonths, recurringExpenseId } from './recurring.js?v=54';
-import { monthStats, monthTrend, currentMonth } from './stats.js?v=54';
-import { toPlain, expensesCsv } from './export.js?v=54';
-import { firebaseConfig } from './firebase-config.js?v=54';
-import { weisheitDesTages } from './koelsch.js?v=54';
-import { noteTextHtml, continueList } from './notetext.js?v=54';
-import { loadTips, upcomingTips, tipDay, searchTips, TIP_FILTERS } from './tipps.js?v=54';
-import { guessDateFromText, pollExpired, pollDay } from './polls.js?v=54';
+} from './chores.js?v=55';
+import { fetchEvents, groupByDay, newEventLink, eventResource, eventFormValues } from './calendar.js?v=55';
+import { SHOP_CATEGORIES, guessCategory, parseShoppingInput } from './shopcats.js?v=55';
+import { isAwayForWeek, isAwayOn, upcomingAbsences } from './absences.js?v=55';
+import { compressImage, RECEIPT_OPTIONS } from './images.js?v=55';
+import { INVITE_TEMPLATES, isInviteActive, inviteWhen, guessInviteEmoji, inviteParticipants, isRatingOpen, ratingSummary, bestEvenings } from './invites.js?v=55';
+import { allStations, isStreamUrl, isWebUrl, playlistService } from './radio.js?v=55';
+import { visibleQuickNotes, agoText, QUICK_NOTE_MAX } from './quicknotes.js?v=55';
+import { monthKey, addMonths, initialLastBooked, dueMonths, recurringExpenseId } from './recurring.js?v=55';
+import { monthStats, monthTrend, currentMonth } from './stats.js?v=55';
+import { toPlain, expensesCsv } from './export.js?v=55';
+import { firebaseConfig } from './firebase-config.js?v=55';
+import { weisheitDesTages } from './koelsch.js?v=55';
+import { noteTextHtml, continueList } from './notetext.js?v=55';
+import { loadTips, upcomingTips, tipDay, searchTips, TIP_FILTERS } from './tipps.js?v=55';
+import { guessDateFromText, pollExpired, pollDay } from './polls.js?v=55';
+import { startIcons } from './icons.js?v=55';
+
+// Emojis der Bedienung als gezeichnete Symbole anzeigen (Daten bleiben unverändert)
+startIcons(document.body);
 
 const PERSON_IDS = PEOPLE.map((p) => p.id);
-// Versionsnummer aus der Adresse dieser Datei (app.js?v=54) – zeigt, ob das Handy die neueste Version hat
+// Versionsnummer aus der Adresse dieser Datei (app.js?v=55) – zeigt, ob das Handy die neueste Version hat
 const APP_VERSION = new URL(import.meta.url).searchParams.get('v') ?? '?';
 const $ = (selector) => document.querySelector(selector);
 
@@ -91,7 +95,12 @@ function foldButton(id, label, byDefault = false, cls = '') {
   const folded = isFolded(id, byDefault);
   const chev = '<span class="fold-chev" aria-hidden="true"></span>';
   // Pfeil ans letzte Wort kleben, damit er bei Umbruch nicht allein in der neuen Zeile steht
-  const content = label.includes('<') ? `${label}${chev}` : label.replace(/(\S+)$/, `<span class="nowrap">$1${chev}</span>`);
+  // Vorangestelltes Symbol (z. B. „📅 Nächste Termine“) wird zur Kachel links neben dem Text
+  const [, lead = '', text = label] = /^(\P{L}+?)\s+(.*)$/su.exec(label) ?? [];
+  const head = lead && !lead.includes('<') ? `<span class="h-ic" aria-hidden="true">${lead}</span>` : '';
+  const rest = head ? text : label;
+  const content = rest.includes('<') ? `${rest}${chev}` : rest.replace(/(\S+)$/, `<span class="nowrap">$1${chev}</span>`);
+  if (head) return `<button type="button" class="fold-btn has-ic${cls}" data-action="fold" data-fold="${id}" data-default="${byDefault ? 1 : 0}" aria-expanded="${!folded}">${head}<span class="fold-label">${content}</span></button>`;
   return `<button type="button" class="fold-btn${cls}" data-action="fold" data-fold="${id}" data-default="${byDefault ? 1 : 0}" aria-expanded="${!folded}">${content}</button>`;
 }
 // Karte mit Überschrift zum Einklappen. Zugeklappt steht nur eine kurze Zusammenfassung da.
@@ -192,9 +201,9 @@ async function start() {
   const configured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('HIER');
   try {
     if (params.has('demo')) {
-      backend = (await import('./demo.js?v=54')).createDemoBackend();
+      backend = (await import('./demo.js?v=55')).createDemoBackend();
     } else if (configured) {
-      backend = (await import('./firebase.js?v=54')).createFirebaseBackend(firebaseConfig);
+      backend = (await import('./firebase.js?v=55')).createFirebaseBackend(firebaseConfig);
     } else {
       showScreen('setup');
       return;
@@ -730,7 +739,7 @@ function expenseRow(e, readonly) {
   const inner = `
     <span class="entry-icon" aria-hidden="true">${c.icon}</span>
     <span class="entry-main">
-      <span class="entry-title">${e.recurringId ? '🔁 ' : ''}${esc(e.description)}${e.receipts ? ' <span class="receipt-flag" title="mit Kassenbon">🧾</span>' : ''}</span>
+      <span class="entry-title">${e.recurringId ? '🔁 ' : ''}<span class="free">${esc(e.description)}</span>${e.receipts ? ' <span class="receipt-flag" title="mit Kassenbon">🧾</span>' : ''}</span>
       <span class="entry-sub">${esc(personName(e.paidBy))} hat bezahlt · ${esc(forWhom(e.splitAmong ?? []))}${e.items ? ' (nach Posten)' : e.shares ? ' (ungleich)' : ''} · ${formatDate(e.date)}</span>
     </span>
     <span class="entry-right">
@@ -2919,7 +2928,7 @@ function pollsCard() {
     const voted = PERSON_IDS.filter((id) => votes[id] != null).length;
     return `
       <div class="poll${p.closed ? ' closed' : ''}">
-        <p class="poll-question">${esc(p.question)}${p.closed
+        <p class="poll-question"><span class="free">${esc(p.question)}</span>${p.closed
           ? (p.until ? ` <span class="poll-date">📅 ${pollDay(p.until)}</span>` : '')
           : ` <button type="button" class="poll-date${p.until ? '' : ' empty'}" data-action="poll-date" data-id="${esc(p.id)}" aria-label="${p.until ? `Datum ${pollDay(p.until)} ändern` : 'Datum festlegen'}">📅 ${p.until ? pollDay(p.until) : 'Wann?'}</button>`}</p>
         <div class="poll-options">${p.options.map((opt, i) => `

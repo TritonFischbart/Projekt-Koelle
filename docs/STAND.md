@@ -1,6 +1,6 @@
 # 📋 Stand & Aufgaben – Projekt Kölle
 
-Stand: **30. Nov. 2026** (Version 54). Diese Datei sammelt alles Offene an einem Ort.
+Stand: **10. Dez. 2026** (Version 55). Diese Datei sammelt alles Offene an einem Ort.
 Künftige Sitzungen: hier nachsehen, erledigte Punkte abhaken, Neues ergänzen.
 Ausführliche Details zu jeder Funktion stehen in `CLAUDE.md`.
 
@@ -8,6 +8,7 @@ Ausführliche Details zu jeder Funktion stehen in `CLAUDE.md`.
 
 | Wann | Was |
 |---|---|
+| 10.12. | 🎨 **Neues Kölle-Design**: eigene Schriften, gezeichnete Symbole statt Emojis, schwebende Leiste, Strahlenkranz-Muster – angelehnt an die Kreidezeit, aber eigenständig. Inhalte unverändert. |
 | 30.11. | 🙋 **Wer hat Bock?**: neben „Jetzt / Heute / Morgen“ gibt es „📅 Anderer Tag …“ mit freier Datums- und Uhrzeitwahl (auch fürs nächste Jahr). |
 | 26.11. | 🗑️ **Müllabfuhr 2027 (#14)**: 26 × 🔵 Papiertonne und 26 × 🟡 Gelbe Tonne als ganztägige Termine im Google-Kalender „Projekt Kölle“ (aus dem AWB-Abfuhrkalender). Erscheinen in der App und morgens als Push. |
 | 26.11. | 📅 **Termine eintragen (#11)**: Jana und Jul haben es erfolgreich getestet → Issue geschlossen. |
