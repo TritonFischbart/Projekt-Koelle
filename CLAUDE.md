@@ -95,6 +95,8 @@ früheren Gesprächen besprochen und entschieden wurde.
 | `.github/workflows/deploy-functions.yml` | Stellt `functions/` bei Firebase bereit (braucht Secret `FIREBASE_SERVICE_ACCOUNT`) |
 | `firebase.json`, `.firebaserc` | Firebase-Projekt-Einstellungen für die Bereitstellung |
 | `js/demo.js` | Demo-Backend mit Beispieldaten (`?demo`) |
+| `js/icons.js` | Gezeichnete Symbole (Lucide, ISC) statt Emojis: `icon()`, `pic()`, `startIcons()` – ersetzt Emojis in der Anzeige automatisch |
+| `fonts/` | Schriften Archivo (Überschriften) und DM Sans (Text), selbst gehostet, OFL-Lizenz |
 | `manifest.webmanifest`, `icons/` | App-Symbol (Ehrenfelder Wappen in Rot-Weiß) für den Home-Bildschirm |
 | `ANLEITUNG.md` | Einrichtungs-Anleitung für Lukas (Firebase, Pages, Kalender) |
 | `tools/chatgpt-kontrolle.mjs`, `.mcp.json`, `.claude/settings.json` | ChatGPT-Gegenprüfung (Tool `ask_chatgpt`, siehe unten) – gehört nicht zur Website |
@@ -166,6 +168,18 @@ Einkäufe, die schon als Ausgabe eingetragen wurden, haben `expensed: true`.
   rote Kopfzeile, weißer Hintergrund, rotes Logo). Anfangs war es grün – Lukas wollte
   ausdrücklich **kein Grün mehr im Design**. Wer Geld bekommt/schuldet, zeigen Text und
   Vorzeichen (+ / −), nicht die Farbe. (Lukas' Personenfarbe ist weiterhin grün.)
+- **Kölle-Design (seit 10. Dez. 2026, Wunsch von Lukas):** an der Boulder-App „Kreidezeit“ orientiert, aber bewusst
+  **eigenständig** (Lukas: man soll nicht denken, es sei dieselbe App in Rot statt Grün). Unterschiede zur Kreidezeit:
+  Schriften **Archivo** (breit, kräftig) + **DM Sans** statt Bricolage/Figtree; klare Ecken (Karten 20 px, Knöpfe/Chips
+  eckig-rund) statt „Kiesel“-Formen und Pillen; **schwebende Leiste** unten (auch auf dem iPad, keine Seitenleiste);
+  **Strahlenkranz** aus dem Wappen als Muster (`--rays`) in Kopfzeile, Kontostand, ＋-Knopf, Anmeldung; Symbole vor
+  Überschriften als rote Kacheln (`.h-ic`). Übernommen: große Tippflächen, Großbuchstaben-Etiketten, weiche Übergänge,
+  Drück-Effekt, Fenster mit Griff oben.
+- **Keine Emojis in der Bedienung** (Wunsch von Lukas): `startIcons()` in `js/icons.js` ersetzt per MutationObserver jedes
+  bekannte Emoji im sichtbaren Text durch eine Zeichnung (Liste `EMOJI` → Lucide-Name). Gespeicherte Daten bleiben
+  unverändert (auch Kategorie-/Bereichs-/Aktions-Emojis, Push-Texte). Frei getippter Text (`FREE_TEXT`: Notizen, Zettel,
+  Fragen, Termine, Beschreibungen – oder Klasse `free`) bleibt, wie er eingegeben wurde. In `<option>` fällt das Emoji weg.
+  Neue Emojis im Code: in `EMOJI` ergänzen (Name muss in lucide-static existieren; Pfad in `PATHS` nachtragen).
 - **Hell/Dunkel wechselt automatisch** mit der Einstellung des Handys – das ist ausdrücklich
   gewünscht (kurz war es „immer hell“, Lukas wollte den automatischen Wechsel zurück).
 - Lukas wollte **keine Putz-Statistik** („wer wie oft geputzt hat“) – klingt blöd. Nicht wieder einbauen.
