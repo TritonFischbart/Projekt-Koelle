@@ -430,8 +430,10 @@ Einkäufe, die schon als Ausgabe eingetragen wurden, haben `expensed: true`.
   „Google Kalender öffnen“ bleibt als Ausweg. **25. Nov. 2026: Lukas hat die Google-Einstellungen gemacht und den Test auf seinem Gerät abgehakt
   (Termin eintragen + löschen); Jana und Jul sind informiert.** Abhakliste für Lukas: Artifact „Kölle Kalender-Einrichtung“.
   **10. Dez. 2026: „Access blocked … Error 403: access_denied“** bei der Google-Anmeldung = Zustimmungsbildschirm steht
-  auf „Testen“ und das Konto ist kein Testnutzer. Lösung nur in der Google Cloud Console (Google Auth Platform →
-  Zielgruppe → „App veröffentlichen“), nicht im Code – der Bereich `calendar.events` wird für „Termin eintragen“ gebraucht.
+  auf „Testen“ (Google hatte es offenbar zurückgestellt; Jul fehlt auf der Testnutzer-Liste). „App veröffentlichen“ war
+  ausgegraut, weil auf „Branding“ die Entwickler-Kontaktadresse fehlte; außerdem Startseite + Datenschutz-Link
+  (`datenschutz.html`) eintragen. Lösung nur in der Google Cloud Console, nicht im Code. Fehlermeldungen beim
+  Termin-Speichern zeigen seit Version 60 den technischen Grund in Klammern (für Screenshots) – der Bereich `calendar.events` wird für „Termin eintragen“ gebraucht.
   Startseite zeigt nur die nächsten 3 Tage mit Terminen.
 - **Termin antippen** (Kalender und Startseite) öffnet ein Fenster in der App mit Zeit, Ort
   (Link zu Google Maps), Beschreibung (HTML von Google → Text, Links antippbar) und
