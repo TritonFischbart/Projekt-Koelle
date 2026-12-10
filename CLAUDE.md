@@ -87,6 +87,8 @@ früheren Gesprächen besprochen und entschieden wurde.
 | `js/koelsch.js` | Geheimnis: Kölsche Weisheit des Tages (Tipp auf „Projekt Kölle“) |
 | `js/places.js` | Orte: Google-Maps-Route (`mapsRouteUrl`), Orte in der Wohnung erkennen (`isHomePlace`, kein Link) |
 | `js/radio.js` | WG-Radio: feste Sender (`DEFAULT_STATIONS`), Prüfung eigener Stream-/Playlist-Links |
+| `js/sheets.js` | Bedienung wie in Apple-Apps: Fenster nach unten wegwischen (`enableSheetSwipe`, `closeSheet`), eigene Nachfrage (`askConfirm` statt `confirm()`), lange drücken = Menü (`enableLongPress`, `openActionMenu`) |
+| `js/reminders.js` | „Ab und zu“: Haushalts-Erinnerungen alle X Monate (fällig?, Text „in 3 Wochen“, Vorlagen, Symbol) |
 | `js/quicknotes.js` | „Kurz notiert“: welche Zettel sichtbar sind (7 Tage), „vor 5 Min.“ |
 | `js/firebase.js` | Firebase-Anbindung (Backend), inkl. Push ein/aus |
 | `firebase-messaging-sw.js` | Service Worker: zeigt Push-Nachrichten, wenn die App zu ist (Firebase-Werte doppelt eingetragen) |
@@ -129,7 +131,7 @@ früheren Gesprächen besprochen und entschieden wurde.
 
 | Sammlung | Inhalt |
 |---|---|
-| `members/{jana,julian,lukas}` | Wer welcher Person zugeordnet ist (`uid`, `email`) – beim ersten Login „Wer bist du?“ |
+| `members/{jana,julian,lukas}` | Wer welcher Person zugeordnet ist (`uid`, `email`) – beim ersten Login „Wer bist du?“; optional `paypal` (PayPal.me-Name) |
 | `expenses` | Ausgaben: `description, amountCents, paidBy, splitAmong[], category, date, settlementId`, optional `shares {person: cent}`, `items [{name, cents, for[]}]` und `receipts` (Anzahl Kassenbon-Fotos) |
 | `payments` | Abgehakte Überweisungen: `from, to, amountCents, date, settlementId` |
 | `settlements` | Abrechnungen („Alles ausgeglichen“): `expenseCount, totalCents, createdAt` |
@@ -137,7 +139,8 @@ früheren Gesprächen besprochen und entschieden wurde.
 | `settings/putzplan` | In der App bearbeitete Putzbereiche (`areas[]`: `id, name, icon, details, every`) |
 | `settings/kalender` | `calendarId`, `apiKey` |
 | `shopping` | Einkaufsliste: `name, category, addedBy, doneBy, doneAt` |
-| `favorites/{name}` | Wie oft etwas gekauft wurde + gemerkte Kategorie (Schnellauswahl) |
+| `favorites/{name}` | Wie oft etwas gekauft wurde + gemerkte Kategorie (Schnellauswahl), `boughtAt`/`boughtBy` = zuletzt besorgt (`set` überschreibt – Felder immer mitgeben!) |
+| `reminders` | „Ab und zu“: `name, every (Monate 1/2/3/6/12), lastDone ("2026-12-10" oder null), lastBy, createdBy, updatedBy` |
 | `recurring` | Daueraufträge: `description, amountCents, paidBy, splitAmong, category, dayOfMonth (1–28), lastBooked ("2026-11")` |
 | `notes` | Schwarzes Brett: `title, text, pinned, order, createdBy, updatedBy` (ID wird in der App erzeugt) |
 | `noteImages` | Bilder zu Notizen: `noteId, data` (JPEG als Data-URL, max. ~0,9 MB), `width, height` |
@@ -159,6 +162,32 @@ Ausgaben aus Daueraufträgen haben die feste ID `rec_{auftrag}_{monat}` und das 
 Einkäufe, die schon als Ausgabe eingetragen wurden, haben `expensed: true`.
 
 ## Funktionen und Entscheidungen
+
+### 🍏 Bedienung wie in Apple-Apps (Wunsch von Lukas, 10. Dez. 2026 – „professioneller“)
+- **Nachfragen** sind eigene Fenster von unten (`askConfirm` in `js/sheets.js`, `#confirm-dialog`) statt `confirm()`
+  („tritonfischbart.github.io sagt …“). Nie wieder `confirm()`/`alert()` verwenden. Muss danach ein Google-Fenster aufgehen
+  (Termin löschen), die Aktion als `onYes` übergeben – läuft direkt beim Tippen.
+- **Fenster von unten** (`.sheet`) lassen sich nach unten wegwischen (am Griff oder wenn ganz oben gescrollt; nicht auf dem
+  iPad, dort sind sie mittig) und gleiten beim Schließen per ✕/Danebentippen nach unten (`closeSheet`).
+- **Scroll-Stelle** merkt sich jeder Bereich; nochmal auf den offenen Bereich unten tippen = sanft nach oben.
+- **Große Überschrift** je Bereich (`#page-title`, `PAGE_TITLES`; Start/Einstellungen haben eigene); weggescrollt steht der
+  Name klein in der Kopfzeile statt „Projekt Kölle“ (`updateTopbarTitle`).
+- **Rote Zahl am App-Symbol** (`updateAppBadge`, ab iOS 16.4 mit erlaubten Mitteilungen): offene Putzaufgabe + fehlende
+  Stimmen/Antworten/Bewertungen. Wird nur aktualisiert, wenn die App offen ist (der Service Worker setzt sie nicht).
+- **Lange drücken = Menü** (`data-menu` am Element, `showItemMenu` in `app.js`): Ausgaben (Bearbeiten, Nochmal eintragen,
+  Löschen), Einkauf (Besorgt, Kategorie, Löschen), Kurz notiert (Bearbeiten, Kopieren, Löschen). Nicht bei Notizen im
+  Schwarzen Brett – dort heißt lange drücken „verschieben“. Zeilen zur Seite wischen wurde bewusst nicht gebaut (kollidiert
+  mit dem Wischen zwischen den Bereichen).
+- **Ladeansicht:** graue Platzhalter (`body.syncing`, `.skeleton`), bis die wichtigsten Daten da sind (max. 4 s).
+- **Startseite anpassen** (unten auf der Startseite, Panel `start-cards`): Karten ein-/ausblenden und sortieren, pro Gerät
+  (`localStorage` `koelle.startCards`, `START_CARDS`).
+- **PayPal-Link** (wie Splitwise): unter ⚙️ → Konto trägt jeder seinen PayPal.me-Namen ein (`members.paypal`); wer schuldet,
+  sieht bei „So gleicht ihr aus“ den Knopf „PayPal“ mit eingetragenem Betrag. „Überwiesen ✓“ muss man danach weiter selbst tippen.
+- **🔁 Ab und zu** (Putzplan, wie Flatastic/Todoist): Rauchmelder testen, Heizung entlüften … alle 1/2/3/6/12 Monate,
+  „Erledigt ✓“ (mit Rückgängig), antippen = bearbeiten/löschen. Fällige machen den roten Punkt an „Putzplan“. Keine Push-Nachricht
+  (wäre eine neue Art – nur mit Lukas' Okay).
+- **„Zuletzt besorgt“** (Einkauf): Beim Tippen steht unter dem Feld „Eier – zuletzt besorgt vor 4 Tagen von Jana“ bzw.
+  „steht schon auf der Liste“. Abhaken merkt `boughtAt`/`boughtBy` in `favorites`.
 
 ### 📍 Orte und Uhrzeiten bei Terminen (Wunsch von Lukas, 10. Dez. 2026)
 - Überall, wo es um Termine geht, gibt es einen Ort mit **Route in Google Maps** (`placeLink` in `app.js`, Link

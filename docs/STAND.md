@@ -1,6 +1,6 @@
 # 📋 Stand & Aufgaben – Projekt Kölle
 
-Stand: **10. Dez. 2026** (Version 63). Diese Datei sammelt alles Offene an einem Ort.
+Stand: **10. Dez. 2026** (Version 64). Diese Datei sammelt alles Offene an einem Ort.
 Künftige Sitzungen: hier nachsehen, erledigte Punkte abhaken, Neues ergänzen.
 Ausführliche Details zu jeder Funktion stehen in `CLAUDE.md`.
 
@@ -8,6 +8,7 @@ Ausführliche Details zu jeder Funktion stehen in `CLAUDE.md`.
 
 | Wann | Was |
 |---|---|
+| 10.12. | 🍏 **Professioneller wie Apple-Apps** (Version 64): eigene Nachfrage-Fenster, Fenster nach unten wegwischen, Scroll-Stelle merken, große Überschriften, rote Zahl am App-Symbol, lange drücken = Menü, Lade-Platzhalter, Startseite anpassen, PayPal-Link, 🔁 „Ab und zu“-Erinnerungen, „zuletzt besorgt“ beim Einkauf. |
 | 10.12. | 👋 **Intro schlichter**: Namen-Kreise „J J L – Jana · Jul · Lukas“ entfernt – nur noch Begrüßung mit deinem Namen und Datum (Version 63). |
 | 10.12. | 👋 **Intro neu**: Schriftzug KÖLLE, Köln zeichnet sich als Linie (Leuchtturm, Colonius, Dom, Brücke), Begrüßung + eure WG – statt nur Logo. |
 | 10.12. | 📍 **Orte mit Route und Uhrzeiten**: „Wer hat Bock?“ und Abstimmungen haben Ort (Route in Google Maps) und Uhrzeit, auch nachträglich bearbeitbar; Kalender-Termine „Hin navigieren“; Wochentipps-Orte antippbar. |
@@ -25,6 +26,9 @@ Ausführliche Details zu jeder Funktion stehen in `CLAUDE.md`.
 
 ## 🧪 Offen – braucht Lukas (bzw. Jana/Jul)
 
+0. **Neu (Version 64) ausprobieren:** Fenster nach unten wegwischen, lange auf eine Ausgabe/Einkauf drücken,
+   ⚙️ → Konto → PayPal-Link eintragen, Putzplan → „Ab und zu“ füllen. Rote Zahl am App-Symbol erscheint nur in
+   der Home-Bildschirm-App mit erlaubten Mitteilungen.
 1. **Auf dem Handy ausprobieren** (gebaut, aber noch nicht im echten Betrieb getestet):
    Radio (inkl. Schlaf-Timer, Sperrbildschirm), Kassenbon-Fotos (#13), Kurz notiert / Ich geh einkaufen /
    Wie war's? (#15). Wenn alles klappt → Bescheid sagen, dann werden die Issues geschlossen.
@@ -50,9 +54,8 @@ Ausführliche Details zu jeder Funktion stehen in `CLAUDE.md`.
    statt sofort Neues zu bauen. Die App hat gerade viele frische Funktionen.
 2. **Müllabfuhr am Vorabend melden** (#14): Push „Morgen kommt die Biotonne“ um 19 Uhr –
    wäre eine neue Push-Art, braucht Lukas' Okay.
-3. **Startseite entschlacken**: Sie ist inzwischen lang (Termine, Konto, Einkauf, Aufgabe, Kurz notiert,
-   Bock, Abstimmungen, Wer ist weg, Wochentipps). Idee: selbst wählen, welche Karten man sieht.
-4. **Gemeinsamer Vorrat / „Haben wir noch…?“** – Einkaufsliste merkt sich, was oft gekauft wird; man könnte
+3. ~~Startseite entschlacken~~ – erledigt 10.12. („Startseite anpassen“).
+4. **Gemeinsamer Vorrat / „Haben wir noch…?“** (erster Schritt erledigt 10.12.: „zuletzt besorgt“ beim Tippen) – Einkaufsliste merkt sich, was oft gekauft wird; man könnte
    daraus Erinnerungen machen („Klopapier wurde vor 3 Wochen gekauft“). Nur als Idee.
 5. **Jahresrückblick** im Dezember (Ausgaben, beste WG-Abende, meistgekaufte Sachen) – passt zu Silvester.
 
