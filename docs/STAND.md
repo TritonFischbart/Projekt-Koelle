@@ -1,6 +1,6 @@
 # 📋 Stand & Aufgaben – Projekt Kölle
 
-Stand: **10. Dez. 2026** (Version 58). Diese Datei sammelt alles Offene an einem Ort.
+Stand: **10. Dez. 2026** (Version 59). Diese Datei sammelt alles Offene an einem Ort.
 Künftige Sitzungen: hier nachsehen, erledigte Punkte abhaken, Neues ergänzen.
 Ausführliche Details zu jeder Funktion stehen in `CLAUDE.md`.
 
