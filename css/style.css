@@ -2,12 +2,12 @@
 @font-face {
   font-family: "Archivo"; font-style: normal; font-display: swap;
   font-weight: 100 900; font-stretch: 62% 125%;
-  src: url("../fonts/archivo.woff2?v=55") format("woff2-variations"), url("../fonts/archivo.woff2?v=55") format("woff2");
+  src: url("../fonts/archivo.woff2?v=56") format("woff2-variations"), url("../fonts/archivo.woff2?v=56") format("woff2");
 }
 @font-face {
   font-family: "DM Sans"; font-style: normal; font-display: swap;
   font-weight: 100 1000;
-  src: url("../fonts/dm-sans.woff2?v=55") format("woff2-variations"), url("../fonts/dm-sans.woff2?v=55") format("woff2");
+  src: url("../fonts/dm-sans.woff2?v=56") format("woff2-variations"), url("../fonts/dm-sans.woff2?v=56") format("woff2");
 }
 
 /* ---------- Farben & Grundwerte ---------- */
@@ -1249,3 +1249,50 @@ body.radio-on .fab { bottom: calc(var(--tabbar-h) + 84px + env(safe-area-inset-b
 .card-head h2:has(> .ic:first-child) { display: flex; align-items: center; }
 .settings-title { display: flex; align-items: center; }
 .sheet :focus-visible { outline-width: 2px; }
+
+/* ---------- Intro beim Öffnen (Dez. 2026) ----------
+   Roter Strahlenkranz dreht sich langsam, das Wappen „stempelt“ sich ein, die Begrüßung
+   kommt Wort für Wort, dann zieht das Intro wie ein Vorhang nach oben weg. */
+.intro {
+  position: fixed; inset: 0; z-index: 1000; overflow: hidden;
+  display: grid; place-items: center;
+  background: var(--brand); color: #fff;
+  -webkit-user-select: none; user-select: none; cursor: pointer;
+  transition: transform 0.6s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.6s ease;
+}
+.intro[hidden] { display: none; }
+.intro.is-out { transform: translateY(-100%); }
+.intro-rays {
+  position: absolute; left: 50%; top: 42%; width: 260vmax; height: 260vmax; margin: -130vmax 0 0 -130vmax;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.16) 0deg 6deg, transparent 6deg 12deg);
+  -webkit-mask: radial-gradient(closest-side, #000 8%, rgba(0, 0, 0, 0.35) 40%, transparent 70%);
+  mask: radial-gradient(closest-side, #000 8%, rgba(0, 0, 0, 0.35) 40%, transparent 70%);
+  animation: intro-rays 6s linear both, intro-fade 0.8s ease both;
+}
+.intro-stage { position: relative; display: grid; justify-items: center; gap: 18px; padding: 24px; text-align: center; margin-top: -6vh; }
+.intro-logo {
+  width: min(42vw, 180px); height: auto; border-radius: 22%;
+  box-shadow: 0 0 0 6px #fff, 0 24px 50px -18px rgba(60, 0, 6, 0.75);
+  animation: intro-stamp 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 0.1s both;
+}
+.intro-hello {
+  margin: 10px 0 0; font-family: var(--font-display); font-stretch: 120%; font-weight: 900;
+  font-size: clamp(2rem, 10vw, 3.2rem); line-height: 1.02; letter-spacing: -0.01em; text-wrap: balance;
+}
+.intro-hello span { display: inline-block; animation: intro-up 0.5s var(--ease) 0.45s both; }
+#intro-name { display: block; animation: none; }
+.intro.has-name #intro-name { animation: intro-up 0.5s var(--ease) 0.6s both; }
+.intro-sub {
+  margin: 0; font-family: var(--font-display); font-stretch: 112%; font-weight: 700;
+  font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.85;
+  animation: intro-up 0.5s var(--ease) 0.7s both;
+}
+@keyframes intro-rays { from { transform: rotate(-8deg) scale(0.9); } to { transform: rotate(14deg) scale(1); } }
+@keyframes intro-fade { from { opacity: 0; } }
+@keyframes intro-stamp { from { opacity: 0; transform: scale(1.6) rotate(-6deg); } to { opacity: 1; transform: none; } }
+@keyframes intro-up { from { opacity: 0; transform: translateY(18px); } }
+@media (prefers-reduced-motion: reduce) {
+  .intro-rays, .intro-logo, .intro-hello span, .intro-sub { animation: none; }
+  .intro { transition: opacity 0.3s ease; }
+  .intro.is-out { transform: none; opacity: 0; }
+}
