@@ -2,37 +2,37 @@
 
 // Die Nummer hinter ?v= bei jeder Änderung erhöhen (auch in index.html),
 // damit Handys sofort die neuen Dateien laden statt alter gespeicherter.
-import { PEOPLE, CATEGORIES, CHORES, PUSH_TYPES } from './config.js?v=64';
-import { parseEuro, formatEuro, splitAmount, itemShares, expenseShares, computeBalances, suggestTransfers } from './money.js?v=64';
+import { PEOPLE, CATEGORIES, CHORES, PUSH_TYPES } from './config.js?v=65';
+import { parseEuro, formatEuro, splitAmount, itemShares, expenseShares, computeBalances, suggestTransfers } from './money.js?v=65';
 import {
   mondayOf, addDays, isoWeek, weekKey, weekIndex, planWeek, weeksUntilDue,
   guessAreaIcon, DEFAULT_AREA_ICON, AREA_ICON_CHOICES,
-} from './chores.js?v=64';
-import { fetchEvents, groupByDay, newEventLink, eventResource, eventFormValues } from './calendar.js?v=64';
-import { SHOP_CATEGORIES, guessCategory, parseShoppingInput } from './shopcats.js?v=64';
-import { isAwayForWeek, isAwayOn, upcomingAbsences } from './absences.js?v=64';
-import { compressImage, RECEIPT_OPTIONS } from './images.js?v=64';
-import { isHomePlace, mapsRouteUrl, mapsSearchUrl } from './places.js?v=64';
-import { INVITE_TEMPLATES, isInviteActive, inviteWhen, guessInviteEmoji, inviteParticipants, isRatingOpen, ratingSummary, bestEvenings } from './invites.js?v=64';
-import { allStations, isStreamUrl, isWebUrl, playlistService } from './radio.js?v=64';
-import { visibleQuickNotes, agoText, QUICK_NOTE_MAX } from './quicknotes.js?v=64';
-import { monthKey, addMonths, initialLastBooked, dueMonths, recurringExpenseId } from './recurring.js?v=64';
-import { monthStats, monthTrend, currentMonth } from './stats.js?v=64';
-import { toPlain, expensesCsv } from './export.js?v=64';
-import { firebaseConfig } from './firebase-config.js?v=64';
-import { weisheitDesTages } from './koelsch.js?v=64';
-import { noteTextHtml, continueList } from './notetext.js?v=64';
-import { loadTips, upcomingTips, tipDay, searchTips, TIP_FILTERS } from './tipps.js?v=64';
-import { guessDateFromText, pollExpired, pollDay } from './polls.js?v=64';
-import { startIcons, icon } from './icons.js?v=64';
-import { REMINDER_EVERY, REMINDER_TEMPLATES, isDue, dueText, sortReminders, reminderIcon } from './reminders.js?v=64';
-import { askConfirm, closeSheet, enableSheetSwipe, enableLongPress, openActionMenu } from './sheets.js?v=64';
+} from './chores.js?v=65';
+import { fetchEvents, groupByDay, newEventLink, eventResource, eventFormValues } from './calendar.js?v=65';
+import { SHOP_CATEGORIES, guessCategory, parseShoppingInput } from './shopcats.js?v=65';
+import { isAwayForWeek, isAwayOn, upcomingAbsences } from './absences.js?v=65';
+import { compressImage, RECEIPT_OPTIONS } from './images.js?v=65';
+import { isHomePlace, mapsRouteUrl, mapsSearchUrl } from './places.js?v=65';
+import { INVITE_TEMPLATES, isInviteActive, inviteWhen, guessInviteEmoji, inviteParticipants, isRatingOpen, ratingSummary, bestEvenings } from './invites.js?v=65';
+import { allStations, isStreamUrl, isWebUrl, playlistService } from './radio.js?v=65';
+import { visibleQuickNotes, agoText, QUICK_NOTE_MAX } from './quicknotes.js?v=65';
+import { monthKey, addMonths, initialLastBooked, dueMonths, recurringExpenseId } from './recurring.js?v=65';
+import { monthStats, monthTrend, currentMonth } from './stats.js?v=65';
+import { toPlain, expensesCsv } from './export.js?v=65';
+import { firebaseConfig } from './firebase-config.js?v=65';
+import { weisheitDesTages } from './koelsch.js?v=65';
+import { noteTextHtml, continueList } from './notetext.js?v=65';
+import { loadTips, upcomingTips, tipDay, searchTips, TIP_FILTERS } from './tipps.js?v=65';
+import { guessDateFromText, pollExpired, pollDay } from './polls.js?v=65';
+import { startIcons, icon } from './icons.js?v=65';
+import { REMINDER_EVERY, REMINDER_TEMPLATES, isDue, dueText, sortReminders, reminderIcon } from './reminders.js?v=65';
+import { askConfirm, closeSheet, enableSheetSwipe, enableLongPress, openActionMenu } from './sheets.js?v=65';
 
 // Emojis der Bedienung als gezeichnete Symbole anzeigen (Daten bleiben unverändert)
 startIcons(document.body);
 
 const PERSON_IDS = PEOPLE.map((p) => p.id);
-// Versionsnummer aus der Adresse dieser Datei (app.js?v=64) – zeigt, ob das Handy die neueste Version hat
+// Versionsnummer aus der Adresse dieser Datei (app.js?v=65) – zeigt, ob das Handy die neueste Version hat
 const APP_VERSION = new URL(import.meta.url).searchParams.get('v') ?? '?';
 const $ = (selector) => document.querySelector(selector);
 
@@ -206,9 +206,9 @@ async function start() {
   const configured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('HIER');
   try {
     if (params.has('demo')) {
-      backend = (await import('./demo.js?v=64')).createDemoBackend();
+      backend = (await import('./demo.js?v=65')).createDemoBackend();
     } else if (configured) {
-      backend = (await import('./firebase.js?v=64')).createFirebaseBackend(firebaseConfig);
+      backend = (await import('./firebase.js?v=65')).createFirebaseBackend(firebaseConfig);
     } else {
       showScreen('setup');
       window.koelleIntro?.ready(null);
@@ -394,6 +394,10 @@ function updateTopbarTitle() {
   topbar.classList.toggle('show-title', show);
 }
 window.addEventListener('scroll', updateTopbarTitle, { passive: true });
+// Höhe der Kopfzeile für klebende Überschriften (Monate bei Ausgaben, Tage im Kalender)
+new ResizeObserver(() => {
+  document.documentElement.style.setProperty('--topbar-h', `${$('.topbar').offsetHeight}px`);
+}).observe($('.topbar'));
 
 // Jeder Bereich merkt sich, wie weit man gescrollt hat (wie in Apple-Apps)
 const tabScroll = {};
@@ -853,7 +857,7 @@ function expenseRow(e, readonly) {
     <span class="entry-icon" aria-hidden="true">${c.icon}</span>
     <span class="entry-main">
       <span class="entry-title">${e.recurringId ? '🔁 ' : ''}<span class="free">${esc(e.description)}</span>${e.receipts ? ' <span class="receipt-flag" title="mit Kassenbon">🧾</span>' : ''}</span>
-      <span class="entry-sub">${esc(personName(e.paidBy))} hat bezahlt · ${esc(forWhom(e.splitAmong ?? []))}${e.items ? ' (nach Posten)' : e.shares ? ' (ungleich)' : ''} · ${formatDate(e.date)}</span>
+      <span class="entry-sub">${esc(personName(e.paidBy))} hat bezahlt · ${esc(forWhom(e.splitAmong ?? []))}${e.items ? ' (nach Posten)' : e.shares ? ' (ungleich)' : ''} · ${friendlyDate(e.date)}</span>
     </span>
     <span class="entry-right">
       <span class="amount">${formatEuro(e.amountCents)}</span>
@@ -872,7 +876,7 @@ function paymentRow(p, readonly) {
       <span class="entry-icon" aria-hidden="true">💸</span>
       <span class="entry-main">
         <span class="entry-title">${esc(personName(p.from))} → ${esc(personName(p.to))}</span>
-        <span class="entry-sub">Überweisung · ${formatDate(p.date)}</span>
+        <span class="entry-sub">Überweisung · ${friendlyDate(p.date)}</span>
       </span>
       <span class="entry-right">
         <span class="amount">${formatEuro(p.amountCents)}</span>
@@ -881,10 +885,39 @@ function paymentRow(p, readonly) {
     </div></li>`;
 }
 
+// Einträge nach Monat gruppiert (wie in Wallet): Überschrift mit Monatssumme bleibt beim Scrollen oben stehen.
 function entryList(expenses, payments, readonly) {
-  return `<ul class="entries">${sortedEntries(expenses, payments)
-    .map(({ type, item }) => (type === 'expense' ? expenseRow(item, readonly) : paymentRow(item, readonly)))
-    .join('')}</ul>`;
+  const entries = sortedEntries(expenses, payments);
+  const sums = {};
+  entries.forEach(({ type, item }) => {
+    const key = (item.date ?? '').slice(0, 7);
+    if (type === 'expense') sums[key] = (sums[key] ?? 0) + (item.amountCents ?? 0);
+  });
+  let last = null;
+  return `<ul class="entries">${entries.map(({ type, item }) => {
+    const key = (item.date ?? '').slice(0, 7);
+    let head = '';
+    if (key !== last) {
+      last = key;
+      const [y, m] = key.split('-').map(Number);
+      const label = y ? new Date(y, m - 1, 1).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' }) : 'Ohne Datum';
+      head = `<li class="entries-month${readonly ? '' : ' sticky'}"><span>${label}</span>${sums[key] ? `<span>${formatEuro(sums[key])}</span>` : ''}</li>`;
+    }
+    return head + (type === 'expense' ? expenseRow(item, readonly) : paymentRow(item, readonly));
+  }).join('')}</ul>`;
+}
+
+// „Heute“, „Gestern“, „Mo, 7. Dez.“ (letzte Woche) – sonst „7. Dez.“ (wie in Apple-Apps)
+function friendlyDate(iso) {
+  if (!iso) return '';
+  const today = todayISO();
+  if (iso === today) return 'Heute';
+  const [y, m, d] = iso.split('-').map(Number);
+  const day = new Date(y, m - 1, d);
+  const diff = Math.round((new Date(`${today}T00:00`) - day) / 86400000);
+  if (diff === 1) return 'Gestern';
+  if (diff > 1 && diff < 7) return day.toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' });
+  return formatDate(iso);
 }
 
 function entriesCard(expenses, payments) {
@@ -984,14 +1017,14 @@ function choreDoneThisWeek(docId) {
   const c = weekChores(thisMonday()).find((x) => x.docId === docId);
   if (!c) return;
   saveChore(c, { doneBy: state.me, doneAt: backend.now() });
-  toast(`${c.chore.name} erledigt – danke! 💪`);
+  toast(`${c.chore.name} erledigt – danke! 💪`, false, () => saveChore(c, { doneBy: null, doneAt: null }));
 }
 
 function choreDone(docId) {
   const c = findChore(docId);
   if (!c) return;
   saveChore(c, { doneBy: state.me, doneAt: backend.now() });
-  toast(`${c.chore.name} erledigt – danke! 💪`);
+  toast(`${c.chore.name} erledigt – danke! 💪`, false, () => saveChore(c, { doneBy: null, doneAt: null }));
 }
 
 function choreUndo(docId) {
@@ -1330,7 +1363,7 @@ function renderEinkauf() {
   $('#shop-list').innerHTML = `
     ${tripCard()}
     <section class="card">
-      <div class="card-head"><h2>Fehlt noch</h2><button class="link-btn" data-action="shoporder-open">↕️ Reihenfolge</button></div>
+      <div class="card-head"><h2>Fehlt noch</h2><span class="card-head-actions"><button class="link-btn" data-action="shop-share">Teilen</button><button class="link-btn" data-action="shoporder-open">↕️ Reihenfolge</button></span></div>
       ${openList}
     </section>
     ${doneCard}`;
@@ -1598,6 +1631,25 @@ function updateShopLast() {
 function shopDelete(id) {
   const item = state.shopping.find((i) => i.id === id);
   if (item) removeWithUndo(`„${item.name}“ gelöscht`, [{ col: 'shopping', doc: item }]);
+}
+
+// Einkaufsliste als Text teilen (z. B. per WhatsApp), in Supermarkt-Reihenfolge – wie bei Bring!
+async function shareShopping() {
+  const open = state.shopping.filter((i) => !i.doneBy);
+  if (!open.length) { toast('Die Liste ist leer.'); return; }
+  const lines = shopCategories().flatMap((cat) => open
+    .filter((i) => shopCategoryOf(i) === cat.id)
+    .map((i) => `• ${i.amount ? `${i.amount} ` : ''}${i.name}`));
+  const text = `Einkaufsliste WG Kölle:\n${lines.join('\n')}`;
+  if (navigator.share) {
+    try {
+      await navigator.share({ text });
+      return;
+    } catch (err) {
+      if (err?.name === 'AbortError') return; // selbst abgebrochen
+    }
+  }
+  copyToClipboard(text, 'Liste kopiert ✓ – jetzt z. B. in WhatsApp einfügen');
 }
 
 function shopClear() {
@@ -2363,10 +2415,10 @@ async function copyNote(id) {
   if (note) copyToClipboard(note.text);
 }
 
-async function copyToClipboard(text) {
+async function copyToClipboard(text, done = 'Kopiert ✓') {
   try {
     await navigator.clipboard.writeText(text);
-    toast('Kopiert ✓');
+    toast(done);
   } catch {
     toast('Kopieren hat nicht geklappt – Text bitte markieren.', true);
   }
@@ -3512,6 +3564,7 @@ function openExpenseForm(expense, opts = {}) {
   const amountCents = expense?.amountCents ?? prefill.amountCents;
   $('#f-amount').value = amountCents != null ? (amountCents / 100).toFixed(2).replace('.', ',') : '';
   $('#f-desc').value = expense?.description ?? prefill.description ?? '';
+  $('#f-desc-list').innerHTML = recentDescriptions().map((e) => `<option value="${esc(e.description)}"></option>`).join('');
   $('#f-date').value = expense?.date ?? todayISO();
   $('#f-date-row').hidden = recurring;
   $('#f-day-row').hidden = !recurring;
@@ -3565,6 +3618,35 @@ function openExpenseForm(expense, opts = {}) {
   $('#expense-dialog').showModal();
   if (byItems && opts.items) $('#f-items input[data-field=price]')?.focus();
   else if (!expense) $('#f-amount').focus();
+}
+
+// Frühere Beschreibungen als Vorschlag (neueste zuerst, jede nur einmal) – wie bei Splitwise
+function recentDescriptions() {
+  const seen = new Set();
+  return [...state.expenses]
+    .filter((e) => !e.recurringId && e.description)
+    .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))
+    .filter((e) => {
+      const key = e.description.trim().toLowerCase();
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .slice(0, 40);
+}
+
+// Vorschlag gewählt → Kategorie und „Für wen?“ wie beim letzten Mal
+function applyDescriptionSuggestion() {
+  if (state.editingId || state.formMode !== 'expense') return;
+  const text = $('#f-desc').value.trim().toLowerCase();
+  const match = text && recentDescriptions().find((e) => e.description.trim().toLowerCase() === text);
+  if (!match) return;
+  const form = $('#expense-form');
+  const cat = form.querySelector(`input[name=category][value="${CSS.escape(match.category ?? '')}"]`);
+  if (cat) cat.checked = true;
+  if (match.splitAmong?.length) {
+    form.querySelectorAll('input[name=split]').forEach((box) => { box.checked = match.splitAmong.includes(box.value); });
+  }  updateSplitHint();
 }
 
 // Betrag eines Postens: leer oder 0 = 0 Cent, ungültig = null
@@ -3913,6 +3995,7 @@ function onClick(event) {
     case 'panel-open': openPanel(el.dataset.panel); break;
     case 'quicknote-new': openQuickForm(); break;
     case 'paypal-open': openPaypalForm(); break;
+    case 'shop-share': shareShopping(); break;
     case 'reminder-new': openReminderForm(); break;
     case 'reminder-edit': openReminderForm(state.reminders.find((r) => r.id === el.dataset.id)); break;
     case 'reminder-done': reminderDone(el.dataset.id); break;
@@ -4234,6 +4317,7 @@ $('#shop-form').addEventListener('submit', onSubmitShopping);
 $('#paypal-form').addEventListener('submit', onSubmitPaypal);
 $('#reminder-form').addEventListener('submit', onSubmitReminder);
 $('#shop-input').addEventListener('input', updateShopLast);
+$('#f-desc').addEventListener('input', applyDescriptionSuggestion);
 $('#rm-name').addEventListener('input', reminderTemplateEvery);
 // Tippen neben ein Formular schließt es.
 document.querySelectorAll('dialog').forEach((dialog) => dialog.addEventListener('click', (event) => {
