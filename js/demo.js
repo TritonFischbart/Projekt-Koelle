@@ -1,8 +1,8 @@
 // Demo-Modus (Adresse mit ?demo am Ende): Beispieldaten nur im Browser,
 // damit man die Seite ohne Firebase ausprobieren kann. Nichts wird gespeichert.
 
-import { weekKey } from './chores.js?v=63';
-import { normalizeEvent } from './calendar.js?v=63';
+import { weekKey } from './chores.js?v=64';
+import { normalizeEvent } from './calendar.js?v=64';
 
 // Gezeichneter Beispiel-Kassenbon
 function demoReceipt() {
@@ -118,10 +118,10 @@ export function createDemoBackend() {
     favorites: [
       { id: 'milch', name: 'Milch', count: 6, lastUsed: created(2) },
       { id: 'klopapier', name: 'Klopapier', count: 4, lastUsed: created(3) },
-      { id: 'eier', name: 'Eier', count: 3, lastUsed: created(5) },
+      { id: 'eier', name: 'Eier', count: 3, lastUsed: created(5), boughtAt: created(4), boughtBy: 'jana' },
       { id: 'brot', name: 'Brot', count: 3, lastUsed: created(6) },
       { id: 'sp%C3%BClmittel', name: 'Spülmittel', count: 2, lastUsed: created(9) },
-      { id: 'kaffee', name: 'Kaffee', count: 2, lastUsed: created(12) },
+      { id: 'kaffee', name: 'Kaffee', count: 2, lastUsed: created(12), boughtAt: created(11), boughtBy: 'julian' },
     ],
     shopping: [
       { id: 'i1', name: 'Milch', addedBy: 'jana', createdAt: created(2), doneBy: null, doneAt: null },
@@ -138,6 +138,13 @@ export function createDemoBackend() {
   store.quickNotes = [
     { id: 'q1', text: 'Paket für Jul liegt im Flur 📦', createdBy: 'jana', createdAt: new Date(Date.now() - 40 * 60000) },
     { id: 'q2', text: 'Bin bis Sonntag bei meinen Eltern – Pflanzen bitte gießen 🌱', createdBy: 'julian', createdAt: created(2) },
+  ];
+  // „Ab und zu“: eine fällige, eine bald, eine erledigt
+  const daysAgoIso = (n) => { const d = new Date(Date.now() - n * 86400000); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  store.reminders = [
+    { id: 'rm1', name: 'Rauchmelder testen', every: 12, lastDone: daysAgoIso(380), lastBy: 'lukas', createdBy: 'lukas', createdAt: created(30) },
+    { id: 'rm2', name: 'Duschkopf entkalken', every: 3, lastDone: daysAgoIso(80), lastBy: 'jana', createdBy: 'jana', createdAt: created(30) },
+    { id: 'rm3', name: 'Heizung entlüften', every: 12, lastDone: daysAgoIso(40), lastBy: 'julian', createdBy: 'julian', createdAt: created(30) },
   ];
   const hoursAgo = (h) => new Date(Date.now() - h * 3600000);
   store.invites.push(

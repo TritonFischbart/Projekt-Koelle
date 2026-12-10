@@ -8,11 +8,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Kölle">
   <title>Projekt Kölle</title>
-  <link rel="icon" href="icons/icon.svg?v=63" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=63">
-  <link rel="manifest" href="manifest.webmanifest?v=63">
-  <link rel="stylesheet" href="css/style.css?v=63">
-  <script type="module" src="js/app.js?v=63"></script>
+  <link rel="icon" href="icons/icon.svg?v=64" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=64">
+  <link rel="manifest" href="manifest.webmanifest?v=64">
+  <link rel="stylesheet" href="css/style.css?v=64">
+  <script type="module" src="js/app.js?v=64"></script>
 </head>
 <body>
   <!-- Intro beim Öffnen: Schriftzug KÖLLE, die Stadt zeichnet sich als Linie, Begrüßung auf Kölsch, eure WG
@@ -86,7 +86,7 @@
   <!-- Firebase ist noch nicht eingerichtet -->
   <div id="screen-setup" class="screen center" hidden>
     <div class="welcome">
-      <img src="icons/icon.svg?v=63" alt="" class="logo">
+      <img src="icons/icon.svg?v=64" alt="" class="logo">
       <h1>Projekt Kölle</h1>
       <p id="setup-text">Fast geschafft! Die Verbindung zur gemeinsamen Datenbank (Firebase) ist noch nicht eingerichtet. Wie das geht, steht in der Datei <strong>ANLEITUNG.md</strong>.</p>
       <a class="btn primary" href="?demo">Demo ansehen</a>
@@ -96,7 +96,7 @@
   <!-- Anmelden -->
   <div id="screen-login" class="screen center" hidden>
     <div class="welcome">
-      <img src="icons/icon.svg?v=63" alt="" class="logo">
+      <img src="icons/icon.svg?v=64" alt="" class="logo">
       <h1>Projekt Kölle</h1>
       <p>Die WG-Seite von Jana, Jul und Lukas.</p>
       <button class="btn primary" data-action="login">Mit Google anmelden</button>
@@ -129,7 +129,8 @@
       <span class="pull-text visually-hidden">Zum Aktualisieren ziehen</span>
     </div>
     <header class="topbar">
-      <button type="button" class="brand" data-action="koelsch" aria-label="Projekt Kölle – Kölsche Weisheit des Tages"><img src="icons/icon.svg?v=63" alt=""> Projekt Kölle</button>
+      <button type="button" class="brand" data-action="koelsch" aria-label="Projekt Kölle – Kölsche Weisheit des Tages"><img src="icons/icon.svg?v=64" alt=""> Projekt Kölle</button>
+      <span class="topbar-title" id="topbar-title" aria-hidden="true"></span>
       <span class="topbar-actions">
         <button class="icon-btn settings-btn" id="radio-btn" data-action="radio-open" aria-label="WG-Radio">📻</button>
         <button class="icon-btn settings-btn" data-action="tab" data-tab="settings" aria-label="Einstellungen">⚙️</button>
@@ -140,6 +141,13 @@
     <div id="offline-banner" class="demo-banner offline" hidden>📴 Du bist offline – deine Änderungen werden gespeichert, sobald du wieder Netz hast.</div>
 
     <main>
+      <div class="skeleton" aria-hidden="true">
+        <div class="sk-line sk-title"></div><div class="sk-line sk-sub"></div>
+        <div class="sk-card"><div class="sk-line"></div><div class="sk-line"></div><div class="sk-line sk-short"></div></div>
+        <div class="sk-card"><div class="sk-line"></div><div class="sk-line sk-short"></div></div>
+        <div class="sk-card"><div class="sk-line"></div><div class="sk-line"></div></div>
+      </div>
+      <h1 id="page-title" class="settings-title page-title" hidden></h1>
       <section id="tab-start" class="tab"></section>
 
       <section id="tab-ausgaben" class="tab" hidden></section>
@@ -149,6 +157,7 @@
           <input id="shop-input" maxlength="60" placeholder="Was fehlt? z. B. Milch, Eier" enterkeyhint="done" aria-label="Was fehlt?">
           <button type="submit" class="btn primary">Dazu</button>
         </form>
+        <p id="shop-last" class="shop-last" aria-live="polite" hidden></p>
         <div id="shop-quick"></div>
         <div id="shop-list" class="stack"></div>
       </section>
@@ -654,6 +663,71 @@
         <button type="button" class="icon-btn" data-action="close-form" aria-label="Schließen">✕</button>
       </div>
       <div id="panel-body" class="panel-body"></div>
+    </div>
+  </dialog>
+
+  <dialog id="reminder-dialog" class="sheet">
+    <form id="reminder-form" class="sheet-form" novalidate>
+      <div class="sheet-head">
+        <h2 id="rm-title">Ab und zu</h2>
+        <button type="button" class="icon-btn" data-action="close-form" aria-label="Schließen">✕</button>
+      </div>
+      <label class="field">
+        <span class="label">Was?</span>
+        <input id="rm-name" maxlength="50" autocomplete="off" list="rm-suggestions" placeholder="z. B. Rauchmelder testen">
+        <datalist id="rm-suggestions"></datalist>
+      </label>
+      <label class="field">
+        <span class="label">Wie oft?</span>
+        <select id="rm-every"></select>
+      </label>
+      <label class="field">
+        <span class="label">Zuletzt erledigt (optional)</span>
+        <input type="date" id="rm-last">
+        <span class="hint">Leer lassen, wenn du es nicht weißt – dann ist es gleich dran.</span>
+      </label>
+      <p class="error" id="rm-error" role="alert"></p>
+      <div class="form-actions">
+        <button type="button" class="btn danger" id="rm-delete" data-action="reminder-delete">Löschen</button>
+        <button type="submit" class="btn primary">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="paypal-dialog" class="sheet">
+    <form id="paypal-form" class="sheet-form" novalidate>
+      <div class="sheet-head">
+        <h2>PayPal-Link</h2>
+        <button type="button" class="icon-btn" data-action="close-form" aria-label="Schließen">✕</button>
+      </div>
+      <label class="field">
+        <span class="label">Dein PayPal.me-Name</span>
+        <input id="pp-name" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="z. B. lukasmueller">
+        <span class="hint">Steht in deinem PayPal-Link hinter „paypal.me/“. Wer dir Geld schuldet, sieht dann „Mit PayPal zahlen“ – der Betrag ist schon eingetragen. Leer lassen = kein Link.</span>
+      </label>
+      <p class="error" id="pp-error" role="alert"></p>
+      <div class="form-actions">
+        <button type="submit" class="btn primary">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="menu-dialog" class="sheet menu-sheet" aria-labelledby="menu-title">
+    <div class="sheet-form">
+      <h2 class="menu-title free" id="menu-title"></h2>
+      <div class="menu-list"></div>
+      <button type="button" class="btn outline" data-action="close-form">Abbrechen</button>
+    </div>
+  </dialog>
+
+  <dialog id="confirm-dialog" class="sheet confirm-sheet" aria-labelledby="confirm-title">
+    <div class="sheet-form">
+      <h2 class="confirm-title" id="confirm-title" hidden></h2>
+      <p class="confirm-text free"></p>
+      <div class="confirm-actions">
+        <button type="button" class="btn outline" data-confirm="cancel">Abbrechen</button>
+        <button type="button" class="btn primary" data-confirm="ok">Ja</button>
+      </div>
     </div>
   </dialog>
 

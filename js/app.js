@@ -2,35 +2,37 @@
 
 // Die Nummer hinter ?v= bei jeder Änderung erhöhen (auch in index.html),
 // damit Handys sofort die neuen Dateien laden statt alter gespeicherter.
-import { PEOPLE, CATEGORIES, CHORES, PUSH_TYPES } from './config.js?v=63';
-import { parseEuro, formatEuro, splitAmount, itemShares, expenseShares, computeBalances, suggestTransfers } from './money.js?v=63';
+import { PEOPLE, CATEGORIES, CHORES, PUSH_TYPES } from './config.js?v=64';
+import { parseEuro, formatEuro, splitAmount, itemShares, expenseShares, computeBalances, suggestTransfers } from './money.js?v=64';
 import {
   mondayOf, addDays, isoWeek, weekKey, weekIndex, planWeek, weeksUntilDue,
   guessAreaIcon, DEFAULT_AREA_ICON, AREA_ICON_CHOICES,
-} from './chores.js?v=63';
-import { fetchEvents, groupByDay, newEventLink, eventResource, eventFormValues } from './calendar.js?v=63';
-import { SHOP_CATEGORIES, guessCategory, parseShoppingInput } from './shopcats.js?v=63';
-import { isAwayForWeek, isAwayOn, upcomingAbsences } from './absences.js?v=63';
-import { compressImage, RECEIPT_OPTIONS } from './images.js?v=63';
-import { isHomePlace, mapsRouteUrl, mapsSearchUrl } from './places.js?v=63';
-import { INVITE_TEMPLATES, isInviteActive, inviteWhen, guessInviteEmoji, inviteParticipants, isRatingOpen, ratingSummary, bestEvenings } from './invites.js?v=63';
-import { allStations, isStreamUrl, isWebUrl, playlistService } from './radio.js?v=63';
-import { visibleQuickNotes, agoText, QUICK_NOTE_MAX } from './quicknotes.js?v=63';
-import { monthKey, addMonths, initialLastBooked, dueMonths, recurringExpenseId } from './recurring.js?v=63';
-import { monthStats, monthTrend, currentMonth } from './stats.js?v=63';
-import { toPlain, expensesCsv } from './export.js?v=63';
-import { firebaseConfig } from './firebase-config.js?v=63';
-import { weisheitDesTages } from './koelsch.js?v=63';
-import { noteTextHtml, continueList } from './notetext.js?v=63';
-import { loadTips, upcomingTips, tipDay, searchTips, TIP_FILTERS } from './tipps.js?v=63';
-import { guessDateFromText, pollExpired, pollDay } from './polls.js?v=63';
-import { startIcons } from './icons.js?v=63';
+} from './chores.js?v=64';
+import { fetchEvents, groupByDay, newEventLink, eventResource, eventFormValues } from './calendar.js?v=64';
+import { SHOP_CATEGORIES, guessCategory, parseShoppingInput } from './shopcats.js?v=64';
+import { isAwayForWeek, isAwayOn, upcomingAbsences } from './absences.js?v=64';
+import { compressImage, RECEIPT_OPTIONS } from './images.js?v=64';
+import { isHomePlace, mapsRouteUrl, mapsSearchUrl } from './places.js?v=64';
+import { INVITE_TEMPLATES, isInviteActive, inviteWhen, guessInviteEmoji, inviteParticipants, isRatingOpen, ratingSummary, bestEvenings } from './invites.js?v=64';
+import { allStations, isStreamUrl, isWebUrl, playlistService } from './radio.js?v=64';
+import { visibleQuickNotes, agoText, QUICK_NOTE_MAX } from './quicknotes.js?v=64';
+import { monthKey, addMonths, initialLastBooked, dueMonths, recurringExpenseId } from './recurring.js?v=64';
+import { monthStats, monthTrend, currentMonth } from './stats.js?v=64';
+import { toPlain, expensesCsv } from './export.js?v=64';
+import { firebaseConfig } from './firebase-config.js?v=64';
+import { weisheitDesTages } from './koelsch.js?v=64';
+import { noteTextHtml, continueList } from './notetext.js?v=64';
+import { loadTips, upcomingTips, tipDay, searchTips, TIP_FILTERS } from './tipps.js?v=64';
+import { guessDateFromText, pollExpired, pollDay } from './polls.js?v=64';
+import { startIcons, icon } from './icons.js?v=64';
+import { REMINDER_EVERY, REMINDER_TEMPLATES, isDue, dueText, sortReminders, reminderIcon } from './reminders.js?v=64';
+import { askConfirm, closeSheet, enableSheetSwipe, enableLongPress, openActionMenu } from './sheets.js?v=64';
 
 // Emojis der Bedienung als gezeichnete Symbole anzeigen (Daten bleiben unverändert)
 startIcons(document.body);
 
 const PERSON_IDS = PEOPLE.map((p) => p.id);
-// Versionsnummer aus der Adresse dieser Datei (app.js?v=63) – zeigt, ob das Handy die neueste Version hat
+// Versionsnummer aus der Adresse dieser Datei (app.js?v=64) – zeigt, ob das Handy die neueste Version hat
 const APP_VERSION = new URL(import.meta.url).searchParams.get('v') ?? '?';
 const $ = (selector) => document.querySelector(selector);
 
@@ -66,6 +68,7 @@ const state = {
   absences: [],
   trips: [],
   quickNotes: [],
+  reminders: [],
   radioSettings: null,
   receiptCache: {},
   formReceipts: [],
@@ -203,9 +206,9 @@ async function start() {
   const configured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('HIER');
   try {
     if (params.has('demo')) {
-      backend = (await import('./demo.js?v=63')).createDemoBackend();
+      backend = (await import('./demo.js?v=64')).createDemoBackend();
     } else if (configured) {
-      backend = (await import('./firebase.js?v=63')).createFirebaseBackend(firebaseConfig);
+      backend = (await import('./firebase.js?v=64')).createFirebaseBackend(firebaseConfig);
     } else {
       showScreen('setup');
       window.koelleIntro?.ready(null);
@@ -249,6 +252,7 @@ function handleUser(user) {
     renderAll();
   });
   listen('polls', (docs) => { state.polls = docs; renderAll(); });
+  listen('reminders', (docs) => { state.reminders = docs; renderAll(); });
   listen('invites', (docs) => { state.invites = docs; renderAll(); });
   listen('pushSettings', (docs) => { state.pushSettings = Object.fromEntries(docs.map((d) => [d.id, d])); renderAll(); });
   listen('payments', (docs) => { state.payments = docs; renderAll(); });
@@ -275,13 +279,35 @@ function handleUser(user) {
   listen('favorites', (docs) => { state.favorites = docs; renderAll(); });
 }
 
+// Bis die wichtigsten Daten das erste Mal da sind, zeigt die App graue Platzhalter
+// (sonst stünde kurz „Nichts auf der Liste“). Spätestens nach 4 Sekunden geht es so weiter.
+const SYNC_WAIT = ['expenses', 'shopping', 'chores', 'polls', 'invites', 'quickNotes', 'settings'];
+let syncPending = new Set();
+let syncTimer = null;
+function syncDone(name) {
+  if (!syncPending.delete(name) || syncPending.size) return;
+  clearTimeout(syncTimer);
+  document.body.classList.remove('syncing');
+}
+
 function listen(name, callback) {
-  unsubscribers.push(backend.watch(name, callback, showError));
+  if (SYNC_WAIT.includes(name)) {
+    if (!syncPending.size) {
+      document.body.classList.add('syncing');
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => { syncPending.clear(); document.body.classList.remove('syncing'); }, 4000);
+    }
+    syncPending.add(name);
+  }
+  const fail = (err) => { syncDone(name); showError(err); };
+  unsubscribers.push(backend.watch(name, (docs) => { callback(docs); syncDone(name); }, fail));
 }
 
 function stopListeners() {
   unsubscribers.forEach((unsubscribe) => unsubscribe());
   unsubscribers = [];
+  syncPending.clear();
+  document.body.classList.remove('syncing');
 }
 
 // Entscheidet, welcher Bildschirm gezeigt wird, sobald die Mitglieder geladen sind.
@@ -336,8 +362,8 @@ async function doLogin() {
   }
 }
 
-function claim(id) {
-  if (!confirm(`Bist du ${personName(id)}? Das lässt sich später nicht einfach ändern.`)) return;
+async function claim(id) {
+  if (!await askConfirm(`Bist du ${personName(id)}? Das lässt sich später nicht einfach ändern.`, { ok: `Ja, ich bin ${personName(id)}` })) return;
   backend.set('members', id, {
     uid: state.user.uid,
     email: state.user.email ?? '',
@@ -352,7 +378,37 @@ function renderHeader() {
 }
 
 // direction: 1 = von rechts hereinschieben (nach links gewischt), -1 = von links
+const PAGE_TITLES = {
+  ausgaben: { icon: '💶', text: 'Ausgaben' },
+  einkauf: { icon: '🛒', text: 'Einkauf' },
+  putzplan: { icon: '🧹', text: 'Putzplan' },
+  infos: { icon: '📌', text: 'Infos' },
+};
+
+// Ist die große Überschrift weggescrollt, steht der Name des Bereichs klein in der Kopfzeile.
+function updateTopbarTitle() {
+  const big = state.tab === 'settings' ? $('#tab-settings .settings-title') : $('#page-title');
+  const topbar = $('.topbar');
+  const show = Boolean($('#topbar-title').textContent) && big && !big.hidden
+    && big.getBoundingClientRect().bottom < topbar.getBoundingClientRect().bottom;
+  topbar.classList.toggle('show-title', show);
+}
+window.addEventListener('scroll', updateTopbarTitle, { passive: true });
+
+// Jeder Bereich merkt sich, wie weit man gescrollt hat (wie in Apple-Apps)
+const tabScroll = {};
+
 function switchTab(tab, direction = 0) {
+  const barOf = (t) => (t === 'kalender' ? 'start' : t);
+  if (tab === state.tab && !direction && tabScroll.ready) {
+    // Nochmal auf den Knopf des offenen Bereichs tippen = sanft nach oben
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    return;
+  }
+  if (tabScroll.ready) tabScroll[state.tab] = window.scrollY;
+  tabScroll.ready = true;
+  // Start-Knopf aus dem Kalender heraus: zurück zur Übersicht, aber oben
+  const restore = barOf(tab) === barOf(state.tab) ? 0 : (tabScroll[tab] ?? 0);
   state.tab = tab;
   document.querySelectorAll('.tab').forEach((section) => { section.hidden = section.id !== `tab-${tab}`; });
   if (direction) {
@@ -367,9 +423,16 @@ function switchTab(tab, direction = 0) {
     else b.removeAttribute('aria-current');
   });
   $('.fab').hidden = tab !== 'ausgaben';
+  // Große Überschrift oben (wie in Apple-Apps); Start und Einstellungen haben ihre eigene
+  const title = PAGE_TITLES[tab];
+  $('#page-title').hidden = !title;
+  $('#page-title').textContent = title ? `${title.icon} ${title.text}` : '';
+  $('#topbar-title').textContent = title?.text ?? (tab === 'settings' ? 'Einstellungen' : '');
+  updateTopbarTitle();
   if (tab !== 'putzplan') state.choreWeekOffset = 0;
   if (['kalender', 'start'].includes(tab) && Date.now() - state.calendar.loadedAt > 60000) loadEvents();
-  window.scrollTo(0, 0);
+  window.scrollTo(0, restore);
+  updateTopbarTitle();
 }
 
 function renderAll() {
@@ -385,13 +448,23 @@ function renderAll() {
   renderRadio();
   const open = myOpenChores().length;
   const tabButton = document.querySelector('.tabbar [data-tab=putzplan]');
-  tabButton.classList.toggle('has-badge', open > 0);
+  tabButton.classList.toggle('has-badge', open > 0 || dueReminders().length > 0);
   // Punkt an "Start", solange eine Abstimmung auf deine Stimme wartet
   // Punkt an "Start": Abstimmung oder Aktion wartet auf deine Antwort
-  document.querySelector('.tabbar [data-tab=start]').classList.toggle('has-badge',
-    openPolls().some((p) => p.votes?.[state.me] == null)
-    || activeInvites().some((i) => i.createdBy !== state.me && !i.responses?.[state.me])
-    || ratableInvites().some((i) => !i.ratings?.[state.me]));
+  const waiting = openPolls().filter((p) => p.votes?.[state.me] == null).length
+    + activeInvites().filter((i) => i.createdBy !== state.me && !i.responses?.[state.me]).length
+    + ratableInvites().filter((i) => !i.ratings?.[state.me]).length;
+  document.querySelector('.tabbar [data-tab=start]').classList.toggle('has-badge', waiting > 0);
+  updateAppBadge(open + waiting);
+}
+
+// Rote Zahl am App-Symbol (Home-Bildschirm, ab iOS 16.4 mit erlaubten Mitteilungen):
+// wie viel gerade auf dich wartet – Putzaufgabe, Abstimmungen, Antworten, Bewertungen.
+let lastBadge = null;
+function updateAppBadge(count) {
+  if (count === lastBadge || !('setAppBadge' in navigator)) return;
+  lastBadge = count;
+  (count > 0 ? navigator.setAppBadge(count) : navigator.clearAppBadge()).catch(() => {});
 }
 
 // ---------- Wischen zwischen den Bereichen ----------
@@ -551,6 +624,7 @@ const PANELS = {
   'note-new': () => ({ title: '＋ Neue Notiz', body: noteNewBody() }),
   'note-sort': () => ({ title: '↕️ Notizen sortieren', body: noteSortBody() }),
   best: () => ({ title: '🏆 Beste WG-Abende', body: bestEveningsBody() }),
+  'start-cards': () => ({ title: '↕️ Startseite anpassen', body: startCardsBody() }),
   receipts: () => ({
     title: '🧾 Kassenbons',
     body: `<div class="note-thumbs">${(state.receiptCache[state.receiptPanel] ?? []).map((r, i) => `
@@ -602,6 +676,35 @@ function balancesCard(balances) {
   return `<section class="card"><h2>Kontostände</h2><ul class="rows">${rows}</ul></section>`;
 }
 
+// ---------- PayPal-Link (wie Splitwise/Tricount): Betrag schon eingetragen ----------
+const paypalName = (person) => state.members[person]?.paypal ?? '';
+const paypalUrl = (name, cents) => `https://www.paypal.com/paypalme/${encodeURIComponent(name)}/${(cents / 100).toFixed(2)}EUR`;
+
+// „paypal.me/name“, ganze Adresse oder nur der Name → nur der Name (oder null, wenn ungültig)
+function parsePaypalName(text) {
+  const t = String(text ?? '').trim().replace(/^https?:\/\//i, '').replace(/^(www\.)?(paypal\.me|paypal\.com\/paypalme)\//i, '').replace(/[/?#].*$/, '').replace(/^@/, '');
+  if (!t) return '';
+  return /^[A-Za-z0-9._-]{2,40}$/.test(t) ? t : null;
+}
+
+function openPaypalForm() {
+  $('#pp-name').value = paypalName(state.me);
+  $('#pp-error').textContent = '';
+  $('#paypal-dialog').showModal();
+}
+
+function onSubmitPaypal(event) {
+  event.preventDefault();
+  const name = parsePaypalName($('#pp-name').value);
+  if (name === null) {
+    $('#pp-error').textContent = 'Das sieht nicht wie ein PayPal.me-Name aus (nur Buchstaben und Zahlen, z. B. „lukasmueller“).';
+    return;
+  }
+  backend.update('members', state.me, { paypal: name }).catch(showError);
+  $('#paypal-dialog').close();
+  toast(name ? 'PayPal-Link gespeichert ✓' : 'PayPal-Link entfernt');
+}
+
 function transfersCard(transfers, hasEntries) {
   const list = transfers.length
     ? `<ul class="transfers">${transfers.map((t) => `
@@ -612,7 +715,10 @@ function transfersCard(transfers, hasEntries) {
           </span>
           <span class="transfer-right">
             <span class="amount">${formatEuro(t.amountCents)}</span>
-            <button class="btn small" data-action="mark-paid" data-from="${t.from}" data-to="${t.to}" data-amount="${t.amountCents}">Überwiesen ✓</button>
+            <span class="transfer-buttons">
+              ${t.from === state.me && paypalName(t.to) ? `<a class="btn small primary" href="${esc(paypalUrl(paypalName(t.to), t.amountCents))}" target="_blank" rel="noopener">PayPal</a>` : ''}
+              <button class="btn small" data-action="mark-paid" data-from="${t.from}" data-to="${t.to}" data-amount="${t.amountCents}">Überwiesen ✓</button>
+            </span>
           </span>
         </li>`).join('')}</ul>`
     : '<p class="empty">Niemand schuldet jemandem etwas. 🎉</p>';
@@ -757,7 +863,7 @@ function expenseRow(e, readonly) {
     ? (e.receipts
       ? `<li><button class="entry" data-action="receipt-show" data-id="${esc(e.id)}" aria-label="Kassenbon ansehen">${inner}</button></li>`
       : `<li><div class="entry">${inner}</div></li>`)
-    : `<li><button class="entry" data-action="edit-expense" data-id="${esc(e.id)}">${inner}</button></li>`;
+    : `<li><button class="entry" data-action="edit-expense" data-id="${esc(e.id)}" data-menu="expense">${inner}</button></li>`;
 }
 
 function paymentRow(p, readonly) {
@@ -893,16 +999,16 @@ function choreUndo(docId) {
   if (c) saveChore(c, { doneBy: null, doneAt: null });
 }
 
-function choreTake(docId) {
+async function choreTake(docId) {
   const c = findChore(docId);
-  if (!c || !confirm(`Übernimmst du ${c.chore.name} für ${personName(c.assignee)}?`)) return;
+  if (!c || !await askConfirm(`Übernimmst du ${c.chore.name} für ${personName(c.assignee)}?`, { ok: 'Übernehmen' })) return;
   saveChore(c, { assignee: state.me });
   toast(`Du hast ${c.chore.name} übernommen ✓`);
 }
 
-function choreGiveBack(docId) {
+async function choreGiveBack(docId) {
   const c = findChore(docId);
-  if (!c || !confirm(`${c.chore.name} wieder an ${personName(c.planned)} zurückgeben?`)) return;
+  if (!c || !await askConfirm(`${c.chore.name} wieder an ${personName(c.planned)} zurückgeben?`, { ok: 'Zurückgeben' })) return;
   saveChore(c, { assignee: c.planned });
 }
 
@@ -1009,7 +1115,92 @@ function renderPutzplan() {
       <p class="hint">Jemand hat spontan Zeit? Mit „Ich übernehme“ könnt ihr Aufgaben tauschen.</p>
     </section>
     <button class="btn outline full" data-action="edit-areas">✏️ Bereiche bearbeiten</button>
+    ${remindersCard()}
     ${upcomingCard()}`;
+}
+
+// ---------- 🔁 Ab und zu (Haushalts-Erinnerungen, wie bei Flatastic/Todoist) ----------
+const dueReminders = () => state.reminders.filter((r) => isDue(r, todayISO()));
+
+function remindersCard() {
+  const today = todayISO();
+  const list = sortReminders(state.reminders);
+  const due = list.filter((r) => isDue(r, today)).length;
+  const body = list.length
+    ? `<ul class="reminders">${list.map((r) => {
+      const isNow = isDue(r, today);
+      const last = r.lastDone ? `zuletzt ${formatDate(r.lastDone)}${r.lastBy ? ` von ${esc(personName(r.lastBy))}` : ''}` : '';
+      return `
+      <li class="reminder${isNow ? ' due' : ''}">
+        <button class="reminder-main" data-action="reminder-edit" data-id="${esc(r.id)}">
+          <span class="entry-icon" aria-hidden="true">${reminderIcon(r.name)}</span>
+          <span class="entry-main">
+            <span class="entry-title free">${esc(r.name)}</span>
+            <span class="entry-sub"><span class="reminder-when">${esc(dueText(r, today))}</span> · ${esc(REMINDER_EVERY[r.every] ?? '')}${last ? ` · ${last}` : ''}</span>
+          </span>
+        </button>
+        ${isNow ? `<button class="btn small" data-action="reminder-done" data-id="${esc(r.id)}">Erledigt ✓</button>` : ''}
+      </li>`;
+    }).join('')}</ul>`
+    : `<p class="empty">Dinge, die nur alle paar Monate anstehen – z. B. Rauchmelder testen oder Heizung entlüften.</p>
+       <button class="btn outline full" data-action="reminder-new">＋ Erste Erinnerung anlegen</button>`;
+  return foldCard('reminders', {
+    title: '🔁 Ab und zu',
+    action: list.length ? '<button class="link-btn" data-action="reminder-new">＋ Neu</button>' : '',
+    summary: due ? `<strong class="fold-alert">${due} ${due === 1 ? 'Sache ist' : 'Sachen sind'} fällig</strong>` : `${list.length} ${list.length === 1 ? 'Erinnerung' : 'Erinnerungen'}, nichts fällig`,
+    body,
+  });
+}
+
+function openReminderForm(reminder) {
+  state.editingReminder = reminder?.id ?? null;
+  $('#rm-title').textContent = reminder ? 'Erinnerung bearbeiten' : 'Neue Erinnerung';
+  $('#rm-name').value = reminder?.name ?? '';
+  const used = new Set(state.reminders.map((r) => r.name));
+  $('#rm-suggestions').innerHTML = REMINDER_TEMPLATES.filter((t) => !used.has(t.name)).map((t) => `<option value="${esc(t.name)}"></option>`).join('');
+  const every = Number(reminder?.every) || 3;
+  $('#rm-every').innerHTML = Object.entries(REMINDER_EVERY).map(([value, label]) => `<option value="${value}"${Number(value) === every ? ' selected' : ''}>${label}</option>`).join('');
+  $('#rm-last').value = reminder?.lastDone ?? '';
+  $('#rm-last').max = todayISO();
+  $('#rm-delete').hidden = !reminder;
+  $('#rm-error').textContent = '';
+  $('#reminder-dialog').showModal();
+}
+
+function onSubmitReminder(event) {
+  event.preventDefault();
+  const name = $('#rm-name').value.trim();
+  if (!name) { $('#rm-error').textContent = 'Bitte eintragen, was zu tun ist.'; return; }
+  const lastDone = $('#rm-last').value || null;
+  if (lastDone && lastDone > todayISO()) { $('#rm-error').textContent = '„Zuletzt erledigt“ darf nicht in der Zukunft liegen.'; return; }
+  const data = { name, every: Number($('#rm-every').value) || 3, lastDone, updatedBy: state.me };
+  const id = state.editingReminder;
+  const old = state.reminders.find((r) => r.id === id);
+  if (old && old.lastDone !== lastDone) data.lastBy = lastDone ? state.me : null;
+  (id
+    ? backend.update('reminders', id, data)
+    : backend.add('reminders', { ...data, lastBy: lastDone ? state.me : null, createdBy: state.me, createdAt: backend.now() })).catch(showError);
+  $('#reminder-dialog').close();
+}
+
+function reminderTemplateEvery() {
+  const t = REMINDER_TEMPLATES.find((x) => x.name.toLowerCase() === $('#rm-name').value.trim().toLowerCase());
+  if (t && !state.editingReminder) $('#rm-every').value = String(t.every);
+}
+
+function reminderDone(id) {
+  const r = state.reminders.find((x) => x.id === id);
+  if (!r) return;
+  const before = { lastDone: r.lastDone ?? null, lastBy: r.lastBy ?? null };
+  backend.update('reminders', id, { lastDone: todayISO(), lastBy: state.me }).catch(showError);
+  toast(`${r.name} erledigt ✓`, false, () => backend.update('reminders', id, before).catch(showError));
+}
+
+function deleteReminder() {
+  const r = state.reminders.find((x) => x.id === state.editingReminder);
+  if (!r) return;
+  $('#reminder-dialog').close();
+  removeWithUndo('Erinnerung gelöscht', [{ col: 'reminders', doc: r }]);
 }
 
 // ---------- Putzplan-Bereiche bearbeiten ----------
@@ -1109,7 +1300,7 @@ function renderEinkauf() {
         <h3 class="shop-cat">${g.cat.icon} ${esc(g.cat.name)}</h3>
         <ul class="shop">${g.items.map((i) => `
           <li class="shop-row">
-            <button class="shop-item" data-action="shop-toggle" data-id="${esc(i.id)}">
+            <button class="shop-item" data-action="shop-toggle" data-id="${esc(i.id)}" data-menu="shop">
               <span class="shop-check" aria-hidden="true"></span>
               <span class="shop-name">${i.amount ? `<span class="shop-amount">${esc(i.amount)}</span> ` : ''}${esc(i.name)}</span>
               <span class="shop-meta">${esc(personName(i.addedBy))}</span>
@@ -1236,6 +1427,8 @@ function addShoppingItems(entries) {
       count: (known?.count ?? 0) + 1,
       category,
       lastUsed: backend.now(),
+      boughtAt: known?.boughtAt ?? null,
+      boughtBy: known?.boughtBy ?? null,
     }).catch(showError);
   });
   if (fresh.length < parsed.length) toast('Steht schon auf der Liste');
@@ -1249,6 +1442,7 @@ function onSubmitShopping(event) {
   if (!names.length) return;
   addShoppingItems(names);
   input.value = '';
+  updateShopLast();
 }
 
 // Kategorien in der Reihenfolge eures Supermarkts (in der App einstellbar)
@@ -1323,6 +1517,8 @@ function setShopCategory(category) {
     count: known?.count ?? 0,
     lastUsed: known?.lastUsed ?? backend.now(),
     category,
+    boughtAt: known?.boughtAt ?? null,
+    boughtBy: known?.boughtBy ?? null,
   }).catch(showError);
 }
 
@@ -1333,7 +1529,9 @@ function quickAdd(id) {
 
 function quickRemove(id) {
   const fav = state.favorites.find((f) => f.id === id);
-  if (fav && confirm(`„${fav.name}“ aus der Schnellauswahl entfernen?`)) backend.remove('favorites', id).catch(showError);
+  if (!fav) return;
+  askConfirm(`„${fav.name}“ aus der Schnellauswahl entfernen?`, { ok: 'Entfernen' })
+    .then((yes) => yes && backend.remove('favorites', id).catch(showError));
 }
 
 const myUnbilledShopping = () => state.shopping.filter((i) => i.doneBy === state.me && !i.expensed);
@@ -1358,6 +1556,43 @@ function shopToggle(id) {
   backend.update('shopping', id, item.doneBy
     ? { doneBy: null, doneAt: null }
     : { doneBy: state.me, doneAt: backend.now() }).catch(showError);
+  // Merken, wann es zuletzt besorgt wurde („Haben wir noch …?“)
+  if (!item.doneBy) {
+    const favId = favoriteId(item.name);
+    const known = state.favorites.find((f) => f.id === favId);
+    backend.set('favorites', favId, {
+      name: known?.name ?? item.name,
+      count: known?.count ?? 0,
+      category: known?.category ?? item.category ?? guessCategory(item.name),
+      lastUsed: known?.lastUsed ?? backend.now(),
+      boughtAt: backend.now(),
+      boughtBy: state.me,
+    }).catch(showError);
+  }
+}
+
+// Beim Tippen: „Milch – zuletzt besorgt vor 4 Tagen von Jana“
+function daysAgoText(millis) {
+  const start = new Date(); start.setHours(0, 0, 0, 0);
+  const days = Math.ceil((start - millis) / 86400000);
+  if (days <= 0) return 'heute';
+  if (days === 1) return 'gestern';
+  if (days < 14) return `vor ${days} Tagen`;
+  if (days < 60) return `vor ${Math.round(days / 7)} Wochen`;
+  return `vor ${Math.round(days / 30)} Monaten`;
+}
+
+function updateShopLast() {
+  const box = $('#shop-last');
+  const last = $('#shop-input').value.split(',').pop();
+  const { name } = parseShoppingInput(last ?? '');
+  const fav = name && name.length >= 3 ? state.favorites.find((f) => f.id === favoriteId(name)) : null;
+  const onList = fav && openShoppingNames().has(fav.name.toLowerCase());
+  if (!fav?.boughtAt && !onList) { box.hidden = true; return; }
+  box.hidden = false;
+  box.textContent = onList
+    ? `${fav.name} steht schon auf der Liste.`
+    : `${fav.name} – zuletzt besorgt ${daysAgoText(toMillis(fav.boughtAt))}${fav.boughtBy ? ` von ${personName(fav.boughtBy)}` : ''}.`;
 }
 
 function shopDelete(id) {
@@ -1555,7 +1790,13 @@ function onSubmitEvent(event) {
 
 function deleteEvent(id) {
   const e = state.calendar.events?.find((x) => x.id === id);
-  if (!e || !confirm(`Termin „${e.title}“ wirklich löschen? Er verschwindet für alle aus dem WG-Kalender.`)) return;
+  if (!e) return;
+  // onYes läuft direkt beim Tippen – das Google-Fenster darf danach aufgehen (Safari)
+  askConfirm(`Termin „${e.title}“ wirklich löschen? Er verschwindet für alle aus dem WG-Kalender.`,
+    { ok: 'Löschen', onYes: () => deleteEventNow(id) });
+}
+
+function deleteEventNow(id) {
   backend.calendarWrite('DELETE', state.calendar.config.calendarId, id)
     .then(() => {
       $('#event-dialog').close();
@@ -1669,8 +1910,8 @@ function onSubmitCalendar(event) {
   toast('Kalender gespeichert ✓');
 }
 
-function removeCalendar() {
-  if (!confirm('Kalender von der Website trennen? Die Termine bei Google bleiben erhalten.')) return;
+async function removeCalendar() {
+  if (!await askConfirm('Kalender von der Website trennen? Die Termine bei Google bleiben erhalten.', { ok: 'Trennen' })) return;
   backend.remove('settings', 'kalender').catch(showError);
   $('#calendar-dialog').close();
 }
@@ -1951,6 +2192,10 @@ function renderSettings() {
     <section class="card">
       <h2>👤 Konto</h2>
       <div class="row">${avatar(state.me)}<span class="row-name">${esc(personName(state.me))}<small>${esc(state.user?.email ?? '')}</small></span></div>
+      <button class="row-link" data-action="paypal-open">
+        <span class="row-name">PayPal-Link<small>${paypalName(state.me) ? `paypal.me/${esc(paypalName(state.me))}` : 'Damit die anderen dir mit einem Tipp Geld schicken können'}</small></span>
+        <span class="row-arrow" aria-hidden="true">›</span>
+      </button>
       <button class="btn outline full logout-btn" data-action="logout">Abmelden</button>
     </section>
     <p class="app-version">Projekt Kölle · Version ${APP_VERSION}</p>`;
@@ -2115,9 +2360,12 @@ function deleteNote() {
 
 async function copyNote(id) {
   const note = state.notes.find((n) => n.id === id);
-  if (!note) return;
+  if (note) copyToClipboard(note.text);
+}
+
+async function copyToClipboard(text) {
   try {
-    await navigator.clipboard.writeText(note.text);
+    await navigator.clipboard.writeText(text);
     toast('Kopiert ✓');
   } catch {
     toast('Kopieren hat nicht geklappt – Text bitte markieren.', true);
@@ -2163,6 +2411,7 @@ async function exportJson() {
     polls: state.polls,
     invites: state.invites,
     quickNotes: state.quickNotes,
+    reminders: state.reminders,
     radio: state.radioSettings,
   });
   const saved = await saveFile(`projekt-koelle-sicherung-${todayISO()}.json`, JSON.stringify(data, null, 2), 'application/json');
@@ -2212,10 +2461,6 @@ function renderStart() {
 function renderStartContent() {
   const now = new Date();
   const hello = koelscheBegruessung(now);
-  const balance = computeBalances(PERSON_IDS, activeExpenses(), activePayments())[state.me];
-  const myChores = weekChores(thisMonday()).filter((c) => c.assignee === state.me);
-  const openShop = state.shopping.filter((i) => !i.doneBy);
-  const shopTrip = activeTrips().find((t) => t.person !== state.me);
   const meAway = isAwayOn(state.absences, state.me);
 
   $('#tab-start').innerHTML = `
@@ -2223,7 +2468,16 @@ function renderStartContent() {
       <h1>${hello}, ${esc(personName(state.me))}!</h1>
       <p>${now.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}${meAway ? ' · du bist gerade nicht da 🌴' : ''}</p>
     </section>
-    ${startCalendarCard()}
+    ${startCards().map((card) => card.render()).join('')}
+    <button class="link-btn start-customize" data-action="panel-open" data-panel="start-cards">↕️ Startseite anpassen</button>`;
+  if (!state.tips && !state.tipsLoading) refreshTips();
+}
+
+function startTiles() {
+  const balance = computeBalances(PERSON_IDS, activeExpenses(), activePayments())[state.me];
+  const openShop = state.shopping.filter((i) => !i.doneBy);
+  const shopTrip = activeTrips().find((t) => t.person !== state.me);
+  return `
     <div class="start-grid">
       <button class="card tile" data-action="tab" data-tab="ausgaben">
         <span class="tile-icon">💶</span>
@@ -2235,14 +2489,73 @@ function renderStartContent() {
         <span class="tile-label">${shopTrip ? `🏃 ${esc(personName(shopTrip.person))} kauft ein` : 'Einkaufsliste'}</span>
         <strong class="tile-value">${openShop.length ? `${openShop.length} ${openShop.length === 1 ? 'Sache fehlt' : 'Sachen fehlen'}` : 'alles da'}</strong>
       </button>
-    </div>
-    ${startChoreCard(myChores)}
-    ${quickNotesCard()}
-    ${invitesCard()}
-    ${pollsCard()}
-    ${absencesCard()}
-    ${tipsCard()}`;
-  if (!state.tips && !state.tipsLoading) refreshTips();
+    </div>`;
+}
+
+// ---------- Startseite anpassen (jedes Handy für sich) ----------
+const START_CARDS = [
+  { id: 'calendar', name: '📅 Nächste Termine', render: () => startCalendarCard() },
+  { id: 'tiles', name: '💶 Kontostand & Einkauf', render: () => startTiles() },
+  { id: 'chore', name: '🧹 Deine Aufgabe', render: () => startChoreCard(weekChores(thisMonday()).filter((c) => c.assignee === state.me)) },
+  { id: 'quick', name: '📝 Kurz notiert', render: () => quickNotesCard() },
+  { id: 'invites', name: '🙋 Wer hat Bock?', render: () => invitesCard() },
+  { id: 'polls', name: '🗳️ Abstimmungen', render: () => pollsCard() },
+  { id: 'absences', name: '🌴 Wer ist weg?', render: () => absencesCard() },
+  { id: 'tips', name: '🎪 Diese Woche in Ehrenfeld', render: () => tipsCard() },
+];
+
+function startLayout() {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem('koelle.startCards') || '{}'); } catch { /* egal */ }
+  const ids = START_CARDS.map((c) => c.id);
+  const order = (saved.order ?? []).filter((id) => ids.includes(id));
+  ids.forEach((id) => { if (!order.includes(id)) order.push(id); }); // neue Karten hinten anhängen
+  return { order, hidden: (saved.hidden ?? []).filter((id) => ids.includes(id)) };
+}
+
+function saveStartLayout(layout) {
+  try { localStorage.setItem('koelle.startCards', JSON.stringify(layout)); } catch { /* egal */ }
+  renderStart();
+  renderPanel();
+}
+
+function startCards() {
+  const { order, hidden } = startLayout();
+  return order.filter((id) => !hidden.includes(id)).map((id) => START_CARDS.find((c) => c.id === id));
+}
+
+function startCardsBody() {
+  const { order, hidden } = startLayout();
+  return `
+    <p class="hint">Was du auf der Startseite sehen willst und in welcher Reihenfolge. Gilt nur auf diesem Gerät.</p>
+    <ul class="order-list">${order.map((id, i) => {
+      const card = START_CARDS.find((c) => c.id === id);
+      const on = !hidden.includes(id);
+      return `
+      <li class="order-row${on ? '' : ' off'}">
+        <label class="start-card-toggle"><input type="checkbox" data-action="start-card-toggle" data-id="${id}"${on ? ' checked' : ''}> <span>${card.name}</span></label>
+        <span>
+          <button type="button" class="icon-btn small" data-action="start-card-move" data-id="${id}" data-step="-1" aria-label="Nach oben"${i === 0 ? ' disabled' : ''}>▲</button>
+          <button type="button" class="icon-btn small" data-action="start-card-move" data-id="${id}" data-step="1" aria-label="Nach unten"${i === order.length - 1 ? ' disabled' : ''}>▼</button>
+        </span>
+      </li>`;
+    }).join('')}</ul>
+    <button type="button" class="btn outline full" data-action="start-card-reset">Zurücksetzen</button>`;
+}
+
+function moveStartCard(id, step) {
+  const layout = startLayout();
+  const i = layout.order.indexOf(id);
+  const j = i + step;
+  if (i < 0 || j < 0 || j >= layout.order.length) return;
+  [layout.order[i], layout.order[j]] = [layout.order[j], layout.order[i]];
+  saveStartLayout(layout);
+}
+
+function toggleStartCard(id) {
+  const layout = startLayout();
+  layout.hidden = layout.hidden.includes(id) ? layout.hidden.filter((x) => x !== id) : [...layout.hidden, id];
+  saveStartLayout(layout);
 }
 
 // ---------- Diese Woche in Ehrenfeld ----------
@@ -2431,7 +2744,7 @@ function quickNotesCard() {
   const notes = visibleQuickNotes(state.quickNotes, toMillis);
   const items = notes.map((n) => `
       <li class="quick-note">
-        <button class="quick-note-main" data-action="quicknote-edit" data-id="${esc(n.id)}">
+        <button class="quick-note-main" data-action="quicknote-edit" data-id="${esc(n.id)}" data-menu="quicknote">
           <span class="quick-note-text">${esc(n.text)}</span>
           <span class="quick-note-meta">${esc(personName(n.createdBy))} · ${esc(agoText(toMillis(n.createdAt)))}${n.updatedBy && n.updatedBy !== n.createdBy ? ` · geändert von ${esc(personName(n.updatedBy))}` : ''}</span>
         </button>
@@ -2784,10 +3097,10 @@ function onSubmitRadioEdit(event) {
   toast(id ? 'Sender geändert ✓' : 'Sender hinzugefügt ✓ Antippen zum Hören.');
 }
 
-function deleteRadioStation() {
+async function deleteRadioStation() {
   const id = state.radioEdit?.id;
   const station = (state.radioSettings?.stations ?? []).find((s) => s.id === id);
-  if (!station || !confirm(`Sender „${station.name}“ für alle löschen?`)) return;
+  if (!station || !await askConfirm(`Sender „${station.name}“ für alle löschen?`, { ok: 'Löschen' })) return;
   saveRadioSettings({ stations: (state.radioSettings?.stations ?? []).filter((s) => s.id !== id) });
   $('#radio-edit-dialog').close();
   toast('Sender gelöscht');
@@ -3135,7 +3448,7 @@ function renderSearch() {
 
 // ---------- Sicherung zurückspielen ----------
 
-const RESTORE_COLLECTIONS = ['expenses', 'payments', 'settlements', 'recurring', 'shopping', 'favorites', 'chores', 'notes', 'noteImages', 'absences', 'polls', 'invites', 'quickNotes'];
+const RESTORE_COLLECTIONS = ['expenses', 'payments', 'settlements', 'recurring', 'shopping', 'favorites', 'chores', 'notes', 'noteImages', 'absences', 'polls', 'invites', 'quickNotes', 'reminders'];
 
 async function restoreBackup(file) {
   let data;
@@ -3152,7 +3465,7 @@ async function restoreBackup(file) {
   const counts = RESTORE_COLLECTIONS.map((c) => (Array.isArray(data[c]) ? data[c].length : 0));
   const total = counts.reduce((a, b) => a + b, 0);
   const when = data.exportedAt ? new Date(data.exportedAt).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }) : 'unbekannt';
-  if (!confirm(`Sicherung vom ${when} mit ${total} Einträgen zurückspielen?\n\nEinträge aus der Sicherung werden wiederhergestellt bzw. auf den Stand der Sicherung gesetzt. Neuere Einträge bleiben erhalten.`)) return;
+  if (!await askConfirm(`Sicherung vom ${when} mit ${total} Einträgen zurückspielen?\n\nEinträge aus der Sicherung werden wiederhergestellt bzw. auf den Stand der Sicherung gesetzt. Neuere Einträge bleiben erhalten.`, { ok: 'Zurückspielen' })) return;
   for (const col of RESTORE_COLLECTIONS) {
     for (const item of data[col] ?? []) {
       if (!item?.id) continue;
@@ -3196,7 +3509,8 @@ function openExpenseForm(expense, opts = {}) {
   $('#form-title').textContent = recurring
     ? (expense ? 'Dauerauftrag bearbeiten' : 'Neuer Dauerauftrag')
     : (expense ? 'Ausgabe bearbeiten' : 'Neue Ausgabe');
-  $('#f-amount').value = expense ? (expense.amountCents / 100).toFixed(2).replace('.', ',') : '';
+  const amountCents = expense?.amountCents ?? prefill.amountCents;
+  $('#f-amount').value = amountCents != null ? (amountCents / 100).toFixed(2).replace('.', ',') : '';
   $('#f-desc').value = expense?.description ?? prefill.description ?? '';
   $('#f-date').value = expense?.date ?? todayISO();
   $('#f-date-row').hidden = recurring;
@@ -3229,7 +3543,7 @@ function openExpenseForm(expense, opts = {}) {
 
   const category = expense?.category ?? prefill.category ?? CATEGORIES[0].id;
   const paidBy = expense?.paidBy ?? state.me;
-  const split = expense?.splitAmong ?? PERSON_IDS;
+  const split = expense?.splitAmong ?? prefill.splitAmong ?? PERSON_IDS;
   $('#f-category').innerHTML = CATEGORIES.map((c) => chip('category', 'radio', c.id, `${c.icon} ${c.name}`, c.id === category)).join('');
   $('#f-paidby').innerHTML = PEOPLE.map((p) => chip('paidBy', 'radio', p.id, p.name, p.id === paidBy)).join('');
   $('#f-split').innerHTML = PEOPLE.map((p) => chip('split', 'checkbox', p.id, p.name, split.includes(p.id))).join('');
@@ -3373,7 +3687,7 @@ function updateSplitHint() {
   }
 }
 
-function onSubmitExpense(event) {
+async function onSubmitExpense(event) {
   event.preventDefault();
   const { invalidPrice, nobody, withoutPrice, ...data } = readForm();
   const byItems = Boolean(data.items);
@@ -3391,7 +3705,7 @@ function onSubmitExpense(event) {
     $('#f-error').textContent = 'Das Kassenbon-Foto wird noch vorbereitet – einen Moment, dann nochmal „Speichern“.';
     return;
   }
-  if (withoutPrice && !confirm(`${withoutPrice === 1 ? '1 Posten hat' : `${withoutPrice} Posten haben`} keinen Preis und ${withoutPrice === 1 ? 'wird' : 'werden'} weggelassen. Trotzdem speichern?`)) return;
+  if (withoutPrice && !await askConfirm(`${withoutPrice === 1 ? '1 Posten hat' : `${withoutPrice} Posten haben`} keinen Preis und ${withoutPrice === 1 ? 'wird' : 'werden'} weggelassen. Trotzdem speichern?`, { ok: 'Speichern' })) return;
 
   const id = state.editingId;
   if (state.formMode === 'recurring') {
@@ -3447,7 +3761,9 @@ async function deleteExpense() {
     delete state.receiptCache[id];
     receipts = await loadReceipts(id);
     if (!receipts || receipts.length < expense.receipts) {
-      $('#f-error').textContent = 'Die Kassenbon-Fotos konnten gerade nicht geladen werden. Bitte später nochmal löschen, wenn du online bist.';
+      const msg = 'Die Kassenbon-Fotos konnten gerade nicht geladen werden. Bitte später nochmal löschen, wenn du online bist.';
+      if ($('#expense-dialog').open) $('#f-error').textContent = msg;
+      else toast(msg, true);
       return;
     }
   }
@@ -3540,8 +3856,8 @@ async function showExpenseReceipt(expenseId) {
 
 // ---------- Ausgleichen ----------
 
-function markPaid(from, to, amountCents) {
-  if (!confirm(`Hat ${personName(from)} ${formatEuro(amountCents)} an ${personName(to)} überwiesen?`)) return;
+async function markPaid(from, to, amountCents) {
+  if (!await askConfirm(`Hat ${personName(from)} ${formatEuro(amountCents)} an ${personName(to)} überwiesen?`, { ok: 'Ja, überwiesen' })) return;
   backend.add('payments', {
     from, to, amountCents,
     date: todayISO(),
@@ -3557,14 +3873,14 @@ function undoPayment(id) {
   if (payment) removeWithUndo('Überweisung entfernt', [{ col: 'payments', doc: payment }]);
 }
 
-function settleAll() {
+async function settleAll() {
   const expenses = activeExpenses();
   const payments = activePayments();
   const stillOpen = suggestTransfers(computeBalances(PERSON_IDS, expenses, payments), PERSON_IDS).length > 0;
   const question = stillOpen
     ? 'Achtung: Noch nicht alle Überweisungen sind abgehakt. Wenn ihr jetzt abrechnet, steht trotzdem alles wieder auf 0.\n\nTrotzdem abrechnen?'
     : 'Alles auf 0 setzen und neu starten? Die bisherigen Einträge bleiben unter „Frühere Abrechnungen“ sichtbar.';
-  if (!confirm(question)) return;
+  if (!await askConfirm(question, { ok: stillOpen ? 'Trotzdem abrechnen' : 'Neu starten' })) return;
 
   backend.settleAll(
     {
@@ -3587,7 +3903,7 @@ function onClick(event) {
   const { action } = el.dataset;
   switch (action) {
     case 'login': doLogin(); break;
-    case 'logout': if (confirm('Abmelden?')) backend.logout(); break;
+    case 'logout': askConfirm('Wirklich abmelden?', { ok: 'Abmelden' }).then((yes) => { if (yes) { updateAppBadge(0); backend.logout(); } }); break;
     case 'push-on': pushOn(); break;
     case 'push-off': pushOff(); break;
     case 'push-test': pushTest(); break;
@@ -3596,6 +3912,14 @@ function onClick(event) {
     case 'fold': toggleFold(el.dataset.fold, el.dataset.default === '1'); renderAll(); break;
     case 'panel-open': openPanel(el.dataset.panel); break;
     case 'quicknote-new': openQuickForm(); break;
+    case 'paypal-open': openPaypalForm(); break;
+    case 'reminder-new': openReminderForm(); break;
+    case 'reminder-edit': openReminderForm(state.reminders.find((r) => r.id === el.dataset.id)); break;
+    case 'reminder-done': reminderDone(el.dataset.id); break;
+    case 'reminder-delete': deleteReminder(); break;
+    case 'start-card-move': moveStartCard(el.dataset.id, Number(el.dataset.step)); break;
+    case 'start-card-toggle': toggleStartCard(el.dataset.id); break;
+    case 'start-card-reset': saveStartLayout({}); break;
     case 'quicknote-edit': openQuickForm(state.quickNotes.find((n) => n.id === el.dataset.id)); break;
     case 'quicknote-delete': deleteQuick(el.dataset.id); break;
     case 'quicknote-delete-form': deleteQuick(state.editingQuick); break;
@@ -3626,7 +3950,7 @@ function onClick(event) {
       break;
     case 'add-expense': openExpenseForm(); break;
     case 'edit-expense': openExpenseForm(state.expenses.find((e) => e.id === el.dataset.id)); break;
-    case 'close-form': el.closest('dialog').close(); break;
+    case 'close-form': closeSheet(el.closest('dialog')); break;
     case 'edit-areas': openAreasForm(); break;
     case 'add-area': addArea(); break;
     case 'remove-area': {
@@ -3907,10 +4231,53 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && Date.now() - state.calendar.loadedAt > 60000) loadEvents();
 });
 $('#shop-form').addEventListener('submit', onSubmitShopping);
+$('#paypal-form').addEventListener('submit', onSubmitPaypal);
+$('#reminder-form').addEventListener('submit', onSubmitReminder);
+$('#shop-input').addEventListener('input', updateShopLast);
+$('#rm-name').addEventListener('input', reminderTemplateEvery);
 // Tippen neben ein Formular schließt es.
 document.querySelectorAll('dialog').forEach((dialog) => dialog.addEventListener('click', (event) => {
-  if (event.target === dialog) dialog.close();
+  if (event.target === dialog) closeSheet(dialog);
 }));
+enableSheetSwipe();
 $('#panel-dialog').addEventListener('close', () => { state.panel = null; });
+
+// ---------- Lange drücken = Menü (wie in Apple-Apps) ----------
+function showItemMenu(el) {
+  const id = el.dataset.id;
+  const kind = el.dataset.menu;
+  if (kind === 'expense') {
+    const e = state.expenses.find((x) => x.id === id);
+    if (!e) return;
+    openActionMenu(e.description, [
+      { label: 'Bearbeiten', icon: icon('pencil'), run: () => openExpenseForm(e) },
+      { label: 'Nochmal eintragen (heute)', icon: icon('copy'), run: () => openExpenseForm(null, { prefill: {
+        description: e.description, category: e.category, amountCents: e.amountCents, splitAmong: e.splitAmong,
+      }, items: e.items?.map((i) => ({ name: i.name ?? '', price: (i.cents / 100).toFixed(2).replace('.', ','), for: [...(i.for ?? [])] })) }) },
+      { label: 'Löschen', icon: icon('trash-2'), danger: true, run: () => {
+        state.formMode = 'expense';
+        state.editingId = e.id;
+        deleteExpense();
+      } },
+    ]);
+  } else if (kind === 'shop') {
+    const item = state.shopping.find((x) => x.id === id);
+    if (!item) return;
+    openActionMenu(item.name, [
+      { label: 'Besorgt', icon: icon('check'), run: () => shopToggle(id) },
+      { label: 'Kategorie ändern', icon: icon('arrow-up-down'), run: () => openShopCategory(id) },
+      { label: 'Löschen', icon: icon('trash-2'), danger: true, run: () => shopDelete(id) },
+    ]);
+  } else if (kind === 'quicknote') {
+    const note = state.quickNotes.find((x) => x.id === id);
+    if (!note) return;
+    openActionMenu(note.text, [
+      { label: 'Bearbeiten', icon: icon('pencil'), run: () => openQuickForm(note) },
+      { label: 'Text kopieren', icon: icon('copy'), run: () => copyToClipboard(note.text) },
+      { label: 'Löschen', icon: icon('trash-2'), danger: true, run: () => deleteQuick(id) },
+    ]);
+  }
+}
+enableLongPress(showItemMenu);
 
 start();
