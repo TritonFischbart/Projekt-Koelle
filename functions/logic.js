@@ -5,6 +5,7 @@ import { PEOPLE, CHORES, PUSH_TYPES as TYPE_LIST } from './shared/config.js';
 import { planWeek, mondayOf, weekKey, weekIndex } from './shared/chores.js';
 import { isAwayForWeek } from './shared/absences.js';
 import { expenseShares, formatEuro } from './shared/money.js';
+import { nextDue, isDue } from './shared/reminders.js';
 
 export const PERSON_IDS = PEOPLE.map((p) => p.id);
 export const personName = (id) => PEOPLE.find((p) => p.id === id)?.name ?? 'Jemand';
@@ -234,6 +235,34 @@ export function shoppingMessages(openItems) {
   }));
 }
 
+// „Ab und zu“: am Tag, an dem etwas fällig wird – und samstags eine Liste, was noch offen ist
+export function reminderMessages(reminders, now = new Date(), { weekly = false } = {}) {
+  const pad = (n) => String(n).padStart(2, '0');
+  const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  const list = (reminders ?? []).filter((r) => r?.name);
+  if (!weekly) {
+    const dueToday = list.filter((r) => nextDue(r) === today);
+    if (!dueToday.length) return [];
+    const names = dueToday.map((r) => r.name).join(', ');
+    return PERSON_IDS.map((person) => ({
+      person,
+      type: 'reminders',
+      title: `🔁 Ist wieder dran: ${names}`,
+      body: 'Wer übernimmt es? In der App unter Putzplan → „Ab und zu“ abhaken.',
+    }));
+  }
+  const open = list.filter((r) => isDue(r, today) && nextDue(r) !== today);
+  if (!open.length) return [];
+  const names = open.slice(0, 5).map((r) => r.name).join(', ');
+  const more = open.length > 5 ? ` und ${open.length - 5} mehr` : '';
+  return PERSON_IDS.map((person) => ({
+    person,
+    type: 'reminders',
+    title: `🔁 Noch offen: ${open.length} ${open.length === 1 ? 'Sache' : 'Sachen'} „Ab und zu“`,
+    body: `${names}${more}`,
+  }));
+}
+
 // Welche Aufgaben stehen zu dieser Stunde an? (ein stündlicher Lauf erledigt alles)
 export function dueJobs(now = new Date()) {
   const day = now.getDay(); // 0 = Sonntag, 1 = Montag
@@ -243,5 +272,7 @@ export function dueJobs(now = new Date()) {
   if (day === 0 && hour === 18) jobs.push('choreReminder');
   if (hour === 8) jobs.push('calendar');
   if (hour === 19) jobs.push('shopping');
+  if (hour === 10) jobs.push('reminders');
+  if (day === 6 && hour === 11) jobs.push('remindersWeekly');
   return jobs;
 }

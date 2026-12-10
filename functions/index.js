@@ -13,7 +13,7 @@ import { eventsUrl, normalizeEvent, groupByDay } from './shared/calendar.js';
 import {
   wants, inviteMessages, pollMessages, expenseMessages, choreWeekStartMessages,
   expenseChangeMessages, noteMessages, inviteAnswerMessages, pollClosedMessages, absenceMessages,
-  choreReminderMessages, calendarMessages, shoppingMessages, tripMessages, quickNoteMessages, dueJobs,
+  choreReminderMessages, calendarMessages, shoppingMessages, tripMessages, quickNoteMessages, dueJobs, reminderMessages,
 } from './logic.js';
 
 setGlobalOptions({ region: 'europe-west3', maxInstances: 2 });
@@ -116,6 +116,9 @@ export const pushHourly = onSchedule({ schedule: '0 * * * *', timeZone: 'Europe/
       const today = groupByDay(items, now).find((g) => g.day.toDateString() === now.toDateString());
       console.log(`PUSH calendar: ${today?.events.length ?? 0} Termin(e) heute`);
       await send(calendarMessages(today?.events ?? []));
+    }
+    if (job === 'reminders' || job === 'remindersWeekly') {
+      await send(reminderMessages(await docs('reminders'), now, { weekly: job === 'remindersWeekly' }));
     }
     if (job === 'shopping') {
       const open = (await docs('shopping')).filter((i) => !i.doneBy);

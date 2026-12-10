@@ -12,6 +12,31 @@ firebase.initializeApp({
   appId: '1:64746922011:web:7cccdf1a9bf9566ea6d8be',
 });
 
+// Rote Zahl am App-Symbol: Bei jeder Nachricht, während die App zu ist, um 1 erhöhen.
+// Die App setzt die Zahl beim Öffnen wieder auf das, was wirklich offen ist (gleicher Speicher).
+const BADGE_CACHE = 'koelle-badge';
+const BADGE_KEY = '/__badge';
+async function bumpBadge() {
+  if (!self.navigator.setAppBadge) return;
+  try {
+    const cache = await caches.open(BADGE_CACHE);
+    const old = Number(await (await cache.match(BADGE_KEY))?.text()) || 0;
+    const count = old + 1;
+    await cache.put(BADGE_KEY, new Response(String(count)));
+    await self.navigator.setAppBadge(count);
+  } catch (err) {
+    console.warn('Badge', err);
+  }
+}
+self.addEventListener('push', (event) => {
+  event.waitUntil((async () => {
+    // Ist die App gerade offen und sichtbar, kümmert sie sich selbst um die Zahl
+    const open = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    if (open.some((c) => c.visibilityState === 'visible')) return;
+    await bumpBadge();
+  })());
+});
+
 // Nachrichten mit Titel und Text zeigt Firebase automatisch an;
 // ein Tipp darauf öffnet die App (Link wird vom Versand-Dienst mitgeschickt).
 firebase.messaging();

@@ -2,37 +2,37 @@
 
 // Die Nummer hinter ?v= bei jeder Änderung erhöhen (auch in index.html),
 // damit Handys sofort die neuen Dateien laden statt alter gespeicherter.
-import { PEOPLE, CATEGORIES, CHORES, PUSH_TYPES } from './config.js?v=65';
-import { parseEuro, formatEuro, splitAmount, itemShares, expenseShares, computeBalances, suggestTransfers } from './money.js?v=65';
+import { PEOPLE, CATEGORIES, CHORES, PUSH_TYPES } from './config.js?v=66';
+import { parseEuro, formatEuro, splitAmount, itemShares, expenseShares, computeBalances, suggestTransfers } from './money.js?v=66';
 import {
   mondayOf, addDays, isoWeek, weekKey, weekIndex, planWeek, weeksUntilDue,
   guessAreaIcon, DEFAULT_AREA_ICON, AREA_ICON_CHOICES,
-} from './chores.js?v=65';
-import { fetchEvents, groupByDay, newEventLink, eventResource, eventFormValues } from './calendar.js?v=65';
-import { SHOP_CATEGORIES, guessCategory, parseShoppingInput } from './shopcats.js?v=65';
-import { isAwayForWeek, isAwayOn, upcomingAbsences } from './absences.js?v=65';
-import { compressImage, RECEIPT_OPTIONS } from './images.js?v=65';
-import { isHomePlace, mapsRouteUrl, mapsSearchUrl } from './places.js?v=65';
-import { INVITE_TEMPLATES, isInviteActive, inviteWhen, guessInviteEmoji, inviteParticipants, isRatingOpen, ratingSummary, bestEvenings } from './invites.js?v=65';
-import { allStations, isStreamUrl, isWebUrl, playlistService } from './radio.js?v=65';
-import { visibleQuickNotes, agoText, QUICK_NOTE_MAX } from './quicknotes.js?v=65';
-import { monthKey, addMonths, initialLastBooked, dueMonths, recurringExpenseId } from './recurring.js?v=65';
-import { monthStats, monthTrend, currentMonth } from './stats.js?v=65';
-import { toPlain, expensesCsv } from './export.js?v=65';
-import { firebaseConfig } from './firebase-config.js?v=65';
-import { weisheitDesTages } from './koelsch.js?v=65';
-import { noteTextHtml, continueList } from './notetext.js?v=65';
-import { loadTips, upcomingTips, tipDay, searchTips, TIP_FILTERS } from './tipps.js?v=65';
-import { guessDateFromText, pollExpired, pollDay } from './polls.js?v=65';
-import { startIcons, icon } from './icons.js?v=65';
-import { REMINDER_EVERY, REMINDER_TEMPLATES, isDue, dueText, sortReminders, reminderIcon } from './reminders.js?v=65';
-import { askConfirm, closeSheet, enableSheetSwipe, enableLongPress, openActionMenu } from './sheets.js?v=65';
+} from './chores.js?v=66';
+import { fetchEvents, groupByDay, newEventLink, eventResource, eventFormValues } from './calendar.js?v=66';
+import { SHOP_CATEGORIES, guessCategory, parseShoppingInput } from './shopcats.js?v=66';
+import { isAwayForWeek, isAwayOn, upcomingAbsences } from './absences.js?v=66';
+import { compressImage, RECEIPT_OPTIONS } from './images.js?v=66';
+import { isHomePlace, mapsRouteUrl, mapsSearchUrl } from './places.js?v=66';
+import { INVITE_TEMPLATES, isInviteActive, inviteWhen, guessInviteEmoji, inviteParticipants, isRatingOpen, ratingSummary, bestEvenings } from './invites.js?v=66';
+import { allStations, isStreamUrl, isWebUrl, playlistService } from './radio.js?v=66';
+import { visibleQuickNotes, agoText, QUICK_NOTE_MAX } from './quicknotes.js?v=66';
+import { monthKey, addMonths, initialLastBooked, dueMonths, recurringExpenseId } from './recurring.js?v=66';
+import { monthStats, monthTrend, currentMonth } from './stats.js?v=66';
+import { toPlain, expensesCsv } from './export.js?v=66';
+import { firebaseConfig } from './firebase-config.js?v=66';
+import { weisheitDesTages } from './koelsch.js?v=66';
+import { noteTextHtml, continueList } from './notetext.js?v=66';
+import { loadTips, upcomingTips, tipDay, searchTips, TIP_FILTERS } from './tipps.js?v=66';
+import { guessDateFromText, pollExpired, pollDay } from './polls.js?v=66';
+import { startIcons, icon } from './icons.js?v=66';
+import { REMINDER_EVERY, REMINDER_TEMPLATES, isDue, dueText, sortReminders, reminderIcon } from './reminders.js?v=66';
+import { askConfirm, closeSheet, enableSheetSwipe, enableLongPress, openActionMenu } from './sheets.js?v=66';
 
 // Emojis der Bedienung als gezeichnete Symbole anzeigen (Daten bleiben unverändert)
 startIcons(document.body);
 
 const PERSON_IDS = PEOPLE.map((p) => p.id);
-// Versionsnummer aus der Adresse dieser Datei (app.js?v=65) – zeigt, ob das Handy die neueste Version hat
+// Versionsnummer aus der Adresse dieser Datei (app.js?v=66) – zeigt, ob das Handy die neueste Version hat
 const APP_VERSION = new URL(import.meta.url).searchParams.get('v') ?? '?';
 const $ = (selector) => document.querySelector(selector);
 
@@ -206,9 +206,9 @@ async function start() {
   const configured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('HIER');
   try {
     if (params.has('demo')) {
-      backend = (await import('./demo.js?v=65')).createDemoBackend();
+      backend = (await import('./demo.js?v=66')).createDemoBackend();
     } else if (configured) {
-      backend = (await import('./firebase.js?v=65')).createFirebaseBackend(firebaseConfig);
+      backend = (await import('./firebase.js?v=66')).createFirebaseBackend(firebaseConfig);
     } else {
       showScreen('setup');
       window.koelleIntro?.ready(null);
@@ -464,12 +464,22 @@ function renderAll() {
 
 // Rote Zahl am App-Symbol (Home-Bildschirm, ab iOS 16.4 mit erlaubten Mitteilungen):
 // wie viel gerade auf dich wartet – Putzaufgabe, Abstimmungen, Antworten, Bewertungen.
+// Der Service Worker zählt bei Push-Nachrichten (App zu) im selben Speicher hoch.
 let lastBadge = null;
-function updateAppBadge(count) {
-  if (count === lastBadge || !('setAppBadge' in navigator)) return;
+let badgeCount = 0;
+function updateAppBadge(count, force = false) {
+  badgeCount = count;
+  if ((count === lastBadge && !force) || !('setAppBadge' in navigator)) return;
   lastBadge = count;
   (count > 0 ? navigator.setAppBadge(count) : navigator.clearAppBadge()).catch(() => {});
+  if ('caches' in window) {
+    caches.open('koelle-badge').then((c) => c.put('/__badge', new Response(String(count)))).catch(() => {});
+  }
 }
+// Zurück in der App: Zahl wieder auf das setzen, was wirklich offen ist
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && state.me) updateAppBadge(badgeCount, true);
+});
 
 // ---------- Wischen zwischen den Bereichen ----------
 
