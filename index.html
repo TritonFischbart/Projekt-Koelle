@@ -8,13 +8,59 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Kölle">
   <title>Projekt Kölle</title>
-  <link rel="icon" href="icons/icon.svg?v=55" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=55">
-  <link rel="manifest" href="manifest.webmanifest?v=55">
-  <link rel="stylesheet" href="css/style.css?v=55">
-  <script type="module" src="js/app.js?v=55"></script>
+  <link rel="icon" href="icons/icon.svg?v=56" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=56">
+  <link rel="manifest" href="manifest.webmanifest?v=56">
+  <link rel="stylesheet" href="css/style.css?v=56">
+  <script type="module" src="js/app.js?v=56"></script>
 </head>
 <body>
+  <!-- Intro beim Öffnen: Strahlenkranz, Wappen, Begrüßung auf Kölsch (höchstens alle 30 Min., Antippen überspringt) -->
+  <div id="intro" class="intro" hidden aria-hidden="true">
+    <div class="intro-rays"></div>
+    <div class="intro-stage">
+      <img class="intro-logo" src="icons/icon.svg?v=56" alt="">
+      <p class="intro-hello"><span id="intro-hello"></span><span id="intro-name"></span></p>
+      <p class="intro-sub" id="intro-sub"></p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var el = document.getElementById('intro');
+      var force = /[?&]intro\b/.test(location.search);
+      var last = 0;
+      try { last = Number(localStorage.getItem('koelle.introLast')) || 0; } catch (e) {}
+      var skip = !force && (navigator.webdriver || Date.now() - last < 30 * 60000);
+      var started = Date.now(), gone = false, waiting = false;
+      function close() {
+        if (gone) return; gone = true;
+        el.classList.add('is-out');
+        setTimeout(function () { el.remove(); }, 650);
+      }
+      window.koelleIntro = {
+        // Die App meldet sich, sobald klar ist, wer angemeldet ist (name = null: Anmeldung nötig)
+        ready: function (name) {
+          if (gone || el.hidden) return;
+          if (name) {
+            document.getElementById('intro-hello').textContent += ',';
+            document.getElementById('intro-name').textContent = name + '!';
+            el.classList.add('has-name');
+          }
+          if (waiting) return; waiting = true;
+          setTimeout(close, name ? Math.max(1500, 2200 - (Date.now() - started)) : Math.max(0, 1100 - (Date.now() - started)));
+        },
+      };
+      if (skip) { el.remove(); return; }
+      var now = new Date(), h = now.getHours(), md = (now.getMonth() + 1) * 100 + now.getDate();
+      var hello = md === 1111 ? 'Kölle Alaaf' : (h < 5 || h >= 23) ? 'Jode Naach' : h < 11 ? 'Morje' : h < 18 ? 'Tach' : 'N’Ovend';
+      document.getElementById('intro-hello').textContent = hello;
+      document.getElementById('intro-sub').textContent = now.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
+      el.hidden = false;
+      try { localStorage.setItem('koelle.introLast', String(Date.now())); } catch (e) {}
+      el.addEventListener('click', close);
+      setTimeout(close, 4500);
+    })();
+  </script>
   <!-- Ladebildschirm -->
   <div id="screen-loading" class="screen center">
     <div class="spinner" aria-label="Lädt …"></div>
@@ -23,7 +69,7 @@
   <!-- Firebase ist noch nicht eingerichtet -->
   <div id="screen-setup" class="screen center" hidden>
     <div class="welcome">
-      <img src="icons/icon.svg?v=55" alt="" class="logo">
+      <img src="icons/icon.svg?v=56" alt="" class="logo">
       <h1>Projekt Kölle</h1>
       <p id="setup-text">Fast geschafft! Die Verbindung zur gemeinsamen Datenbank (Firebase) ist noch nicht eingerichtet. Wie das geht, steht in der Datei <strong>ANLEITUNG.md</strong>.</p>
       <a class="btn primary" href="?demo">Demo ansehen</a>
@@ -33,7 +79,7 @@
   <!-- Anmelden -->
   <div id="screen-login" class="screen center" hidden>
     <div class="welcome">
-      <img src="icons/icon.svg?v=55" alt="" class="logo">
+      <img src="icons/icon.svg?v=56" alt="" class="logo">
       <h1>Projekt Kölle</h1>
       <p>Die WG-Seite von Jana, Jul und Lukas.</p>
       <button class="btn primary" data-action="login">Mit Google anmelden</button>
@@ -66,7 +112,7 @@
       <span class="pull-text visually-hidden">Zum Aktualisieren ziehen</span>
     </div>
     <header class="topbar">
-      <button type="button" class="brand" data-action="koelsch" aria-label="Projekt Kölle – Kölsche Weisheit des Tages"><img src="icons/icon.svg?v=55" alt=""> Projekt Kölle</button>
+      <button type="button" class="brand" data-action="koelsch" aria-label="Projekt Kölle – Kölsche Weisheit des Tages"><img src="icons/icon.svg?v=56" alt=""> Projekt Kölle</button>
       <span class="topbar-actions">
         <button class="icon-btn settings-btn" id="radio-btn" data-action="radio-open" aria-label="WG-Radio">📻</button>
         <button class="icon-btn settings-btn" data-action="tab" data-tab="settings" aria-label="Einstellungen">⚙️</button>

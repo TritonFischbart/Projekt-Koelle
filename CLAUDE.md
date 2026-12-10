@@ -180,6 +180,12 @@ Einkäufe, die schon als Ausgabe eingetragen wurden, haben `expensed: true`.
   unverändert (auch Kategorie-/Bereichs-/Aktions-Emojis, Push-Texte). Frei getippter Text (`FREE_TEXT`: Notizen, Zettel,
   Fragen, Termine, Beschreibungen – oder Klasse `free`) bleibt, wie er eingegeben wurde. In `<option>` fällt das Emoji weg.
   Neue Emojis im Code: in `EMOJI` ergänzen (Name muss in lucide-static existieren; Pfad in `PATHS` nachtragen).
+- **Intro beim Öffnen** (Wunsch von Lukas, 10. Dez. 2026): roter Strahlenkranz dreht sich, Wappen „stempelt“ sich ein,
+  Begrüßung auf Kölsch mit Namen („Jode Naach, / Lukas!“) + Datum, dann zieht es wie ein Vorhang nach oben weg
+  (ca. 2,2 s mit Namen, 1,1 s vor der Anmeldung, spätestens 4,5 s). Liegt direkt in `index.html` (eigenes kleines Skript,
+  damit es schon beim Laden da ist); die App meldet `window.koelleIntro.ready(name)`. Höchstens alle 30 Min.
+  (`localStorage` `koelle.introLast`), Antippen überspringt, bei „Bewegung reduzieren“ nur Ein-/Ausblenden.
+  Playwright (`navigator.webdriver`) sieht es nicht – zum Testen `?intro` an die Adresse hängen.
 - **Hell/Dunkel wechselt automatisch** mit der Einstellung des Handys – das ist ausdrücklich
   gewünscht (kurz war es „immer hell“, Lukas wollte den automatischen Wechsel zurück).
 - Lukas wollte **keine Putz-Statistik** („wer wie oft geputzt hat“) – klingt blöd. Nicht wieder einbauen.
