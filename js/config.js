@@ -33,5 +33,6 @@ export const PUSH_TYPES = [
   { id: 'chores', icon: '🧹', label: 'Putzplan', hint: 'Montags deine Aufgabe, sonntags 18 Uhr falls noch offen', default: true },
   { id: 'calendar', icon: '📅', label: 'Termine heute', hint: 'Morgens um 8 Uhr, wenn etwas ansteht', default: true },
   { id: 'trips', icon: '🏃', label: 'Ich geh einkaufen', hint: 'Wenn jemand gleich einkaufen geht – dann kannst du schnell noch was auf die Liste setzen', default: true },
+  { id: 'reminders', icon: '🔁', label: 'Ab und zu', hint: 'Wenn z. B. Rauchmelder testen dran ist – und samstags, was noch offen ist', default: true },
   { id: 'shopping', icon: '🛒', label: 'Einkaufsliste', hint: 'Abends um 19 Uhr, was noch fehlt', default: false },
 ];

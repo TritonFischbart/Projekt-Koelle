@@ -94,7 +94,7 @@ früheren Gesprächen besprochen und entschieden wurde.
 | `firebase-messaging-sw.js` | Service Worker: zeigt Push-Nachrichten, wenn die App zu ist (Firebase-Werte doppelt eingetragen) |
 | `functions/index.js` | Versand-Dienst: Auslöser (neue Aktion/Abstimmung/Ausgabe, Test) + stündlicher Lauf |
 | `functions/logic.js` | Wer bekommt welche Nachricht, Texte (testbar: `node functions/test-logic.mjs`) |
-| `functions/shared/` | Wird beim Bereitstellen aus `js/` kopiert (chores, absences, money, calendar, config) – nicht einchecken |
+| `functions/shared/` | Wird beim Bereitstellen aus `js/` kopiert (chores, absences, money, calendar, config, reminders) – nicht einchecken |
 | `.github/workflows/deploy-functions.yml` | Stellt `functions/` bei Firebase bereit (braucht Secret `FIREBASE_SERVICE_ACCOUNT`) |
 | `firebase.json`, `.firebaserc` | Firebase-Projekt-Einstellungen für die Bereitstellung |
 | `js/demo.js` | Demo-Backend mit Beispieldaten (`?demo`) |
@@ -153,7 +153,7 @@ früheren Gesprächen besprochen und entschieden wurde.
 | `settings/radio` | WG-Radio: eigene Sender `stations[] {id, name, url}`, `playlistUrl` |
 | `shoppingTrips/{person}` | „Ich geh jetzt einkaufen“: `person, at` (ISO-Zeit); gilt 2 Std., „Bin zurück“ löscht |
 | `pushTokens/{token}` | Ein Gerät, das Nachrichten bekommt: `person, device` (ungültige räumt der Dienst auf) |
-| `pushSettings/{person}` | Welche Nachrichtenarten eine Person will: `types {invites, polls, expenses, notes, absences, chores, calendar, trips, shopping}` |
+| `pushSettings/{person}` | Welche Nachrichtenarten eine Person will: `types {invites, polls, expenses, notes, absences, chores, calendar, trips, reminders, shopping}` |
 | `pushTests` | „Test-Nachricht senden“ – der Dienst schickt sie und löscht den Eintrag |
 | `polls` | Abstimmungen: `question, options[], until?, time? ("19:30"), place?, votes {person: index}, closed, closedAt, closedBy` (Stimme per `votes.{person}` speichern) |
 
@@ -173,7 +173,9 @@ Einkäufe, die schon als Ausgabe eingetragen wurden, haben `expensed: true`.
 - **Große Überschrift** je Bereich (`#page-title`, `PAGE_TITLES`; Start/Einstellungen haben eigene); weggescrollt steht der
   Name klein in der Kopfzeile statt „Projekt Kölle“ (`updateTopbarTitle`).
 - **Rote Zahl am App-Symbol** (`updateAppBadge`, ab iOS 16.4 mit erlaubten Mitteilungen): offene Putzaufgabe + fehlende
-  Stimmen/Antworten/Bewertungen. Wird nur aktualisiert, wenn die App offen ist (der Service Worker setzt sie nicht).
+  Stimmen/Antworten/Bewertungen. Seit v66 (Okay von Lukas) zählt der Service Worker bei jeder Push-Nachricht, während die App
+  zu ist, um 1 hoch (Cache `koelle-badge`, Schlüssel `/__badge`, gleicher Speicher wie die App); beim Öffnen setzt die App
+  die Zahl wieder auf das, was wirklich offen ist.
 - **Lange drücken = Menü** (`data-menu` am Element, `showItemMenu` in `app.js`): Ausgaben (Bearbeiten, Nochmal eintragen,
   Löschen), Einkauf (Besorgt, Kategorie, Löschen), Kurz notiert (Bearbeiten, Kopieren, Löschen). Nicht bei Notizen im
   Schwarzen Brett – dort heißt lange drücken „verschieben“. Zeilen zur Seite wischen wurde bewusst nicht gebaut (kollidiert
@@ -184,8 +186,9 @@ Einkäufe, die schon als Ausgabe eingetragen wurden, haben `expensed: true`.
 - **PayPal-Link** (wie Splitwise): unter ⚙️ → Konto trägt jeder seinen PayPal.me-Namen ein (`members.paypal`); wer schuldet,
   sieht bei „So gleicht ihr aus“ den Knopf „PayPal“ mit eingetragenem Betrag. „Überwiesen ✓“ muss man danach weiter selbst tippen.
 - **🔁 Ab und zu** (Putzplan, wie Flatastic/Todoist): Rauchmelder testen, Heizung entlüften … alle 1/2/3/6/12 Monate,
-  „Erledigt ✓“ (mit Rückgängig), antippen = bearbeiten/löschen. Fällige machen den roten Punkt an „Putzplan“. Keine Push-Nachricht
-  (wäre eine neue Art – nur mit Lukas' Okay).
+  „Erledigt ✓“ (mit Rückgängig), antippen = bearbeiten/löschen. Fällige machen den roten Punkt an „Putzplan“.
+  **Push (Art `reminders`, Okay von Lukas, v66):** am Tag, an dem etwas fällig wird, um 10 Uhr an alle; samstags 11 Uhr eine
+  Liste, was noch offen ist (`reminderMessages` in `functions/logic.js`; `js/reminders.js` wird nach `functions/shared/` kopiert).
 - **Runde 2 (10. Dez. 2026, v65):** Ausgaben nach Monat gruppiert mit Monatssumme, Überschrift klebt beim Scrollen
   (`entryList`, `.entries-month.sticky`); Datum „Heute“/„Gestern“/„Fr., 4. Dez.“ (`friendlyDate`). Kalender-Tage kleben
   ebenfalls (`.day-title`, Höhe der Kopfzeile in `--topbar-h`). Beschreibung einer neuen Ausgabe schlägt frühere vor
@@ -405,7 +408,8 @@ Einkäufe, die schon als Ausgabe eingetragen wurden, haben `expensed: true`.
   Ergebnis beim Beenden (`closedBy`) · 💶 neue **oder geänderte** Ausgabe, die mich betrifft (mit Anteil
   „jetzt … (vorher …)“; Daueraufträge still; Abrechnen zählt nicht) · 📌 Schwarzes Brett: neue oder
   geänderte Notiz (nur Titel/Text, Verschieben/Anheften nicht) · 🌴 neue Abwesenheit · 🧹 Putzplan
-  (Mo 9 Uhr: deine Aufgabe; So 18 Uhr: falls noch offen) · 📅 Termine heute (8 Uhr) · 🛒 Einkaufsliste (19 Uhr).
+  (Mo 9 Uhr: deine Aufgabe; So 18 Uhr: falls noch offen) · 📅 Termine heute (8 Uhr) · 🛒 Einkaufsliste (19 Uhr) ·
+  🔁 Ab und zu (10 Uhr am Fälligkeitstag, Sa 11 Uhr was noch offen ist).
   Änderungen kamen am 5. Nov. 2026 dazu (Wunsch von Lukas: „wenn jemand etwas ändert“). Gelöschtes
   wird nicht gemeldet (wegen „Rückgängig“). 🏃 „Ich geh jetzt einkaufen“ · Funktionen: `pushTrip`, `pushExpenseChange`, `pushNote`,
   `pushInviteAnswer`, `pushPollClosed`, `pushAbsence`, `pushAbsenceChange`.

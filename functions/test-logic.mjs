@@ -1,7 +1,7 @@
 // Nur zum Testen (wird nicht bereitgestellt): node functions/test-logic.mjs
 process.env.TZ = 'Europe/Berlin';
 import assert from 'node:assert';
-import { wants, inviteMessages, pollMessages, expenseMessages, expenseChangeMessages, noteMessages, inviteAnswerMessages, pollClosedMessages, absenceMessages, tripMessages, quickNoteMessages, choreWeekStartMessages, choreReminderMessages, calendarMessages, shoppingMessages, dueJobs, weekChores } from './logic.js';
+import { wants, inviteMessages, pollMessages, expenseMessages, expenseChangeMessages, noteMessages, inviteAnswerMessages, pollClosedMessages, absenceMessages, tripMessages, quickNoteMessages, choreWeekStartMessages, choreReminderMessages, calendarMessages, shoppingMessages, dueJobs, weekChores, reminderMessages } from './logic.js';
 import { mondayOf, weekKey } from './shared/chores.js';
 
 // Einstellungen: Standard + eigene Wahl
@@ -83,6 +83,31 @@ assert.deepEqual(dueJobs(new Date(2026, 10, 8, 18)), ['choreReminder']);
 assert.deepEqual(dueJobs(new Date(2026, 10, 3, 8)), ['calendar']);
 assert.deepEqual(dueJobs(new Date(2026, 10, 3, 19)), ['shopping']);
 assert.deepEqual(dueJobs(new Date(2026, 10, 3, 12)), []);
+assert.deepEqual(dueJobs(new Date(2026, 10, 3, 10)), ['reminders']);
+assert.deepEqual(dueJobs(new Date(2026, 11, 12, 11)), ['remindersWeekly']); // Samstag
+
+// „Ab und zu“
+{
+  const now = new Date(2026, 11, 10, 10);
+  const rems = [
+    { name: 'Rauchmelder testen', every: 12, lastDone: '2025-12-10' }, // heute fällig
+    { name: 'Duschkopf entkalken', every: 3, lastDone: '2026-08-01' }, // seit Wochen fällig
+    { name: 'Heizung entlüften', every: 12, lastDone: '2026-11-01' }, // nicht fällig
+    { name: 'Fenster putzen', every: 3, lastDone: null }, // nie erledigt
+  ];
+  const daily = reminderMessages(rems, now);
+  assert.equal(daily.length, 3);
+  assert.equal(daily[0].type, 'reminders');
+  assert.ok(daily[0].title.includes('Rauchmelder testen'));
+  assert.ok(!daily[0].title.includes('Duschkopf'));
+  const weekly = reminderMessages(rems, now, { weekly: true });
+  assert.ok(weekly[0].body.includes('Duschkopf entkalken'));
+  assert.ok(weekly[0].body.includes('Fenster putzen'));
+  assert.ok(!weekly[0].body.includes('Rauchmelder'));
+  assert.ok(!weekly[0].body.includes('Heizung'));
+  assert.deepEqual(reminderMessages([], now), []);
+  assert.deepEqual(reminderMessages([{ name: 'X', every: 3, lastDone: '2026-12-01' }], now, { weekly: true }), []);
+}
 // „Ich geh jetzt einkaufen“: an die anderen, nicht bei „Bin zurück“ oder gleichem Start
 const trip = { person: 'lukas', at: '2026-11-25T14:00:00.000Z' };
 const tm = tripMessages(null, trip);

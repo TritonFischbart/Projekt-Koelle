@@ -13,6 +13,7 @@ on:
       - 'js/money.js'
       - 'js/calendar.js'
       - 'js/config.js'
+      - 'js/reminders.js'
       - 'firebase.json'
       - '.github/workflows/deploy-functions.yml'
   workflow_dispatch:
@@ -44,7 +45,7 @@ jobs:
         if: steps.check.outputs.ready == 'true'
         run: |
           mkdir -p functions/shared
-          cp js/chores.js js/absences.js js/money.js js/calendar.js js/config.js functions/shared/
+          cp js/chores.js js/absences.js js/money.js js/calendar.js js/config.js js/reminders.js functions/shared/
 
       - name: Abhängigkeiten installieren und Logik testen
         if: steps.check.outputs.ready == 'true'
