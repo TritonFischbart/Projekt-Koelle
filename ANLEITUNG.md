@@ -183,12 +183,12 @@ Am besten am **Computer** machen. Die Google-Seiten sind mal Deutsch, mal Englis
    (Heißt bei manchen noch **„APIs & Dienste“ → „OAuth-Zustimmungsbildschirm“** / *OAuth consent screen*.)
 3. Links auf **„Zielgruppe“** (*Audience*) gehen und schauen, was bei **Veröffentlichungsstatus** (*Publishing status*) steht:
    - **„In Produktion“** (*In production*): so lassen, weiter mit Schritt 4.
-   - **„Testen“** (*Testing*): Auf **„App veröffentlichen“** (*Publish app*) tippen → **„Bestätigen“** (*Confirm*).
-     Danach steht dort „In Produktion“. **Wichtig:** Solange „Testen“ eingestellt ist, lässt Google nur eingetragene
-     Testnutzer rein – alle anderen sehen „Access blocked … has not completed the Google verification process …
-     Error 403: access_denied“ (das ist am 10. Dez. 2026 passiert). Notlösung, falls Veröffentlichen nicht geht:
-     unten bei **„Testnutzer“** (*Test users*) → **„+ Nutzer hinzufügen“** (*Add users*) die Google-Adressen von
-     **dir, Jana und Jul** eintragen → **Speichern**.
+   - **„Testen“** (*Testing*): Unten bei **„Testnutzer“** (*Test users*) auf **„+ Nutzer hinzufügen“** (*Add users*)
+     tippen und die Google-Adressen von **dir, Jana und Jul** eintragen → **Speichern**. **Wichtig: alle drei!**
+     Wer fehlt, sieht beim „Termin eintragen“ „Access blocked … has not completed the Google verification process …
+     Error 403: access_denied“ (am 10. Dez. 2026 passiert, weil nur 2 Adressen eingetragen waren).
+     „App veröffentlichen“ (*Publish app*) ist meist ausgegraut, weil dafür die Seite „Branding“ komplett ausgefüllt
+     sein müsste – das braucht ihr zu dritt nicht.
 4. Links auf **„Datenzugriff“** (*Data access*) → **„Bereiche hinzufügen oder entfernen“** (*Add or remove scopes*).
 5. Im Suchfeld/Filter **`calendar.events`** eingeben. Häkchen bei der Zeile mit
    **`…/auth/calendar.events`** setzen → unten **„Aktualisieren“** (*Update*) → dann **„Speichern“** (*Save*).
