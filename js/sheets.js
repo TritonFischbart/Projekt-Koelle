@@ -147,7 +147,7 @@ export function enableLongPress(onMenu, root = document) {
         press = null;
         if (!target?.isConnected) return;
         swallow = { el: target, until: Date.now() + 1500 };
-        navigator.vibrate?.(10);
+        haptic();
         onMenu(target);
       }, 500),
     };
@@ -193,4 +193,26 @@ export function openActionMenu(title, items) {
     list.append(btn);
   });
   dialog.showModal();
+}
+
+/**
+ * Kurzes Antippen-Gefühl (Haptik) wie in Apple-Apps.
+ * iPhone (ab iOS 18): Safari lässt Websites nicht direkt vibrieren – ein unsichtbarer
+ * Schalter (`<input switch>`) gibt aber beim Umschalten das System-Feedback. Android: vibrate.
+ * Muss direkt beim Tippen aufgerufen werden.
+ */
+export function haptic() {
+  try {
+    if (navigator.vibrate) { navigator.vibrate(10); return; }
+    const label = document.createElement('label');
+    label.setAttribute('aria-hidden', 'true');
+    label.style.display = 'none';
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.setAttribute('switch', '');
+    label.append(input);
+    document.body.append(label);
+    label.click();
+    label.remove();
+  } catch { /* egal */ }
 }

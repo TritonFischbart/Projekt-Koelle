@@ -2,37 +2,37 @@
 
 // Die Nummer hinter ?v= bei jeder Änderung erhöhen (auch in index.html),
 // damit Handys sofort die neuen Dateien laden statt alter gespeicherter.
-import { PEOPLE, CATEGORIES, CHORES, PUSH_TYPES } from './config.js?v=66';
-import { parseEuro, formatEuro, splitAmount, itemShares, expenseShares, computeBalances, suggestTransfers } from './money.js?v=66';
+import { PEOPLE, CATEGORIES, CHORES, PUSH_TYPES } from './config.js?v=67';
+import { parseEuro, formatEuro, splitAmount, itemShares, expenseShares, computeBalances, suggestTransfers } from './money.js?v=67';
 import {
   mondayOf, addDays, isoWeek, weekKey, weekIndex, planWeek, weeksUntilDue,
   guessAreaIcon, DEFAULT_AREA_ICON, AREA_ICON_CHOICES,
-} from './chores.js?v=66';
-import { fetchEvents, groupByDay, newEventLink, eventResource, eventFormValues } from './calendar.js?v=66';
-import { SHOP_CATEGORIES, guessCategory, parseShoppingInput } from './shopcats.js?v=66';
-import { isAwayForWeek, isAwayOn, upcomingAbsences } from './absences.js?v=66';
-import { compressImage, RECEIPT_OPTIONS } from './images.js?v=66';
-import { isHomePlace, mapsRouteUrl, mapsSearchUrl } from './places.js?v=66';
-import { INVITE_TEMPLATES, isInviteActive, inviteWhen, guessInviteEmoji, inviteParticipants, isRatingOpen, ratingSummary, bestEvenings } from './invites.js?v=66';
-import { allStations, isStreamUrl, isWebUrl, playlistService } from './radio.js?v=66';
-import { visibleQuickNotes, agoText, QUICK_NOTE_MAX } from './quicknotes.js?v=66';
-import { monthKey, addMonths, initialLastBooked, dueMonths, recurringExpenseId } from './recurring.js?v=66';
-import { monthStats, monthTrend, currentMonth } from './stats.js?v=66';
-import { toPlain, expensesCsv } from './export.js?v=66';
-import { firebaseConfig } from './firebase-config.js?v=66';
-import { weisheitDesTages } from './koelsch.js?v=66';
-import { noteTextHtml, continueList } from './notetext.js?v=66';
-import { loadTips, upcomingTips, tipDay, searchTips, TIP_FILTERS } from './tipps.js?v=66';
-import { guessDateFromText, pollExpired, pollDay } from './polls.js?v=66';
-import { startIcons, icon } from './icons.js?v=66';
-import { REMINDER_EVERY, REMINDER_TEMPLATES, isDue, dueText, sortReminders, reminderIcon } from './reminders.js?v=66';
-import { askConfirm, closeSheet, enableSheetSwipe, enableLongPress, openActionMenu } from './sheets.js?v=66';
+} from './chores.js?v=67';
+import { fetchEvents, groupByDay, newEventLink, eventResource, eventFormValues } from './calendar.js?v=67';
+import { SHOP_CATEGORIES, guessCategory, parseShoppingInput } from './shopcats.js?v=67';
+import { isAwayForWeek, isAwayOn, upcomingAbsences } from './absences.js?v=67';
+import { compressImage, RECEIPT_OPTIONS } from './images.js?v=67';
+import { isHomePlace, mapsRouteUrl, mapsSearchUrl } from './places.js?v=67';
+import { INVITE_TEMPLATES, isInviteActive, inviteWhen, guessInviteEmoji, inviteParticipants, isRatingOpen, ratingSummary, bestEvenings } from './invites.js?v=67';
+import { allStations, isStreamUrl, isWebUrl, playlistService } from './radio.js?v=67';
+import { visibleQuickNotes, agoText, QUICK_NOTE_MAX } from './quicknotes.js?v=67';
+import { monthKey, addMonths, initialLastBooked, dueMonths, recurringExpenseId } from './recurring.js?v=67';
+import { monthStats, monthTrend, currentMonth } from './stats.js?v=67';
+import { toPlain, expensesCsv } from './export.js?v=67';
+import { firebaseConfig } from './firebase-config.js?v=67';
+import { weisheitDesTages } from './koelsch.js?v=67';
+import { noteTextHtml, continueList } from './notetext.js?v=67';
+import { loadTips, upcomingTips, tipDay, searchTips, TIP_FILTERS } from './tipps.js?v=67';
+import { guessDateFromText, pollExpired, pollDay } from './polls.js?v=67';
+import { startIcons, icon } from './icons.js?v=67';
+import { REMINDER_EVERY, REMINDER_TEMPLATES, isDue, dueText, sortReminders, reminderIcon } from './reminders.js?v=67';
+import { askConfirm, closeSheet, enableSheetSwipe, enableLongPress, openActionMenu, haptic } from './sheets.js?v=67';
 
 // Emojis der Bedienung als gezeichnete Symbole anzeigen (Daten bleiben unverändert)
 startIcons(document.body);
 
 const PERSON_IDS = PEOPLE.map((p) => p.id);
-// Versionsnummer aus der Adresse dieser Datei (app.js?v=66) – zeigt, ob das Handy die neueste Version hat
+// Versionsnummer aus der Adresse dieser Datei (app.js?v=67) – zeigt, ob das Handy die neueste Version hat
 const APP_VERSION = new URL(import.meta.url).searchParams.get('v') ?? '?';
 const $ = (selector) => document.querySelector(selector);
 
@@ -206,9 +206,9 @@ async function start() {
   const configured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('HIER');
   try {
     if (params.has('demo')) {
-      backend = (await import('./demo.js?v=66')).createDemoBackend();
+      backend = (await import('./demo.js?v=67')).createDemoBackend();
     } else if (configured) {
-      backend = (await import('./firebase.js?v=66')).createFirebaseBackend(firebaseConfig);
+      backend = (await import('./firebase.js?v=67')).createFirebaseBackend(firebaseConfig);
     } else {
       showScreen('setup');
       window.koelleIntro?.ready(null);
@@ -415,11 +415,12 @@ function switchTab(tab, direction = 0) {
   const restore = barOf(tab) === barOf(state.tab) ? 0 : (tabScroll[tab] ?? 0);
   state.tab = tab;
   document.querySelectorAll('.tab').forEach((section) => { section.hidden = section.id !== `tab-${tab}`; });
-  if (direction) {
+  {
+    // Weicher Übergang: beim Wischen seitlich, beim Antippen kurz einblenden
     const section = $(`#tab-${tab}`);
-    section.classList.remove('slide-from-right', 'slide-from-left');
+    section.classList.remove('slide-from-right', 'slide-from-left', 'tab-fade');
     void section.offsetWidth; // Animation neu starten
-    section.classList.add(direction > 0 ? 'slide-from-right' : 'slide-from-left');
+    section.classList.add(direction > 0 ? 'slide-from-right' : direction < 0 ? 'slide-from-left' : 'tab-fade');
   }
   const barTab = tab === 'kalender' ? 'start' : tab; // Einstellungen: kein Knopf unten markiert
   document.querySelectorAll('.tabbar button').forEach((b) => {
@@ -1026,6 +1027,7 @@ function findChore(docId) {
 function choreDoneThisWeek(docId) {
   const c = weekChores(thisMonday()).find((x) => x.docId === docId);
   if (!c) return;
+  haptic();
   saveChore(c, { doneBy: state.me, doneAt: backend.now() });
   toast(`${c.chore.name} erledigt – danke! 💪`, false, () => saveChore(c, { doneBy: null, doneAt: null }));
 }
@@ -1033,6 +1035,7 @@ function choreDoneThisWeek(docId) {
 function choreDone(docId) {
   const c = findChore(docId);
   if (!c) return;
+  haptic();
   saveChore(c, { doneBy: state.me, doneAt: backend.now() });
   toast(`${c.chore.name} erledigt – danke! 💪`, false, () => saveChore(c, { doneBy: null, doneAt: null }));
 }
@@ -1234,6 +1237,7 @@ function reminderTemplateEvery() {
 function reminderDone(id) {
   const r = state.reminders.find((x) => x.id === id);
   if (!r) return;
+  haptic();
   const before = { lastDone: r.lastDone ?? null, lastBy: r.lastBy ?? null };
   backend.update('reminders', id, { lastDone: todayISO(), lastBy: state.me }).catch(showError);
   toast(`${r.name} erledigt ✓`, false, () => backend.update('reminders', id, before).catch(showError));
@@ -1360,7 +1364,7 @@ function renderEinkauf() {
       <div class="card-head"><h2>Besorgt</h2><button class="link-btn" data-action="shop-clear">Liste aufräumen</button></div>
       <ul class="shop">${done.map((i) => `
         <li class="shop-row">
-          <button class="shop-item done" data-action="shop-toggle" data-id="${esc(i.id)}">
+          <button class="shop-item done${state.justDone?.id === i.id && Date.now() < state.justDone.until ? ' just-done' : ''}" data-action="shop-toggle" data-id="${esc(i.id)}">
             <span class="shop-check" aria-hidden="true">✓</span>
             <span class="shop-name">${i.amount ? `<span class="shop-amount">${esc(i.amount)}</span> ` : ''}${esc(i.name)}</span>
             <span class="shop-meta">von ${esc(personName(i.doneBy))}</span>
@@ -1373,7 +1377,7 @@ function renderEinkauf() {
   $('#shop-list').innerHTML = `
     ${tripCard()}
     <section class="card">
-      <div class="card-head"><h2>Fehlt noch</h2><span class="card-head-actions"><button class="link-btn" data-action="shop-share">Teilen</button><button class="link-btn" data-action="shoporder-open">↕️ Reihenfolge</button></span></div>
+      <div class="card-head"><h2>Fehlt noch</h2><span class="card-head-actions"><button class="link-btn" data-action="shop-share">${icon('share')} Teilen</button><button class="link-btn" data-action="shoporder-open">↕️ Reihenfolge</button></span></div>
       ${openList}
     </section>
     ${doneCard}`;
@@ -1596,6 +1600,8 @@ function shopToExpense() {
 function shopToggle(id) {
   const item = state.shopping.find((i) => i.id === id);
   if (!item) return;
+  haptic();
+  if (!item.doneBy) state.justDone = { id, until: Date.now() + 1200 };
   backend.update('shopping', id, item.doneBy
     ? { doneBy: null, doneAt: null }
     : { doneBy: state.me, doneAt: backend.now() }).catch(showError);
