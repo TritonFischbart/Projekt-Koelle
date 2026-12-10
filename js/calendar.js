@@ -127,15 +127,25 @@ export function addDaysIso(iso, n) {
 
 // Formular -> Termin für Google. Ganztägig: Google zählt das Ende "exklusiv" (Tag danach).
 // Mit Uhrzeit: Endet er vor dem Anfang (z. B. 22:00–02:00), geht er bis zum nächsten Tag.
-export function eventResource({ title, allDay, date, dateTo, from, to, location = '', description = '' }) {
+export function eventResource({ title, allDay, date, dateTo, from, to, location = '', description = '' }, { patch = false } = {}) {
   const body = { summary: title.trim(), location: location.trim(), description: description.trim() };
+  // Beim Ändern (PATCH) mischt Google die alten Felder dazu. Deshalb das jeweils andere Feld ausdrücklich
+  // leeren (null) – sonst stehen „date“ und „dateTime“ gleichzeitig drin → „Invalid start time“.
   if (allDay) {
-    body.start = { date };
-    body.end = { date: addDaysIso(dateTo && dateTo >= date ? dateTo : date, 1) };
+    body.start = { date, dateTime: null, timeZone: null };
+    body.end = { date: addDaysIso(dateTo && dateTo >= date ? dateTo : date, 1), dateTime: null, timeZone: null };
   } else {
-    const endDay = to > from ? date : addDaysIso(date, 1);
-    body.start = { dateTime: `${date}T${from}:00`, timeZone: TIME_ZONE };
-    body.end = { dateTime: `${endDay}T${to}:00`, timeZone: TIME_ZONE };
+    // iPhones liefern die Uhrzeit manchmal mit Sekunden („09:00:00“) – nur Stunden:Minuten verwenden
+    const hhmm = (t) => String(t).slice(0, 5);
+    const start = hhmm(from);
+    const end = hhmm(to);
+    const endDay = end > start ? date : addDaysIso(date, 1);
+    body.start = { dateTime: `${date}T${start}:00`, timeZone: TIME_ZONE, date: null };
+    body.end = { dateTime: `${endDay}T${end}:00`, timeZone: TIME_ZONE, date: null };
+  }
+  if (!patch) {
+    // Neuer Termin: die null-Felder weglassen
+    for (const side of [body.start, body.end]) for (const k of Object.keys(side)) if (side[k] === null) delete side[k];
   }
   return body;
 }
