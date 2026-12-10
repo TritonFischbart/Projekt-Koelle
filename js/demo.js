@@ -1,8 +1,8 @@
 // Demo-Modus (Adresse mit ?demo am Ende): Beispieldaten nur im Browser,
 // damit man die Seite ohne Firebase ausprobieren kann. Nichts wird gespeichert.
 
-import { weekKey } from './chores.js?v=57';
-import { normalizeEvent } from './calendar.js?v=57';
+import { weekKey } from './chores.js?v=58';
+import { normalizeEvent } from './calendar.js?v=58';
 
 // Gezeichneter Beispiel-Kassenbon
 function demoReceipt() {
@@ -88,9 +88,12 @@ export function createDemoBackend() {
       { id: 'inv1', emoji: '🍳', title: 'Ich koche – wer isst mit?', note: 'Spaghetti Bolo', kind: 'food',
         at: (() => { const d = new Date(); d.setHours(23, 59, 0, 0); return d.toISOString(); })(),
         responses: { julian: 'yes' }, createdBy: 'jana', createdAt: created(0) },
+      { id: 'inv2', emoji: '🧗', title: 'Bouldern', note: 'Schuhe kann man leihen', place: 'Boulderwelt Köln', kind: 'other',
+        at: (() => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(18, 30, 0, 0); return d.toISOString(); })(),
+        responses: {}, createdBy: 'lukas', createdAt: created(0) },
     ],
     polls: [
-      { id: 'p1', question: 'Pizza oder Sushi am Freitag?', options: ['Pizza 🍕', 'Sushi 🍣', 'Selber kochen'], until: dayIso((5 - new Date().getDay() + 7) % 7), votes: { jana: 1, julian: 0 }, closed: false, createdBy: 'jana', createdAt: created(1) },
+      { id: 'p1', question: 'Pizza oder Sushi am Freitag?', options: ['Pizza 🍕', 'Sushi 🍣', 'Selber kochen'], until: dayIso((5 - new Date().getDay() + 7) % 7), time: '19:30', place: 'Venloer Straße, Köln-Ehrenfeld', votes: { jana: 1, julian: 0 }, closed: false, createdBy: 'jana', createdAt: created(1) },
       { id: 'p0', question: 'Grillen gestern?', options: ['Ja', 'Nein'], until: dayIso(-1), votes: {}, closed: false, createdBy: 'julian', createdAt: created(3) },
     ],
     notes: [

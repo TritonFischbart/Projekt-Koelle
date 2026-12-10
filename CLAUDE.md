@@ -85,6 +85,7 @@ früheren Gesprächen besprochen und entschieden wurde.
 | `js/notetext.js` | Schwarzes Brett: Aufzählungen erkennen/anzeigen, Liste beim Tippen fortsetzen |
 | `js/tipps.js`, `data/wochentipps.json` | Wochentipps „Diese Woche in Ehrenfeld“ (Startseite) |
 | `js/koelsch.js` | Geheimnis: Kölsche Weisheit des Tages (Tipp auf „Projekt Kölle“) |
+| `js/places.js` | Orte: Google-Maps-Route (`mapsRouteUrl`), Orte in der Wohnung erkennen (`isHomePlace`, kein Link) |
 | `js/radio.js` | WG-Radio: feste Sender (`DEFAULT_STATIONS`), Prüfung eigener Stream-/Playlist-Links |
 | `js/quicknotes.js` | „Kurz notiert“: welche Zettel sichtbar sind (7 Tage), „vor 5 Min.“ |
 | `js/firebase.js` | Firebase-Anbindung (Backend), inkl. Push ein/aus |
@@ -143,7 +144,7 @@ früheren Gesprächen besprochen und entschieden wurde.
 | `settings/backup` | Wann zuletzt gesichert wurde (`at`, `by`) |
 | `settings/einkauf` | Eigene Reihenfolge der Einkaufs-Kategorien (`order[]`) |
 | `absences` | Abwesenheiten: `person, from, to ("2026-11-10"), note, createdBy, updatedBy` |
-| `invites` | „Wer hat Bock?“: `emoji, title, note, at (ISO oder null = jetzt), kind (food/other), responses {person: yes/no}`, `ratings {person: 1–5}` |
+| `invites` | „Wer hat Bock?“: `emoji, title, note, place?, at (ISO oder null = jetzt), kind (food/other), responses {person: yes/no}`, `ratings {person: 1–5}` |
 | `quickNotes` | „Kurz notiert“ (Startseite): `text, createdBy, createdAt, updatedBy?` |
 | `receiptImages` | Kassenbon-Fotos: `expenseId, data` (JPEG-Data-URL, ~≤ 250 KB), `width, height` – werden **nur bei Bedarf** geladen (`getWhere`) |
 | `settings/radio` | WG-Radio: eigene Sender `stations[] {id, name, url}`, `playlistUrl` |
@@ -151,13 +152,21 @@ früheren Gesprächen besprochen und entschieden wurde.
 | `pushTokens/{token}` | Ein Gerät, das Nachrichten bekommt: `person, device` (ungültige räumt der Dienst auf) |
 | `pushSettings/{person}` | Welche Nachrichtenarten eine Person will: `types {invites, polls, expenses, notes, absences, chores, calendar, trips, shopping}` |
 | `pushTests` | „Test-Nachricht senden“ – der Dienst schickt sie und löscht den Eintrag |
-| `polls` | Abstimmungen: `question, options[], until?, votes {person: index}, closed, closedAt, closedBy` (Stimme per `votes.{person}` speichern) |
+| `polls` | Abstimmungen: `question, options[], until?, time? ("19:30"), place?, votes {person: index}, closed, closedAt, closedBy` (Stimme per `votes.{person}` speichern) |
 
 Ausgaben aus Daueraufträgen haben die feste ID `rec_{auftrag}_{monat}` und das Feld
 `recurringId` – so wird auch bei zwei gleichzeitig geöffneten Handys nichts doppelt gebucht.
 Einkäufe, die schon als Ausgabe eingetragen wurden, haben `expensed: true`.
 
 ## Funktionen und Entscheidungen
+
+### 📍 Orte und Uhrzeiten bei Terminen (Wunsch von Lukas, 10. Dez. 2026)
+- Überall, wo es um Termine geht, gibt es einen Ort mit **Route in Google Maps** (`placeLink` in `app.js`, Link
+  `google.com/maps/dir/?api=1&destination=…` öffnet auf dem Handy die Maps-App): „Wer hat Bock?“ (Feld `place`),
+  Abstimmungen (`place` + Uhrzeit `time`), Kalender-Termine („Hin navigieren“ im Termin-Fenster), Wochentipps (Ort antippen;
+  Rest der Kachel öffnet weiter die Quelle). Orte in der Wohnung („Wohnzimmer“, „bei Jana“) bekommen keinen Link.
+- **Bearbeiten**: „Wer hat Bock?“-Aktionen kann der Ersteller jetzt bearbeiten (Was, Wann, Wo, Notiz; Antworten bleiben).
+  Bei Abstimmungen öffnet „📅“ das Fenster „Wann und wo?“ (Datum, Uhrzeit, Ort). Kalender-Termine hatten Ort/Uhrzeit schon.
 
 ### Allgemein
 - Name **„Projekt Kölle“**, Logo (seit 4. Nov. 2026, Wunsch von Lukas nach einem Foto des Mosaiks in

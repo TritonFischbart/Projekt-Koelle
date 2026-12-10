@@ -1,6 +1,6 @@
 # 📋 Stand & Aufgaben – Projekt Kölle
 
-Stand: **10. Dez. 2026** (Version 57). Diese Datei sammelt alles Offene an einem Ort.
+Stand: **10. Dez. 2026** (Version 58). Diese Datei sammelt alles Offene an einem Ort.
 Künftige Sitzungen: hier nachsehen, erledigte Punkte abhaken, Neues ergänzen.
 Ausführliche Details zu jeder Funktion stehen in `CLAUDE.md`.
 
@@ -8,6 +8,7 @@ Ausführliche Details zu jeder Funktion stehen in `CLAUDE.md`.
 
 | Wann | Was |
 |---|---|
+| 10.12. | 📍 **Orte mit Route und Uhrzeiten**: „Wer hat Bock?“ und Abstimmungen haben Ort (Route in Google Maps) und Uhrzeit, auch nachträglich bearbeitbar; Kalender-Termine „Hin navigieren“; Wochentipps-Orte antippbar. |
 | 10.12. | 👋 **Intro beim Öffnen**: Strahlenkranz, Wappen und Begrüßung auf Kölsch mit Namen (bei jedem Start der App, nicht nach „nach unten ziehen“; Antippen überspringt). |
 | 10.12. | 🎨 **Neues Kölle-Design**: eigene Schriften, gezeichnete Symbole statt Emojis, schwebende Leiste, Strahlenkranz-Muster – angelehnt an die Kreidezeit, aber eigenständig. Inhalte unverändert. |
 | 30.11. | 🙋 **Wer hat Bock?**: neben „Jetzt / Heute / Morgen“ gibt es „📅 Anderer Tag …“ mit freier Datums- und Uhrzeitwahl (auch fürs nächste Jahr). |

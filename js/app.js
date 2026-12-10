@@ -2,34 +2,35 @@
 
 // Die Nummer hinter ?v= bei jeder Änderung erhöhen (auch in index.html),
 // damit Handys sofort die neuen Dateien laden statt alter gespeicherter.
-import { PEOPLE, CATEGORIES, CHORES, PUSH_TYPES } from './config.js?v=57';
-import { parseEuro, formatEuro, splitAmount, itemShares, expenseShares, computeBalances, suggestTransfers } from './money.js?v=57';
+import { PEOPLE, CATEGORIES, CHORES, PUSH_TYPES } from './config.js?v=58';
+import { parseEuro, formatEuro, splitAmount, itemShares, expenseShares, computeBalances, suggestTransfers } from './money.js?v=58';
 import {
   mondayOf, addDays, isoWeek, weekKey, weekIndex, planWeek, weeksUntilDue,
   guessAreaIcon, DEFAULT_AREA_ICON, AREA_ICON_CHOICES,
-} from './chores.js?v=57';
-import { fetchEvents, groupByDay, newEventLink, eventResource, eventFormValues } from './calendar.js?v=57';
-import { SHOP_CATEGORIES, guessCategory, parseShoppingInput } from './shopcats.js?v=57';
-import { isAwayForWeek, isAwayOn, upcomingAbsences } from './absences.js?v=57';
-import { compressImage, RECEIPT_OPTIONS } from './images.js?v=57';
-import { INVITE_TEMPLATES, isInviteActive, inviteWhen, guessInviteEmoji, inviteParticipants, isRatingOpen, ratingSummary, bestEvenings } from './invites.js?v=57';
-import { allStations, isStreamUrl, isWebUrl, playlistService } from './radio.js?v=57';
-import { visibleQuickNotes, agoText, QUICK_NOTE_MAX } from './quicknotes.js?v=57';
-import { monthKey, addMonths, initialLastBooked, dueMonths, recurringExpenseId } from './recurring.js?v=57';
-import { monthStats, monthTrend, currentMonth } from './stats.js?v=57';
-import { toPlain, expensesCsv } from './export.js?v=57';
-import { firebaseConfig } from './firebase-config.js?v=57';
-import { weisheitDesTages } from './koelsch.js?v=57';
-import { noteTextHtml, continueList } from './notetext.js?v=57';
-import { loadTips, upcomingTips, tipDay, searchTips, TIP_FILTERS } from './tipps.js?v=57';
-import { guessDateFromText, pollExpired, pollDay } from './polls.js?v=57';
-import { startIcons } from './icons.js?v=57';
+} from './chores.js?v=58';
+import { fetchEvents, groupByDay, newEventLink, eventResource, eventFormValues } from './calendar.js?v=58';
+import { SHOP_CATEGORIES, guessCategory, parseShoppingInput } from './shopcats.js?v=58';
+import { isAwayForWeek, isAwayOn, upcomingAbsences } from './absences.js?v=58';
+import { compressImage, RECEIPT_OPTIONS } from './images.js?v=58';
+import { isHomePlace, mapsRouteUrl, mapsSearchUrl } from './places.js?v=58';
+import { INVITE_TEMPLATES, isInviteActive, inviteWhen, guessInviteEmoji, inviteParticipants, isRatingOpen, ratingSummary, bestEvenings } from './invites.js?v=58';
+import { allStations, isStreamUrl, isWebUrl, playlistService } from './radio.js?v=58';
+import { visibleQuickNotes, agoText, QUICK_NOTE_MAX } from './quicknotes.js?v=58';
+import { monthKey, addMonths, initialLastBooked, dueMonths, recurringExpenseId } from './recurring.js?v=58';
+import { monthStats, monthTrend, currentMonth } from './stats.js?v=58';
+import { toPlain, expensesCsv } from './export.js?v=58';
+import { firebaseConfig } from './firebase-config.js?v=58';
+import { weisheitDesTages } from './koelsch.js?v=58';
+import { noteTextHtml, continueList } from './notetext.js?v=58';
+import { loadTips, upcomingTips, tipDay, searchTips, TIP_FILTERS } from './tipps.js?v=58';
+import { guessDateFromText, pollExpired, pollDay } from './polls.js?v=58';
+import { startIcons } from './icons.js?v=58';
 
 // Emojis der Bedienung als gezeichnete Symbole anzeigen (Daten bleiben unverändert)
 startIcons(document.body);
 
 const PERSON_IDS = PEOPLE.map((p) => p.id);
-// Versionsnummer aus der Adresse dieser Datei (app.js?v=57) – zeigt, ob das Handy die neueste Version hat
+// Versionsnummer aus der Adresse dieser Datei (app.js?v=58) – zeigt, ob das Handy die neueste Version hat
 const APP_VERSION = new URL(import.meta.url).searchParams.get('v') ?? '?';
 const $ = (selector) => document.querySelector(selector);
 
@@ -202,9 +203,9 @@ async function start() {
   const configured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('HIER');
   try {
     if (params.has('demo')) {
-      backend = (await import('./demo.js?v=57')).createDemoBackend();
+      backend = (await import('./demo.js?v=58')).createDemoBackend();
     } else if (configured) {
-      backend = (await import('./firebase.js?v=57')).createFirebaseBackend(firebaseConfig);
+      backend = (await import('./firebase.js?v=58')).createFirebaseBackend(firebaseConfig);
     } else {
       showScreen('setup');
       window.koelleIntro?.ready(null);
@@ -1444,11 +1445,11 @@ function openKoelsch() {
 function openEvent(id) {
   const e = state.calendar.events?.find((x) => x.id === id);
   if (!e) return;
-  const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.location)}`;
   $('#event-body').innerHTML = `
     <h2 class="event-detail-title${e.hiddenTitle ? ' muted' : ''}">${esc(e.title)}</h2>
     <p class="event-detail-row"><span aria-hidden="true">🕒</span><span>${esc(eventWhen(e))}</span></p>
-    ${e.location ? `<p class="event-detail-row"><span aria-hidden="true">📍</span><a href="${esc(maps)}" target="_blank" rel="noopener">${esc(e.location)}</a></p>` : ''}
+    ${e.location ? `<p class="event-detail-row"><span aria-hidden="true">📍</span><a href="${esc(mapsSearchUrl(e.location))}" target="_blank" rel="noopener">${esc(e.location)}</a></p>` : ''}
+    ${e.location && !isHomePlace(e.location) ? `<a class="btn outline full" href="${esc(mapsRouteUrl(e.location))}" target="_blank" rel="noopener">📍 Hin navigieren (Google Maps)</a>` : ''}
     ${e.description ? `<div class="event-detail-desc">${linkify(esc(e.description))}</div>` : ''}
     ${e.hiddenTitle ? '' : `<div class="form-actions">
       <button type="button" class="btn outline" data-action="event-delete" data-id="${esc(e.id)}">Löschen</button>
@@ -2288,16 +2289,16 @@ function tipsListHtml(all, today) {
   return `
     ${q ? `<p class="hint left tips-count">${found.length} ${found.length === 1 ? 'Treffer' : 'Treffer'}</p>` : ''}
     <ul class="tips">${shown.map((t) => `
-      <li><a class="tip" href="${esc(t.url ?? '#')}" target="_blank" rel="noopener">
+      <li><div class="tip">
         <span class="tip-emoji" aria-hidden="true">${esc(t.emoji ?? '📍')}</span>
         <span class="tip-main">
-          <span class="tip-title">${esc(t.title)}</span>
+          <a class="tip-title tip-link" href="${esc(t.url ?? '#')}" target="_blank" rel="noopener">${esc(t.title)}</a>
           <span class="tip-sub">${esc(tipDay(t, today))}${t.time ? ` · ${esc(t.time)}` : ''}</span>
-          ${t.place ? `<span class="tip-text">📍 ${esc(t.place)}</span>` : ''}
+          ${t.place ? `<span class="tip-place">${placeLink(t.place)}</span>` : ''}
           ${t.text ? `<span class="tip-text">${esc(t.text)}</span>` : ''}
         </span>
         <span class="tip-arrow" aria-hidden="true">›</span>
-      </a></li>`).join('')}</ul>
+      </div></li>`).join('')}</ul>
     ${!q && found.length > 4 ? `<button class="link-btn tips-more" data-action="tips-toggle">${state.tipsAll ? 'Weniger anzeigen' : `Alle ${found.length} Tipps anzeigen`}</button>` : ''}`;
 }
 
@@ -2788,6 +2789,15 @@ function deleteRadioStation() {
 
 // ---------- Wer hat Bock? ----------
 
+// Ort als Link: Antippen startet die Route in Google Maps (außer bei Orten in der Wohnung)
+function placeLink(place) {
+  if (!place) return '';
+  const text = `<span aria-hidden="true">📍</span> <span class="free">${esc(place)}</span>`;
+  return isHomePlace(place)
+    ? `<span class="place-link">${text}</span>`
+    : `<a class="place-link" href="${esc(mapsRouteUrl(place))}" target="_blank" rel="noopener" aria-label="Route nach ${esc(place)} in Google Maps">${text} <span class="place-go">Route ›</span></a>`;
+}
+
 const activeInvites = () => state.invites
   .filter((i) => isInviteActive(i, toMillis(i.createdAt)))
   .sort((a, b) => (Date.parse(a.at ?? '') || toMillis(a.createdAt)) - (Date.parse(b.at ?? '') || toMillis(b.createdAt)));
@@ -2809,13 +2819,15 @@ function invitesCard() {
             <small>${esc(personName(inv.createdBy))} · ${esc(inviteWhen(inv))}${inv.note ? ` · ${esc(inv.note)}` : ''}</small>
           </span>
         </div>
+        ${inv.place ? `<p class="invite-place">${placeLink(inv.place)}</p>` : ''}
         <div class="invite-people">
           <span class="invite-yes">${yes.map((id) => avatar(id, true)).join('')} <span>${count}</span></span>
           ${no.length ? `<span class="invite-no">nicht dabei: ${no.map((id) => esc(personName(id))).join(', ')}</span>` : ''}
         </div>
         <div class="invite-actions">
           ${mine
-            ? `<button class="link-btn" data-action="invite-delete" data-id="${esc(inv.id)}">Absagen</button>`
+            ? `<button class="link-btn" data-action="invite-edit" data-id="${esc(inv.id)}">Bearbeiten</button>
+               <button class="link-btn" data-action="invite-delete" data-id="${esc(inv.id)}">Absagen</button>`
             : `<button class="btn small${myAnswer === 'yes' ? ' primary' : ''}" data-action="invite-answer" data-id="${esc(inv.id)}" data-answer="yes">Bin dabei 👍</button>
                <button class="btn small${myAnswer === 'no' ? ' chosen-no' : ''}" data-action="invite-answer" data-id="${esc(inv.id)}" data-answer="no">Diesmal nicht</button>`}
         </div>
@@ -2841,24 +2853,46 @@ function invitesCard() {
   });
 }
 
-function openInviteForm() {
-  $('#i-templates').innerHTML = INVITE_TEMPLATES.map((t, i) => `
+function openInviteForm(inv = null) {
+  state.inviteEditId = inv?.id ?? null;
+  $('#i-head').textContent = inv ? 'Aktion bearbeiten' : 'Wer hat Bock?';
+  $('#i-save').textContent = inv ? 'Speichern' : 'Reinstellen';
+  $('#i-templates').hidden = Boolean(inv);
+  $('#i-templates').innerHTML = inv ? '' : INVITE_TEMPLATES.map((t, i) => `
     <button type="button" class="chip-btn" data-action="invite-template" data-index="${i}">${t.emoji} ${esc(t.title)}</button>`).join('');
-  $('#i-emoji').value = '🙋';
-  $('#i-title').value = '';
-  $('#i-note').value = '';
-  $('#invite-form input[name=iWhen][value=now]').checked = true;
-  $('#i-time').hidden = true;
-  $('#i-date').hidden = true;
-  // Datum: frühestens heute, vorausgewählt übermorgen (heute/morgen haben eigene Knöpfe)
+  $('#i-emoji').value = inv?.emoji || '🙋';
+  $('#i-title').value = inv?.title ?? '';
+  $('#i-place').value = inv?.place ?? '';
+  $('#i-note').value = inv?.note ?? '';
+  // Wann? Beim Bearbeiten den gespeicherten Zeitpunkt vorauswählen
+  let when = 'now';
   const later = new Date();
   later.setDate(later.getDate() + 2);
+  let date = isoDay(later); // vorausgewählt übermorgen (heute/morgen haben eigene Knöpfe)
+  let time = '19:00';
+  if (inv?.at) {
+    const at = new Date(inv.at);
+    const today = new Date();
+    const diff = Math.round((new Date(at.getFullYear(), at.getMonth(), at.getDate()) - new Date(today.getFullYear(), today.getMonth(), today.getDate())) / 86400000);
+    when = diff === 0 ? 'today' : diff === 1 ? 'tomorrow' : 'date';
+    if (when === 'date') date = isoDay(at);
+    time = `${String(at.getHours()).padStart(2, '0')}:${String(at.getMinutes()).padStart(2, '0')}`;
+  }
+  $(`#invite-form input[name=iWhen][value=${when}]`).checked = true;
+  $('#i-time').value = time;
+  $('#i-time').hidden = when === 'now';
+  $('#i-date').hidden = when !== 'date';
   $('#i-date').min = isoDay(new Date());
-  $('#i-date').value = isoDay(later);
+  $('#i-date').value = date;
   $('#i-error').textContent = '';
-  state.inviteKind = 'other';
-  state.inviteEmojiChosen = false;
+  state.inviteKind = inv?.kind ?? 'other';
+  state.inviteEmojiChosen = Boolean(inv);
   $('#invite-dialog').showModal();
+}
+
+function editInvite(id) {
+  const inv = state.invites.find((i) => i.id === id);
+  if (inv) openInviteForm(inv);
 }
 
 function useInviteTemplate(index) {
@@ -2878,6 +2912,7 @@ function onSubmitInvite(event) {
   }
   const when = $('#invite-form input[name=iWhen]:checked').value;
   let at = null;
+  const editing = state.invites.find((i) => i.id === state.inviteEditId);
   if (when !== 'now') {
     const [h, m] = ($('#i-time').value || '19:00').split(':').map(Number);
     let d = new Date();
@@ -2899,10 +2934,15 @@ function onSubmitInvite(event) {
   }
   // "Kochen" erkennt die App auch am Text, damit Portionen gezählt werden
   const kind = state.inviteKind === 'food' || /koch|essen|mitessen|grill|back/i.test(title) ? 'food' : 'other';
-  backend.add('invites', {
-    emoji: $('#i-emoji').value.trim() || '🙋', title, note: $('#i-note').value.trim(), at, kind,
-    responses: {}, createdBy: state.me, createdAt: backend.now(),
-  }).catch(showError);
+  const fields = { emoji: $('#i-emoji').value.trim() || '🙋', title, note: $('#i-note').value.trim(), place: $('#i-place').value.trim(), at, kind };
+  if (editing) {
+    // „Jetzt“ bleibt „jetzt“ (zählt ab dem Reinstellen), Antworten bleiben erhalten
+    backend.update('invites', editing.id, { ...fields, updatedBy: state.me }).catch(showError);
+    $('#invite-dialog').close();
+    toast('Gespeichert ✓');
+    return;
+  }
+  backend.add('invites', { ...fields, responses: {}, createdBy: state.me, createdAt: backend.now() }).catch(showError);
   $('#invite-dialog').close();
   toast('Reingestellt ✓ Die anderen sehen es auf der Startseite.');
 }
@@ -2935,8 +2975,9 @@ function pollsCard() {
     return `
       <div class="poll${p.closed ? ' closed' : ''}">
         <p class="poll-question"><span class="free">${esc(p.question)}</span>${p.closed
-          ? (p.until ? ` <span class="poll-date">📅 ${pollDay(p.until)}</span>` : '')
-          : ` <button type="button" class="poll-date${p.until ? '' : ' empty'}" data-action="poll-date" data-id="${esc(p.id)}" aria-label="${p.until ? `Datum ${pollDay(p.until)} ändern` : 'Datum festlegen'}">📅 ${p.until ? pollDay(p.until) : 'Wann?'}</button>`}</p>
+          ? (p.until ? ` <span class="poll-date">📅 ${pollWhen(p)}</span>` : '')
+          : ` <button type="button" class="poll-date${p.until ? '' : ' empty'}" data-action="poll-date" data-id="${esc(p.id)}" aria-label="${p.until ? `Wann und wo: ${pollWhen(p)} – ändern` : 'Datum, Uhrzeit und Ort festlegen'}">📅 ${p.until ? pollWhen(p) : 'Wann?'}</button>`}</p>
+        ${p.place ? `<p class="poll-place">${placeLink(p.place)}</p>` : ''}
         <div class="poll-options">${p.options.map((opt, i) => `
           <button class="poll-option${votes[state.me] === i ? ' mine' : ''}${p.closed && max > 0 && counts[i].length === max ? ' winner' : ''}"
             ${p.closed ? 'disabled' : `data-action="poll-vote" data-id="${esc(p.id)}" data-index="${i}"`}>
@@ -2963,6 +3004,9 @@ function pollsCard() {
   });
 }
 
+// "Fr, 20.11." bzw. "Fr, 20.11. · 19:30"
+const pollWhen = (p) => `${pollDay(p.until)}${p.time ? ` · ${p.time}` : ''}`;
+
 function pollOptionInput(value = '') {
   return `<input class="poll-input" maxlength="60" placeholder="Antwort" value="${esc(value)}" autocomplete="off">`;
 }
@@ -2970,6 +3014,8 @@ function pollOptionInput(value = '') {
 function openPollForm() {
   $('#p-question').value = '';
   $('#p-date').value = '';
+  $('#p-time').value = '';
+  $('#p-place').value = '';
   state.pollDateChosen = false;
   $('#p-options').innerHTML = pollOptionInput() + pollOptionInput();
   $('#p-error').textContent = '';
@@ -2987,7 +3033,13 @@ function onSubmitPoll(event) {
     return;
   }
   const until = $('#p-date').value || null;
-  backend.add('polls', { question, options, until, votes: {}, closed: false, createdBy: state.me, createdAt: backend.now() }).catch(showError);
+  if (!until && $('#p-time').value) {
+    $('#p-error').textContent = 'Zur Uhrzeit fehlt noch das Datum.';
+    return;
+  }
+  const time = until ? $('#p-time').value || null : null;
+  const place = $('#p-place').value.trim();
+  backend.add('polls', { question, options, until, time, place, votes: {}, closed: false, createdBy: state.me, createdAt: backend.now() }).catch(showError);
   $('#poll-dialog').close();
   toast('Abstimmung gestartet ✓');
 }
@@ -3000,6 +3052,8 @@ function openPollDate(id) {
   state.pollDateId = id;
   $('#pd-question').textContent = poll.question;
   $('#pd-date').value = poll.until ?? guessDateFromText(poll.question) ?? '';
+  $('#pd-time').value = poll.time ?? '';
+  $('#pd-place').value = poll.place ?? '';
   $('#pd-clear').hidden = !poll.until;
   $('#poll-date-dialog').showModal();
 }
@@ -3007,10 +3061,12 @@ function openPollDate(id) {
 function savePollDate(value) {
   const id = state.pollDateId;
   if (!id) return;
-  backend.update('polls', id, { until: value || null }).catch(showError);
+  const place = $('#pd-place').value.trim();
+  const time = value ? $('#pd-time').value || null : null;
+  backend.update('polls', id, { until: value || null, time, place }).catch(showError);
   $('#poll-date-dialog').close();
   const today = isoDay(new Date());
-  toast(!value ? 'Datum entfernt' : value < today ? 'Datum gespeichert – der Tag ist vorbei, die Abstimmung verschwindet.' : `Gespeichert ✓ Verschwindet nach ${pollDay(value)}`);
+  toast(!value ? 'Gespeichert ✓ (ohne Datum)' : value < today ? 'Gespeichert – der Tag ist vorbei, die Abstimmung verschwindet.' : `Gespeichert ✓ Verschwindet nach ${pollDay(value)}`);
 }
 
 function votePoll(id, index) {
@@ -3584,6 +3640,7 @@ function onClick(event) {
     case 'invite-template': useInviteTemplate(Number(el.dataset.index)); break;
     case 'invite-answer': answerInvite(el.dataset.id, el.dataset.answer); break;
     case 'invite-delete': deleteInvite(el.dataset.id); break;
+    case 'invite-edit': editInvite(el.dataset.id); break;
     case 'poll-add-option':
       if (document.querySelectorAll('#p-options .poll-input').length < 6) $('#p-options').insertAdjacentHTML('beforeend', pollOptionInput());
       break;
