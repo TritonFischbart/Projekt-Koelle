@@ -8,19 +8,36 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Kölle">
   <title>Projekt Kölle</title>
-  <link rel="icon" href="icons/icon.svg?v=61" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=61">
-  <link rel="manifest" href="manifest.webmanifest?v=61">
-  <link rel="stylesheet" href="css/style.css?v=61">
-  <script type="module" src="js/app.js?v=61"></script>
+  <link rel="icon" href="icons/icon.svg?v=62" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=62">
+  <link rel="manifest" href="manifest.webmanifest?v=62">
+  <link rel="stylesheet" href="css/style.css?v=62">
+  <script type="module" src="js/app.js?v=62"></script>
 </head>
 <body>
-  <!-- Intro beim Öffnen: Strahlenkranz, Wappen, Begrüßung auf Kölsch (bei jedem Start der App, Antippen überspringt) -->
+  <!-- Intro beim Öffnen: Schriftzug KÖLLE, die Stadt zeichnet sich als Linie, Begrüßung auf Kölsch, eure WG
+       (bei jedem Start der App, Antippen überspringt) -->
   <div id="intro" class="intro" hidden aria-hidden="true">
-    <div class="intro-rays"></div>
+    <div class="intro-glow"></div>
     <div class="intro-stage">
-      <img class="intro-logo" src="icons/icon.svg?v=61" alt="">
-      <p class="intro-hello"><span id="intro-hello"></span><span id="intro-name"></span></p>
+      <p class="intro-kicker"><span>Projekt</span></p>
+      <h1 class="intro-word"><span style="--i:0">K</span><span style="--i:1">Ö</span><span style="--i:2">L</span><span style="--i:3">L</span><span style="--i:4">E</span></h1>
+      <svg class="intro-city" viewBox="0 0 360 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Helios-Leuchtturm (Ehrenfeld) -->
+        <path pathLength="1" style="--d:0" d="M22 100 L27 54 H37 L42 100 M26 54 V46 H38 V54 M25 46 L32 38 L39 46 M32 38 V33"/>
+        <!-- Häuser -->
+        <path pathLength="1" style="--d:1" d="M48 100 V80 L58 71 L68 80 V100 M68 100 V86 H82 V100 M56 88 h4 M73 92 h4"/>
+        <!-- Fernsehturm Colonius -->
+        <path pathLength="1" style="--d:2" d="M102 100 L104 46 M110 100 L108 46 M96 46 H116 L113 40 H99 Z M106 40 V14 M103 26 H109"/>
+        <!-- Kölner Dom -->
+        <path pathLength="1" style="--d:3" d="M160 100 V56 L170 16 L180 56 V100 M180 100 V56 L190 16 L200 56 V100 M170 16 V10 M190 16 V10 M200 100 V70 L222 62 L232 70 V100 M140 100 V74 L160 66 M166 70 v10 M186 70 v10"/>
+        <!-- Hohenzollernbrücke -->
+        <path pathLength="1" style="--d:4" d="M238 92 H356 M240 92 Q259 66 278 92 M278 92 Q297 66 316 92 M316 92 Q335 66 354 92 M259 79 V92 M297 79 V92 M335 79 V92"/>
+        <!-- Rhein -->
+        <path pathLength="1" style="--d:5" class="intro-water" d="M4 100 H356 M30 110 q10 -4 20 0 t20 0 M150 110 q10 -4 20 0 t20 0 M270 110 q10 -4 20 0 t20 0"/>
+      </svg>
+      <p class="intro-hello"><span id="intro-hello"></span> <span id="intro-name"></span></p>
+      <p class="intro-crew" id="intro-crew"><span class="intro-av">J</span><span class="intro-av">J</span><span class="intro-av">L</span><span class="intro-crew-text">Jana · Jul · Lukas</span></p>
       <p class="intro-sub" id="intro-sub"></p>
     </div>
   </div>
@@ -46,9 +63,10 @@
             document.getElementById('intro-hello').textContent += ',';
             document.getElementById('intro-name').textContent = name + '!';
             el.classList.add('has-name');
+            el.classList.add('has-name');
           }
           if (waiting) return; waiting = true;
-          setTimeout(close, name ? Math.max(1500, 2200 - (Date.now() - started)) : Math.max(0, 1100 - (Date.now() - started)));
+          setTimeout(close, name ? Math.max(1300, 2900 - (Date.now() - started)) : Math.max(0, 1600 - (Date.now() - started)));
         },
       };
       if (skip) { el.remove(); return; }
@@ -58,7 +76,7 @@
       document.getElementById('intro-sub').textContent = now.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
       el.hidden = false;
       el.addEventListener('click', close);
-      setTimeout(close, 4500);
+      setTimeout(close, 5000);
     })();
   </script>
   <!-- Ladebildschirm -->
@@ -69,7 +87,7 @@
   <!-- Firebase ist noch nicht eingerichtet -->
   <div id="screen-setup" class="screen center" hidden>
     <div class="welcome">
-      <img src="icons/icon.svg?v=61" alt="" class="logo">
+      <img src="icons/icon.svg?v=62" alt="" class="logo">
       <h1>Projekt Kölle</h1>
       <p id="setup-text">Fast geschafft! Die Verbindung zur gemeinsamen Datenbank (Firebase) ist noch nicht eingerichtet. Wie das geht, steht in der Datei <strong>ANLEITUNG.md</strong>.</p>
       <a class="btn primary" href="?demo">Demo ansehen</a>
@@ -79,7 +97,7 @@
   <!-- Anmelden -->
   <div id="screen-login" class="screen center" hidden>
     <div class="welcome">
-      <img src="icons/icon.svg?v=61" alt="" class="logo">
+      <img src="icons/icon.svg?v=62" alt="" class="logo">
       <h1>Projekt Kölle</h1>
       <p>Die WG-Seite von Jana, Jul und Lukas.</p>
       <button class="btn primary" data-action="login">Mit Google anmelden</button>
@@ -112,7 +130,7 @@
       <span class="pull-text visually-hidden">Zum Aktualisieren ziehen</span>
     </div>
     <header class="topbar">
-      <button type="button" class="brand" data-action="koelsch" aria-label="Projekt Kölle – Kölsche Weisheit des Tages"><img src="icons/icon.svg?v=61" alt=""> Projekt Kölle</button>
+      <button type="button" class="brand" data-action="koelsch" aria-label="Projekt Kölle – Kölsche Weisheit des Tages"><img src="icons/icon.svg?v=62" alt=""> Projekt Kölle</button>
       <span class="topbar-actions">
         <button class="icon-btn settings-btn" id="radio-btn" data-action="radio-open" aria-label="WG-Radio">📻</button>
         <button class="icon-btn settings-btn" data-action="tab" data-tab="settings" aria-label="Einstellungen">⚙️</button>

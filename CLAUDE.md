@@ -191,9 +191,12 @@ Einkäufe, die schon als Ausgabe eingetragen wurden, haben `expensed: true`.
   unverändert (auch Kategorie-/Bereichs-/Aktions-Emojis, Push-Texte). Frei getippter Text (`FREE_TEXT`: Notizen, Zettel,
   Fragen, Termine, Beschreibungen – oder Klasse `free`) bleibt, wie er eingegeben wurde. In `<option>` fällt das Emoji weg.
   Neue Emojis im Code: in `EMOJI` ergänzen (Name muss in lucide-static existieren; Pfad in `PATHS` nachtragen).
-- **Intro beim Öffnen** (Wunsch von Lukas, 10. Dez. 2026): roter Strahlenkranz dreht sich, Wappen „stempelt“ sich ein,
-  Begrüßung auf Kölsch mit Namen („Jode Naach, / Lukas!“) + Datum, dann zieht es wie ein Vorhang nach oben weg
-  (ca. 2,2 s mit Namen, 1,1 s vor der Anmeldung, spätestens 4,5 s). Liegt direkt in `index.html` (eigenes kleines Skript,
+- **Intro beim Öffnen** (Wunsch von Lukas, 10. Dez. 2026; überarbeitet am selben Tag – „nur das Logo ist lame“,
+  seriös/professionell mit Pep, nichts Karnevalistisches): „PROJEKT“ + großer Schriftzug **KÖLLE** (Buchstaben steigen
+  einzeln aus einer Kante), darunter zeichnet sich **Köln als Linie** (Helios-Leuchtturm, Häuser, Colonius, Dom,
+  Hohenzollernbrücke, Rhein – SVG mit `pathLength`), dann Begrüßung auf Kölsch mit Namen, die WG („J J L – Jana · Jul ·
+  Lukas“) und das Datum; zum Schluss zieht es wie ein Vorhang nach oben weg (ca. 2,9 s mit Namen, 1,6 s vor der
+  Anmeldung, spätestens 5 s). Kein Wappen-Logo mehr im Intro. Liegt direkt in `index.html` (eigenes kleines Skript,
   damit es schon beim Laden da ist); die App meldet `window.koelleIntro.ready(name)`. Kommt bei **jedem echten Start**
   der App (Lukas: „startet nicht immer“ – die frühere 30-Min.-Sperre ist weg, 10. Dez.); nicht nach „Nach unten ziehen =
   aktualisieren“ (`sessionStorage` `koelle.noIntro`). Zurückwechseln aus dem Hintergrund lädt nichts neu → kein Intro. Antippen überspringt, bei „Bewegung reduzieren“ nur Ein-/Ausblenden.

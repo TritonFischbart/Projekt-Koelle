@@ -2,35 +2,35 @@
 
 // Die Nummer hinter ?v= bei jeder Änderung erhöhen (auch in index.html),
 // damit Handys sofort die neuen Dateien laden statt alter gespeicherter.
-import { PEOPLE, CATEGORIES, CHORES, PUSH_TYPES } from './config.js?v=61';
-import { parseEuro, formatEuro, splitAmount, itemShares, expenseShares, computeBalances, suggestTransfers } from './money.js?v=61';
+import { PEOPLE, CATEGORIES, CHORES, PUSH_TYPES } from './config.js?v=62';
+import { parseEuro, formatEuro, splitAmount, itemShares, expenseShares, computeBalances, suggestTransfers } from './money.js?v=62';
 import {
   mondayOf, addDays, isoWeek, weekKey, weekIndex, planWeek, weeksUntilDue,
   guessAreaIcon, DEFAULT_AREA_ICON, AREA_ICON_CHOICES,
-} from './chores.js?v=61';
-import { fetchEvents, groupByDay, newEventLink, eventResource, eventFormValues } from './calendar.js?v=61';
-import { SHOP_CATEGORIES, guessCategory, parseShoppingInput } from './shopcats.js?v=61';
-import { isAwayForWeek, isAwayOn, upcomingAbsences } from './absences.js?v=61';
-import { compressImage, RECEIPT_OPTIONS } from './images.js?v=61';
-import { isHomePlace, mapsRouteUrl, mapsSearchUrl } from './places.js?v=61';
-import { INVITE_TEMPLATES, isInviteActive, inviteWhen, guessInviteEmoji, inviteParticipants, isRatingOpen, ratingSummary, bestEvenings } from './invites.js?v=61';
-import { allStations, isStreamUrl, isWebUrl, playlistService } from './radio.js?v=61';
-import { visibleQuickNotes, agoText, QUICK_NOTE_MAX } from './quicknotes.js?v=61';
-import { monthKey, addMonths, initialLastBooked, dueMonths, recurringExpenseId } from './recurring.js?v=61';
-import { monthStats, monthTrend, currentMonth } from './stats.js?v=61';
-import { toPlain, expensesCsv } from './export.js?v=61';
-import { firebaseConfig } from './firebase-config.js?v=61';
-import { weisheitDesTages } from './koelsch.js?v=61';
-import { noteTextHtml, continueList } from './notetext.js?v=61';
-import { loadTips, upcomingTips, tipDay, searchTips, TIP_FILTERS } from './tipps.js?v=61';
-import { guessDateFromText, pollExpired, pollDay } from './polls.js?v=61';
-import { startIcons } from './icons.js?v=61';
+} from './chores.js?v=62';
+import { fetchEvents, groupByDay, newEventLink, eventResource, eventFormValues } from './calendar.js?v=62';
+import { SHOP_CATEGORIES, guessCategory, parseShoppingInput } from './shopcats.js?v=62';
+import { isAwayForWeek, isAwayOn, upcomingAbsences } from './absences.js?v=62';
+import { compressImage, RECEIPT_OPTIONS } from './images.js?v=62';
+import { isHomePlace, mapsRouteUrl, mapsSearchUrl } from './places.js?v=62';
+import { INVITE_TEMPLATES, isInviteActive, inviteWhen, guessInviteEmoji, inviteParticipants, isRatingOpen, ratingSummary, bestEvenings } from './invites.js?v=62';
+import { allStations, isStreamUrl, isWebUrl, playlistService } from './radio.js?v=62';
+import { visibleQuickNotes, agoText, QUICK_NOTE_MAX } from './quicknotes.js?v=62';
+import { monthKey, addMonths, initialLastBooked, dueMonths, recurringExpenseId } from './recurring.js?v=62';
+import { monthStats, monthTrend, currentMonth } from './stats.js?v=62';
+import { toPlain, expensesCsv } from './export.js?v=62';
+import { firebaseConfig } from './firebase-config.js?v=62';
+import { weisheitDesTages } from './koelsch.js?v=62';
+import { noteTextHtml, continueList } from './notetext.js?v=62';
+import { loadTips, upcomingTips, tipDay, searchTips, TIP_FILTERS } from './tipps.js?v=62';
+import { guessDateFromText, pollExpired, pollDay } from './polls.js?v=62';
+import { startIcons } from './icons.js?v=62';
 
 // Emojis der Bedienung als gezeichnete Symbole anzeigen (Daten bleiben unverändert)
 startIcons(document.body);
 
 const PERSON_IDS = PEOPLE.map((p) => p.id);
-// Versionsnummer aus der Adresse dieser Datei (app.js?v=61) – zeigt, ob das Handy die neueste Version hat
+// Versionsnummer aus der Adresse dieser Datei (app.js?v=62) – zeigt, ob das Handy die neueste Version hat
 const APP_VERSION = new URL(import.meta.url).searchParams.get('v') ?? '?';
 const $ = (selector) => document.querySelector(selector);
 
@@ -203,9 +203,9 @@ async function start() {
   const configured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('HIER');
   try {
     if (params.has('demo')) {
-      backend = (await import('./demo.js?v=61')).createDemoBackend();
+      backend = (await import('./demo.js?v=62')).createDemoBackend();
     } else if (configured) {
-      backend = (await import('./firebase.js?v=61')).createFirebaseBackend(firebaseConfig);
+      backend = (await import('./firebase.js?v=62')).createFirebaseBackend(firebaseConfig);
     } else {
       showScreen('setup');
       window.koelleIntro?.ready(null);
