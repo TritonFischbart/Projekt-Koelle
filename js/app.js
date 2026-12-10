@@ -2,37 +2,37 @@
 
 // Die Nummer hinter ?v= bei jeder Änderung erhöhen (auch in index.html),
 // damit Handys sofort die neuen Dateien laden statt alter gespeicherter.
-import { PEOPLE, CATEGORIES, CHORES, PUSH_TYPES } from './config.js?v=68';
-import { parseEuro, formatEuro, splitAmount, itemShares, expenseShares, computeBalances, suggestTransfers } from './money.js?v=68';
+import { PEOPLE, CATEGORIES, CHORES, PUSH_TYPES } from './config.js?v=69';
+import { parseEuro, formatEuro, splitAmount, itemShares, expenseShares, computeBalances, suggestTransfers } from './money.js?v=69';
 import {
   mondayOf, addDays, isoWeek, weekKey, weekIndex, planWeek, weeksUntilDue,
   guessAreaIcon, DEFAULT_AREA_ICON, AREA_ICON_CHOICES,
-} from './chores.js?v=68';
-import { fetchEvents, groupByDay, newEventLink, eventResource, eventFormValues } from './calendar.js?v=68';
-import { SHOP_CATEGORIES, guessCategory, parseShoppingInput } from './shopcats.js?v=68';
-import { isAwayForWeek, isAwayOn, upcomingAbsences } from './absences.js?v=68';
-import { compressImage, RECEIPT_OPTIONS } from './images.js?v=68';
-import { isHomePlace, mapsRouteUrl, mapsSearchUrl } from './places.js?v=68';
-import { INVITE_TEMPLATES, isInviteActive, inviteWhen, guessInviteEmoji, inviteParticipants, isRatingOpen, ratingSummary, bestEvenings } from './invites.js?v=68';
-import { allStations, isStreamUrl, isWebUrl, playlistService } from './radio.js?v=68';
-import { visibleQuickNotes, agoText, QUICK_NOTE_MAX } from './quicknotes.js?v=68';
-import { monthKey, addMonths, initialLastBooked, dueMonths, recurringExpenseId } from './recurring.js?v=68';
-import { monthStats, monthTrend, currentMonth } from './stats.js?v=68';
-import { toPlain, expensesCsv } from './export.js?v=68';
-import { firebaseConfig } from './firebase-config.js?v=68';
-import { weisheitDesTages } from './koelsch.js?v=68';
-import { noteTextHtml, continueList } from './notetext.js?v=68';
-import { loadTips, upcomingTips, tipDay, searchTips, TIP_FILTERS } from './tipps.js?v=68';
-import { guessDateFromText, pollExpired, pollDay } from './polls.js?v=68';
-import { startIcons, icon } from './icons.js?v=68';
-import { REMINDER_EVERY, REMINDER_TEMPLATES, isDue, dueText, sortReminders, reminderIcon } from './reminders.js?v=68';
-import { askConfirm, closeSheet, enableSheetSwipe, enableLongPress, openActionMenu, haptic } from './sheets.js?v=68';
+} from './chores.js?v=69';
+import { fetchEvents, groupByDay, newEventLink, eventResource, eventFormValues } from './calendar.js?v=69';
+import { SHOP_CATEGORIES, guessCategory, parseShoppingInput } from './shopcats.js?v=69';
+import { isAwayForWeek, isAwayOn, upcomingAbsences } from './absences.js?v=69';
+import { compressImage, RECEIPT_OPTIONS } from './images.js?v=69';
+import { isHomePlace, mapsRouteUrl, mapsSearchUrl } from './places.js?v=69';
+import { INVITE_TEMPLATES, isInviteActive, inviteWhen, guessInviteEmoji, inviteParticipants, isRatingOpen, ratingSummary, bestEvenings } from './invites.js?v=69';
+import { allStations, isStreamUrl, isWebUrl, playlistService } from './radio.js?v=69';
+import { visibleQuickNotes, agoText, QUICK_NOTE_MAX } from './quicknotes.js?v=69';
+import { monthKey, addMonths, initialLastBooked, dueMonths, recurringExpenseId } from './recurring.js?v=69';
+import { monthStats, monthTrend, currentMonth } from './stats.js?v=69';
+import { toPlain, expensesCsv } from './export.js?v=69';
+import { firebaseConfig } from './firebase-config.js?v=69';
+import { weisheitDesTages } from './koelsch.js?v=69';
+import { noteTextHtml, continueList } from './notetext.js?v=69';
+import { loadTips, upcomingTips, tipDay, searchTips, TIP_FILTERS } from './tipps.js?v=69';
+import { guessDateFromText, pollExpired, pollDay } from './polls.js?v=69';
+import { startIcons, icon } from './icons.js?v=69';
+import { REMINDER_EVERY, REMINDER_TEMPLATES, isDue, dueText, sortReminders, reminderIcon } from './reminders.js?v=69';
+import { askConfirm, closeSheet, enableSheetSwipe, enableLongPress, openActionMenu, haptic } from './sheets.js?v=69';
 
 // Emojis der Bedienung als gezeichnete Symbole anzeigen (Daten bleiben unverändert)
 startIcons(document.body);
 
 const PERSON_IDS = PEOPLE.map((p) => p.id);
-// Versionsnummer aus der Adresse dieser Datei (app.js?v=68) – zeigt, ob das Handy die neueste Version hat
+// Versionsnummer aus der Adresse dieser Datei (app.js?v=69) – zeigt, ob das Handy die neueste Version hat
 const APP_VERSION = new URL(import.meta.url).searchParams.get('v') ?? '?';
 const $ = (selector) => document.querySelector(selector);
 
@@ -206,9 +206,9 @@ async function start() {
   const configured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('HIER');
   try {
     if (params.has('demo')) {
-      backend = (await import('./demo.js?v=68')).createDemoBackend();
+      backend = (await import('./demo.js?v=69')).createDemoBackend();
     } else if (configured) {
-      backend = (await import('./firebase.js?v=68')).createFirebaseBackend(firebaseConfig);
+      backend = (await import('./firebase.js?v=69')).createFirebaseBackend(firebaseConfig);
     } else {
       showScreen('setup');
       window.koelleIntro?.ready(null);
@@ -432,6 +432,7 @@ function switchTab(tab, direction = 0) {
   // Große Überschrift oben (wie in Apple-Apps); Start und Einstellungen haben ihre eigene
   const title = PAGE_TITLES[tab];
   $('#page-title').hidden = !title;
+  document.body.dataset.tab = tab;
   $('#page-back').hidden = tab !== 'kalender';
   $('#page-title').textContent = title ? `${title.icon} ${title.text}` : '';
   $('#topbar-title').textContent = title?.text ?? (tab === 'settings' ? 'Einstellungen' : '');
@@ -2538,7 +2539,7 @@ function renderStartContent() {
       <h1>${hello}, ${esc(personName(state.me))}!</h1>
       <p>${now.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}${meAway ? ' · du bist gerade nicht da 🌴' : ''}</p>
     </section>
-    ${startCards().map((card) => card.render()).join('')}
+    <div class="start-cards">${startCards().map((card) => card.render()).join('')}</div>
     <button class="link-btn start-customize" data-action="panel-open" data-panel="start-cards">↕️ Startseite anpassen</button>`;
   if (!state.tips && !state.tipsLoading) refreshTips();
 }

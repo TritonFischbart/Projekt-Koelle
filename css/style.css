@@ -1456,3 +1456,13 @@ body.syncing main > .tab { display: none; }
 #page-back[hidden] { display: none; }
 /* Hinweis-Streifen (Demo/Offline) so breit wie der Inhalt – auf dem iPad nicht über die ganze Breite */
 @media (min-width: 760px) { .demo-banner { max-width: 688px; margin-left: auto; margin-right: auto; } }
+
+/* Runde 6: Startseite auf dem iPad zweispaltig (Handy: alles wie bisher untereinander) */
+.start-cards { display: contents; }
+@media (min-width: 760px) {
+  body[data-tab="start"] main { max-width: 1120px; }
+  body[data-tab="start"] .demo-banner { max-width: min(1088px, calc(100% - 32px)); }
+  .start-cards { display: block; columns: 2; column-gap: 16px; }
+  .start-cards > * { break-inside: avoid; margin: 0 0 16px; width: 100%; }
+  .start-cards > .start-grid { display: grid; }
+}
