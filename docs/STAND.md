@@ -1,6 +1,6 @@
 # 📋 Stand & Aufgaben – Projekt Kölle
 
-Stand: **10. Dez. 2026** (Version 64). Diese Datei sammelt alles Offene an einem Ort.
+Stand: **10. Dez. 2026** (Version 65). Diese Datei sammelt alles Offene an einem Ort.
 Künftige Sitzungen: hier nachsehen, erledigte Punkte abhaken, Neues ergänzen.
 Ausführliche Details zu jeder Funktion stehen in `CLAUDE.md`.
 
@@ -8,6 +8,7 @@ Ausführliche Details zu jeder Funktion stehen in `CLAUDE.md`.
 
 | Wann | Was |
 |---|---|
+| 10.12. | 🍏 **Runde 2** (Version 65): Ausgaben nach Monat mit Summe (Überschrift bleibt oben stehen), „Heute/Gestern“, Kalender-Tage bleiben oben stehen, frühere Ausgaben als Vorschlag beim Tippen, „Rückgängig“ beim Putzen, Einkaufsliste teilen. |
 | 10.12. | 🍏 **Professioneller wie Apple-Apps** (Version 64): eigene Nachfrage-Fenster, Fenster nach unten wegwischen, Scroll-Stelle merken, große Überschriften, rote Zahl am App-Symbol, lange drücken = Menü, Lade-Platzhalter, Startseite anpassen, PayPal-Link, 🔁 „Ab und zu“-Erinnerungen, „zuletzt besorgt“ beim Einkauf. |
 | 10.12. | 👋 **Intro schlichter**: Namen-Kreise „J J L – Jana · Jul · Lukas“ entfernt – nur noch Begrüßung mit deinem Namen und Datum (Version 63). |
 | 10.12. | 👋 **Intro neu**: Schriftzug KÖLLE, Köln zeichnet sich als Linie (Leuchtturm, Colonius, Dom, Brücke), Begrüßung + eure WG – statt nur Logo. |

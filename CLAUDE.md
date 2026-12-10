@@ -186,6 +186,11 @@ Einkäufe, die schon als Ausgabe eingetragen wurden, haben `expensed: true`.
 - **🔁 Ab und zu** (Putzplan, wie Flatastic/Todoist): Rauchmelder testen, Heizung entlüften … alle 1/2/3/6/12 Monate,
   „Erledigt ✓“ (mit Rückgängig), antippen = bearbeiten/löschen. Fällige machen den roten Punkt an „Putzplan“. Keine Push-Nachricht
   (wäre eine neue Art – nur mit Lukas' Okay).
+- **Runde 2 (10. Dez. 2026, v65):** Ausgaben nach Monat gruppiert mit Monatssumme, Überschrift klebt beim Scrollen
+  (`entryList`, `.entries-month.sticky`); Datum „Heute“/„Gestern“/„Fr., 4. Dez.“ (`friendlyDate`). Kalender-Tage kleben
+  ebenfalls (`.day-title`, Höhe der Kopfzeile in `--topbar-h`). Beschreibung einer neuen Ausgabe schlägt frühere vor
+  (`#f-desc-list`, `recentDescriptions`) und übernimmt Kategorie + „Für wen?“ (`applyDescriptionSuggestion`). „Erledigt“ im
+  Putzplan hat „Rückgängig“. Einkauf „Teilen“ (`shareShopping`, Text in Supermarkt-Reihenfolge; ohne Teilen-Menü: kopieren).
 - **„Zuletzt besorgt“** (Einkauf): Beim Tippen steht unter dem Feld „Eier – zuletzt besorgt vor 4 Tagen von Jana“ bzw.
   „steht schon auf der Liste“. Abhaken merkt `boughtAt`/`boughtBy` in `favorites`.
 

@@ -1419,3 +1419,14 @@ body.syncing main > .tab { display: none; }
 /* „Zuletzt besorgt“ unter dem Eingabefeld */
 .shop-last { margin: -6px 6px 10px; font-size: 0.92rem; color: var(--muted); }
 .menu-item:focus:not(:focus-visible), .confirm-actions .btn:focus:not(:focus-visible) { outline: none; box-shadow: none; }
+
+/* Klebende Überschriften (Monate bei Ausgaben, Tage im Kalender) – wie in Apple-Apps */
+.entries-month { display: flex; justify-content: space-between; gap: 10px; margin: 6px -4px 0; padding: 8px 4px 6px;
+  font-family: var(--font-display); font-stretch: 112%; font-weight: 750; font-size: 0.72rem; letter-spacing: 0.07em;
+  text-transform: uppercase; color: var(--muted); background: var(--card); border-bottom: 1px solid var(--border); }
+.entries-month:first-child { margin-top: 0; }
+.entries-month.sticky, .day-title { position: sticky; top: var(--topbar-h, 64px); z-index: 2; }
+.day-title { background: var(--card); padding: 6px 0; margin-bottom: 0; }
+.entries li.entries-month { border-top: 0; }
+.entries li.entries-month + li { border-top: 0; }
+.card-head-actions { display: flex; gap: 18px; align-items: baseline; }
