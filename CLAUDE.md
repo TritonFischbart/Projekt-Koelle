@@ -189,6 +189,10 @@ Einkäufe, die schon als Ausgabe eingetragen wurden, haben `expensed: true`.
   „Erledigt ✓“ (mit Rückgängig), antippen = bearbeiten/löschen. Fällige machen den roten Punkt an „Putzplan“.
   **Push (Art `reminders`, Okay von Lukas, v66):** am Tag, an dem etwas fällig wird, um 10 Uhr an alle; samstags 11 Uhr eine
   Liste, was noch offen ist (`reminderMessages` in `functions/logic.js`; `js/reminders.js` wird nach `functions/shared/` kopiert).
+- **Runde 5 (10. Dez. 2026, v68, „Blick von außen“):** Kalender hat große Überschrift „Kalender“ mit „‹ Übersicht“
+  darüber (`#page-back`, `PAGE_TITLES.kalender`). Karten-Köpfe kürzer, damit sie nicht umbrechen („Deine Aufgabe“,
+  Link „Kalender ›“). Einkaufs-Kachel „5 offen“. Listentitel (`.entry-title`) zweizeilig statt „…“. Kontostand „−51,46 €“
+  ohne Leerzeichen. Demo-/Offline-Streifen auf dem iPad so breit wie der Inhalt.
 - **Runde 4 (10. Dez. 2026, v67, „fließender“):** Bereichswechsel per Tipp blendet sanft ein (`.tab-fade`), per Wischen
   gleitet er von der Seite. Abhaken im Einkauf „ploppt“ (`state.justDone` → `.just-done`). Leichtes Vibrieren (`haptic()` in
   `sheets.js`: Android `vibrate`, iOS 18+ über verstecktes `<input switch>`) bei Abhaken, Putz erledigt, „Ab und zu“ erledigt,
