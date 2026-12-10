@@ -2,35 +2,35 @@
 
 // Die Nummer hinter ?v= bei jeder Änderung erhöhen (auch in index.html),
 // damit Handys sofort die neuen Dateien laden statt alter gespeicherter.
-import { PEOPLE, CATEGORIES, CHORES, PUSH_TYPES } from './config.js?v=58';
-import { parseEuro, formatEuro, splitAmount, itemShares, expenseShares, computeBalances, suggestTransfers } from './money.js?v=58';
+import { PEOPLE, CATEGORIES, CHORES, PUSH_TYPES } from './config.js?v=59';
+import { parseEuro, formatEuro, splitAmount, itemShares, expenseShares, computeBalances, suggestTransfers } from './money.js?v=59';
 import {
   mondayOf, addDays, isoWeek, weekKey, weekIndex, planWeek, weeksUntilDue,
   guessAreaIcon, DEFAULT_AREA_ICON, AREA_ICON_CHOICES,
-} from './chores.js?v=58';
-import { fetchEvents, groupByDay, newEventLink, eventResource, eventFormValues } from './calendar.js?v=58';
-import { SHOP_CATEGORIES, guessCategory, parseShoppingInput } from './shopcats.js?v=58';
-import { isAwayForWeek, isAwayOn, upcomingAbsences } from './absences.js?v=58';
-import { compressImage, RECEIPT_OPTIONS } from './images.js?v=58';
-import { isHomePlace, mapsRouteUrl, mapsSearchUrl } from './places.js?v=58';
-import { INVITE_TEMPLATES, isInviteActive, inviteWhen, guessInviteEmoji, inviteParticipants, isRatingOpen, ratingSummary, bestEvenings } from './invites.js?v=58';
-import { allStations, isStreamUrl, isWebUrl, playlistService } from './radio.js?v=58';
-import { visibleQuickNotes, agoText, QUICK_NOTE_MAX } from './quicknotes.js?v=58';
-import { monthKey, addMonths, initialLastBooked, dueMonths, recurringExpenseId } from './recurring.js?v=58';
-import { monthStats, monthTrend, currentMonth } from './stats.js?v=58';
-import { toPlain, expensesCsv } from './export.js?v=58';
-import { firebaseConfig } from './firebase-config.js?v=58';
-import { weisheitDesTages } from './koelsch.js?v=58';
-import { noteTextHtml, continueList } from './notetext.js?v=58';
-import { loadTips, upcomingTips, tipDay, searchTips, TIP_FILTERS } from './tipps.js?v=58';
-import { guessDateFromText, pollExpired, pollDay } from './polls.js?v=58';
-import { startIcons } from './icons.js?v=58';
+} from './chores.js?v=59';
+import { fetchEvents, groupByDay, newEventLink, eventResource, eventFormValues } from './calendar.js?v=59';
+import { SHOP_CATEGORIES, guessCategory, parseShoppingInput } from './shopcats.js?v=59';
+import { isAwayForWeek, isAwayOn, upcomingAbsences } from './absences.js?v=59';
+import { compressImage, RECEIPT_OPTIONS } from './images.js?v=59';
+import { isHomePlace, mapsRouteUrl, mapsSearchUrl } from './places.js?v=59';
+import { INVITE_TEMPLATES, isInviteActive, inviteWhen, guessInviteEmoji, inviteParticipants, isRatingOpen, ratingSummary, bestEvenings } from './invites.js?v=59';
+import { allStations, isStreamUrl, isWebUrl, playlistService } from './radio.js?v=59';
+import { visibleQuickNotes, agoText, QUICK_NOTE_MAX } from './quicknotes.js?v=59';
+import { monthKey, addMonths, initialLastBooked, dueMonths, recurringExpenseId } from './recurring.js?v=59';
+import { monthStats, monthTrend, currentMonth } from './stats.js?v=59';
+import { toPlain, expensesCsv } from './export.js?v=59';
+import { firebaseConfig } from './firebase-config.js?v=59';
+import { weisheitDesTages } from './koelsch.js?v=59';
+import { noteTextHtml, continueList } from './notetext.js?v=59';
+import { loadTips, upcomingTips, tipDay, searchTips, TIP_FILTERS } from './tipps.js?v=59';
+import { guessDateFromText, pollExpired, pollDay } from './polls.js?v=59';
+import { startIcons } from './icons.js?v=59';
 
 // Emojis der Bedienung als gezeichnete Symbole anzeigen (Daten bleiben unverändert)
 startIcons(document.body);
 
 const PERSON_IDS = PEOPLE.map((p) => p.id);
-// Versionsnummer aus der Adresse dieser Datei (app.js?v=58) – zeigt, ob das Handy die neueste Version hat
+// Versionsnummer aus der Adresse dieser Datei (app.js?v=59) – zeigt, ob das Handy die neueste Version hat
 const APP_VERSION = new URL(import.meta.url).searchParams.get('v') ?? '?';
 const $ = (selector) => document.querySelector(selector);
 
@@ -203,9 +203,9 @@ async function start() {
   const configured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('HIER');
   try {
     if (params.has('demo')) {
-      backend = (await import('./demo.js?v=58')).createDemoBackend();
+      backend = (await import('./demo.js?v=59')).createDemoBackend();
     } else if (configured) {
-      backend = (await import('./firebase.js?v=58')).createFirebaseBackend(firebaseConfig);
+      backend = (await import('./firebase.js?v=59')).createFirebaseBackend(firebaseConfig);
     } else {
       showScreen('setup');
       window.koelleIntro?.ready(null);
@@ -1489,6 +1489,7 @@ function openEventForm(e = null) {
   updateEventFormMode();
   $('#event-dialog').close();
   $('#newevent-dialog').showModal();
+  updateRoutePreviews();
 }
 
 // Fehler von Google verständlich erklären
@@ -2798,6 +2799,16 @@ function placeLink(place) {
     : `<a class="place-link" href="${esc(mapsRouteUrl(place))}" target="_blank" rel="noopener" aria-label="Route nach ${esc(place)} in Google Maps">${text} <span class="place-go">Route ›</span></a>`;
 }
 
+// In den Formularen: unter „Wo?“ gleich den Link zur Route zeigen (zum Prüfen, ob der Ort stimmt)
+function updateRoutePreviews() {
+  document.querySelectorAll('[data-route-for]').forEach((a) => {
+    const place = document.getElementById(a.dataset.routeFor)?.value.trim() ?? '';
+    a.hidden = !place || isHomePlace(place);
+    if (!a.hidden) a.href = mapsRouteUrl(place);
+  });
+}
+document.addEventListener('input', (event) => { if (event.target.matches?.('#e-location, #pd-place, #p-place, #i-place')) updateRoutePreviews(); });
+
 const activeInvites = () => state.invites
   .filter((i) => isInviteActive(i, toMillis(i.createdAt)))
   .sort((a, b) => (Date.parse(a.at ?? '') || toMillis(a.createdAt)) - (Date.parse(b.at ?? '') || toMillis(b.createdAt)));
@@ -2888,6 +2899,7 @@ function openInviteForm(inv = null) {
   state.inviteKind = inv?.kind ?? 'other';
   state.inviteEmojiChosen = Boolean(inv);
   $('#invite-dialog').showModal();
+  updateRoutePreviews();
 }
 
 function editInvite(id) {
@@ -3020,6 +3032,7 @@ function openPollForm() {
   $('#p-options').innerHTML = pollOptionInput() + pollOptionInput();
   $('#p-error').textContent = '';
   $('#poll-dialog').showModal();
+  updateRoutePreviews();
   $('#p-question').focus();
 }
 
@@ -3056,6 +3069,7 @@ function openPollDate(id) {
   $('#pd-place').value = poll.place ?? '';
   $('#pd-clear').hidden = !poll.until;
   $('#poll-date-dialog').showModal();
+  updateRoutePreviews();
 }
 
 function savePollDate(value) {

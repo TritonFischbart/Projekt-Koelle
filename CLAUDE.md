@@ -167,6 +167,8 @@ Einkäufe, die schon als Ausgabe eingetragen wurden, haben `expensed: true`.
   Rest der Kachel öffnet weiter die Quelle). Orte in der Wohnung („Wohnzimmer“, „bei Jana“) bekommen keinen Link.
 - **Bearbeiten**: „Wer hat Bock?“-Aktionen kann der Ersteller jetzt bearbeiten (Was, Wann, Wo, Notiz; Antworten bleiben).
   Bei Abstimmungen öffnet „📅“ das Fenster „Wann und wo?“ (Datum, Uhrzeit, Ort). Kalender-Termine hatten Ort/Uhrzeit schon.
+  In allen Formularen steht unter „Wo?“ ein Link „Route in Google Maps ansehen“, sobald ein Ort eingetragen ist
+  (`updateRoutePreviews`, Links mit `data-route-for`) – Lukas hatte im Bearbeiten-Fenster nach der Route gesucht.
 
 ### Allgemein
 - Name **„Projekt Kölle“**, Logo (seit 4. Nov. 2026, Wunsch von Lukas nach einem Foto des Mosaiks in
