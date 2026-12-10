@@ -189,6 +189,11 @@ Einkäufe, die schon als Ausgabe eingetragen wurden, haben `expensed: true`.
   „Erledigt ✓“ (mit Rückgängig), antippen = bearbeiten/löschen. Fällige machen den roten Punkt an „Putzplan“.
   **Push (Art `reminders`, Okay von Lukas, v66):** am Tag, an dem etwas fällig wird, um 10 Uhr an alle; samstags 11 Uhr eine
   Liste, was noch offen ist (`reminderMessages` in `functions/logic.js`; `js/reminders.js` wird nach `functions/shared/` kopiert).
+- **iPad-Startseite zweispaltig (10. Dez. 2026, v69, Wunsch von Lukas):** Karten liegen in `.start-cards`; ab 760 px Breite
+  zwei Spalten (`columns: 2`, `body[data-tab="start"]` macht `main` bis 1120 px breit). Auf dem Handy `display: contents` –
+  alles wie vorher. `switchTab` setzt `document.body.dataset.tab`.
+  ChatGPT-Gegenprüfung für v64–v69 war nicht möglich: `api.openai.com` ist in der Cloud-Umgebung dieses Projekts gesperrt
+  (eingebaute Umgebung ohne Network Secret). Stattdessen hat Claude den Push-Teil selbst nochmal geprüft (keine Fehler).
 - **Runde 5 (10. Dez. 2026, v68, „Blick von außen“):** Kalender hat große Überschrift „Kalender“ mit „‹ Übersicht“
   darüber (`#page-back`, `PAGE_TITLES.kalender`). Karten-Köpfe kürzer, damit sie nicht umbrechen („Deine Aufgabe“,
   Link „Kalender ›“). Einkaufs-Kachel „5 offen“. Listentitel (`.entry-title`) zweizeilig statt „…“. Kontostand „−51,46 €“
