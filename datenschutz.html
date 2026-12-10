@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datenschutz – Projekt Kölle</title>
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <style>
+    body { font: 16px/1.55 system-ui, -apple-system, sans-serif; max-width: 680px; margin: 0 auto; padding: 24px 18px 48px; color: #1a1a1a; }
+    h1 { color: #ed1c24; font-size: 1.6rem; }
+    h2 { font-size: 1.1rem; margin-top: 1.8em; }
+    a { color: #ed1c24; }
+    @media (prefers-color-scheme: dark) { body { background: #141414; color: #eee; } }
+  </style>
+</head>
+<body>
+  <h1>Datenschutz – Projekt Kölle</h1>
+  <p>Projekt Kölle ist eine private Web-App für eine Wohngemeinschaft in Köln. Sie wird nur von den drei
+    Mitbewohnerinnen und Mitbewohnern genutzt und nicht öffentlich angeboten.</p>
+
+  <h2>Welche Daten werden verarbeitet?</h2>
+  <ul>
+    <li><strong>Google-Anmeldung:</strong> Name, E-Mail-Adresse und Profilbild des Google-Kontos, um zu erkennen,
+      wer angemeldet ist. Nur die drei freigeschalteten Konten haben Zugriff.</li>
+    <li><strong>Inhalte der WG:</strong> Ausgaben, Einkaufsliste, Putzplan, Notizen, Abstimmungen und Ähnliches,
+      die die Bewohner selbst eintragen. Sie liegen in Google Firebase (Firestore) mit Standort Frankfurt.</li>
+    <li><strong>Google Kalender:</strong> Mit eurer Zustimmung darf die App Termine im gemeinsamen WG-Kalender
+      eintragen, ändern und löschen. Andere Kalender werden nicht gelesen oder verändert.</li>
+    <li><strong>Push-Nachrichten:</strong> Wer sie einschaltet, dessen Gerät erhält eine Kennung für
+      Benachrichtigungen (Firebase Cloud Messaging).</li>
+  </ul>
+
+  <h2>Was passiert nicht?</h2>
+  <p>Es gibt keine Werbung, kein Tracking und keine Weitergabe von Daten an Dritte. Die Daten werden
+    ausschließlich für die Funktionen der App genutzt.</p>
+
+  <h2>Löschen und Widerruf</h2>
+  <p>Einträge lassen sich in der App jederzeit löschen. Die Kalender-Erlaubnis kann unter
+    <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> widerrufen werden.</p>
+
+  <h2>Kontakt</h2>
+  <p>Fragen an den Betreiber der WG-App über das
+    <a href="https://github.com/TritonFischbart/Projekt-Koelle">GitHub-Projekt</a>.</p>
+
+  <p><a href="./">← Zur App</a></p>
+</body>
+</html>
