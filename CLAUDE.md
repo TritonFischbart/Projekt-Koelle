@@ -194,8 +194,8 @@ Einkäufe, die schon als Ausgabe eingetragen wurden, haben `expensed: true`.
 - **Intro beim Öffnen** (Wunsch von Lukas, 10. Dez. 2026; überarbeitet am selben Tag – „nur das Logo ist lame“,
   seriös/professionell mit Pep, nichts Karnevalistisches): „PROJEKT“ + großer Schriftzug **KÖLLE** (Buchstaben steigen
   einzeln aus einer Kante), darunter zeichnet sich **Köln als Linie** (Helios-Leuchtturm, Häuser, Colonius, Dom,
-  Hohenzollernbrücke, Rhein – SVG mit `pathLength`), dann Begrüßung auf Kölsch mit Namen, die WG („J J L – Jana · Jul ·
-  Lukas“) und das Datum; zum Schluss zieht es wie ein Vorhang nach oben weg (ca. 2,9 s mit Namen, 1,6 s vor der
+  Hohenzollernbrücke, Rhein – SVG mit `pathLength`), dann Begrüßung auf Kölsch mit Namen und das
+  Datum (die WG-Zeile „J J L – Jana · Jul · Lukas“ hat Lukas am 10. Dez. wieder entfernen lassen); zum Schluss zieht es wie ein Vorhang nach oben weg (ca. 2,9 s mit Namen, 1,6 s vor der
   Anmeldung, spätestens 5 s). Kein Wappen-Logo mehr im Intro. Liegt direkt in `index.html` (eigenes kleines Skript,
   damit es schon beim Laden da ist); die App meldet `window.koelleIntro.ready(name)`. Kommt bei **jedem echten Start**
   der App (Lukas: „startet nicht immer“ – die frühere 30-Min.-Sperre ist weg, 10. Dez.); nicht nach „Nach unten ziehen =
