@@ -1430,3 +1430,21 @@ body.syncing main > .tab { display: none; }
 .entries li.entries-month { border-top: 0; }
 .entries li.entries-month + li { border-top: 0; }
 .card-head-actions { display: flex; gap: 18px; align-items: baseline; }
+
+/* Runde 4: fließender */
+.tab.tab-fade { animation: tab-fade 0.22s var(--ease); }
+@keyframes tab-fade { from { opacity: 0; transform: translateY(6px); } }
+.shop-item.just-done .shop-check { animation: check-pop 0.35s var(--ease); }
+.shop-item.just-done .shop-name { animation: fade-strike 0.35s ease; }
+@keyframes check-pop { 0% { transform: scale(0.6); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
+@keyframes fade-strike { from { opacity: 0.4; } }
+@media (prefers-reduced-motion: reduce) { .tab.tab-fade, .shop-item.just-done .shop-check, .shop-item.just-done .shop-name { animation: none; } }
+/* Orte: Text bricht normal um, Symbol bleibt am Anfang */
+.place-link { display: inline; }
+.place-link .place-go { white-space: nowrap; }
+/* „Ab und zu“: ganzer Name sichtbar */
+.reminder .entry-title { white-space: normal; overflow: visible; }
+.link-btn .ic { width: 1em; height: 1em; vertical-align: -0.14em; }
+
+/* Runde 4: ✕ auf Vorschaubildern – unsichtbar größere Tippfläche */
+.thumb-remove::after { content: ""; position: absolute; inset: -8px; }

@@ -189,6 +189,11 @@ Einkäufe, die schon als Ausgabe eingetragen wurden, haben `expensed: true`.
   „Erledigt ✓“ (mit Rückgängig), antippen = bearbeiten/löschen. Fällige machen den roten Punkt an „Putzplan“.
   **Push (Art `reminders`, Okay von Lukas, v66):** am Tag, an dem etwas fällig wird, um 10 Uhr an alle; samstags 11 Uhr eine
   Liste, was noch offen ist (`reminderMessages` in `functions/logic.js`; `js/reminders.js` wird nach `functions/shared/` kopiert).
+- **Runde 4 (10. Dez. 2026, v67, „fließender“):** Bereichswechsel per Tipp blendet sanft ein (`.tab-fade`), per Wischen
+  gleitet er von der Seite. Abhaken im Einkauf „ploppt“ (`state.justDone` → `.just-done`). Leichtes Vibrieren (`haptic()` in
+  `sheets.js`: Android `vibrate`, iOS 18+ über verstecktes `<input switch>`) bei Abhaken, Putz erledigt, „Ab und zu“ erledigt,
+  lange drücken. ✕ auf Vorschaubildern hat größere Tippfläche; Orte bei Wochentipps brechen sauber um; lange Erinnerungs-Namen
+  werden nicht mehr abgeschnitten.
 - **Runde 2 (10. Dez. 2026, v65):** Ausgaben nach Monat gruppiert mit Monatssumme, Überschrift klebt beim Scrollen
   (`entryList`, `.entries-month.sticky`); Datum „Heute“/„Gestern“/„Fr., 4. Dez.“ (`friendlyDate`). Kalender-Tage kleben
   ebenfalls (`.day-title`, Höhe der Kopfzeile in `--topbar-h`). Beschreibung einer neuen Ausgabe schlägt frühere vor
