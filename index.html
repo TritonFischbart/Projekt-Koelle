@@ -8,18 +8,18 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Kölle">
   <title>Projekt Kölle</title>
-  <link rel="icon" href="icons/icon.svg?v=57" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=57">
-  <link rel="manifest" href="manifest.webmanifest?v=57">
-  <link rel="stylesheet" href="css/style.css?v=57">
-  <script type="module" src="js/app.js?v=57"></script>
+  <link rel="icon" href="icons/icon.svg?v=58" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=58">
+  <link rel="manifest" href="manifest.webmanifest?v=58">
+  <link rel="stylesheet" href="css/style.css?v=58">
+  <script type="module" src="js/app.js?v=58"></script>
 </head>
 <body>
   <!-- Intro beim Öffnen: Strahlenkranz, Wappen, Begrüßung auf Kölsch (bei jedem Start der App, Antippen überspringt) -->
   <div id="intro" class="intro" hidden aria-hidden="true">
     <div class="intro-rays"></div>
     <div class="intro-stage">
-      <img class="intro-logo" src="icons/icon.svg?v=57" alt="">
+      <img class="intro-logo" src="icons/icon.svg?v=58" alt="">
       <p class="intro-hello"><span id="intro-hello"></span><span id="intro-name"></span></p>
       <p class="intro-sub" id="intro-sub"></p>
     </div>
@@ -69,7 +69,7 @@
   <!-- Firebase ist noch nicht eingerichtet -->
   <div id="screen-setup" class="screen center" hidden>
     <div class="welcome">
-      <img src="icons/icon.svg?v=57" alt="" class="logo">
+      <img src="icons/icon.svg?v=58" alt="" class="logo">
       <h1>Projekt Kölle</h1>
       <p id="setup-text">Fast geschafft! Die Verbindung zur gemeinsamen Datenbank (Firebase) ist noch nicht eingerichtet. Wie das geht, steht in der Datei <strong>ANLEITUNG.md</strong>.</p>
       <a class="btn primary" href="?demo">Demo ansehen</a>
@@ -79,7 +79,7 @@
   <!-- Anmelden -->
   <div id="screen-login" class="screen center" hidden>
     <div class="welcome">
-      <img src="icons/icon.svg?v=57" alt="" class="logo">
+      <img src="icons/icon.svg?v=58" alt="" class="logo">
       <h1>Projekt Kölle</h1>
       <p>Die WG-Seite von Jana, Jul und Lukas.</p>
       <button class="btn primary" data-action="login">Mit Google anmelden</button>
@@ -112,7 +112,7 @@
       <span class="pull-text visually-hidden">Zum Aktualisieren ziehen</span>
     </div>
     <header class="topbar">
-      <button type="button" class="brand" data-action="koelsch" aria-label="Projekt Kölle – Kölsche Weisheit des Tages"><img src="icons/icon.svg?v=57" alt=""> Projekt Kölle</button>
+      <button type="button" class="brand" data-action="koelsch" aria-label="Projekt Kölle – Kölsche Weisheit des Tages"><img src="icons/icon.svg?v=58" alt=""> Projekt Kölle</button>
       <span class="topbar-actions">
         <button class="icon-btn settings-btn" id="radio-btn" data-action="radio-open" aria-label="WG-Radio">📻</button>
         <button class="icon-btn settings-btn" data-action="tab" data-tab="settings" aria-label="Einstellungen">⚙️</button>
@@ -510,17 +510,25 @@
   <dialog id="poll-date-dialog" class="sheet">
     <form id="poll-date-form" class="sheet-form" novalidate>
       <div class="sheet-head">
-        <h2>Wann ist das?</h2>
+        <h2>Wann und wo?</h2>
         <button type="button" class="icon-btn" data-action="close-form" aria-label="Schließen">✕</button>
       </div>
       <p id="pd-question" class="poll-question"></p>
       <label class="field">
-        <span class="label">Datum</span>
-        <input type="date" id="pd-date">
-        <span class="hint">Nach diesem Tag verschwindet die Abstimmung von selbst – dann ist Platz für Neues.</span>
+        <span class="label">Datum und Uhrzeit</span>
+        <span class="invite-when-row">
+          <input type="date" id="pd-date" aria-label="Datum">
+          <input type="time" id="pd-time" step="300" aria-label="Uhrzeit (optional)">
+        </span>
+        <span class="hint">Nach diesem Tag verschwindet die Abstimmung von selbst – dann ist Platz für Neues. Uhrzeit ist freiwillig.</span>
+      </label>
+      <label class="field">
+        <span class="label">Wo? (optional)</span>
+        <input id="pd-place" maxlength="120" autocomplete="off" placeholder="z. B. Pizzeria Da Vinci, Ehrenfeld">
+        <span class="hint">Mit Adresse können alle direkt mit Google Maps hin navigieren.</span>
       </label>
       <div class="form-actions">
-        <button type="button" class="btn outline" id="pd-clear" data-action="poll-date-clear" hidden>Kein Datum</button>
+        <button type="button" class="btn outline" id="pd-clear" data-action="poll-date-clear" hidden>Datum entfernen</button>
         <button type="submit" class="btn primary">Speichern</button>
       </div>
     </form>
@@ -539,8 +547,15 @@
       </label>
       <label class="field">
         <span class="label">Wann ist das? (optional)</span>
-        <input type="date" id="p-date">
+        <span class="invite-when-row">
+          <input type="date" id="p-date" aria-label="Datum">
+          <input type="time" id="p-time" step="300" aria-label="Uhrzeit (optional)">
+        </span>
         <span class="hint">Nach diesem Tag verschwindet die Abstimmung von selbst – dann ist Platz für Neues. Wird aus der Frage erkannt („am Freitag“, „morgen“, „20.11.“).</span>
+      </label>
+      <label class="field">
+        <span class="label">Wo? (optional)</span>
+        <input id="p-place" maxlength="120" autocomplete="off" placeholder="z. B. Pizzeria Da Vinci, Ehrenfeld">
       </label>
       <fieldset class="field">
         <legend class="label">Antworten</legend>
@@ -559,7 +574,7 @@
   <dialog id="invite-dialog" class="sheet">
     <form id="invite-form" class="sheet-form" novalidate>
       <div class="sheet-head">
-        <h2>Wer hat Bock?</h2>
+        <h2 id="i-head">Wer hat Bock?</h2>
         <button type="button" class="icon-btn" data-action="close-form" aria-label="Schließen">✕</button>
       </div>
       <div class="chips" id="i-templates"></div>
@@ -585,11 +600,16 @@
         </div>
       </fieldset>
       <label class="field">
+        <span class="label">Wo? (optional)</span>
+        <input id="i-place" maxlength="120" autocomplete="off" placeholder="z. B. Boulderwelt Köln, Venloer Str. 400">
+        <span class="hint">Mit Adresse oder Name des Ortes können die anderen direkt mit Google Maps hin navigieren.</span>
+      </label>
+      <label class="field">
         <span class="label">Notiz (optional)</span>
         <input id="i-note" maxlength="80" placeholder="z. B. Spaghetti Bolo, Treffpunkt Flur" autocomplete="off">
       </label>
       <p class="error" id="i-error"></p>
-      <div class="form-actions"><button type="submit" class="btn primary">Reinstellen</button></div>
+      <div class="form-actions"><button type="submit" class="btn primary" id="i-save">Reinstellen</button></div>
     </form>
   </dialog>
 

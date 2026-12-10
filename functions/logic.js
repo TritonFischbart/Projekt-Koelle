@@ -39,7 +39,7 @@ export function inviteMessages(inv, now = new Date()) {
     person,
     type: 'invites',
     title: `${inv.emoji || '🙋'} ${personName(inv.createdBy)}: ${inv.title}`,
-    body: [inviteWhen(inv.at, now), inv.note].filter(Boolean).join(' · ') + ' – bist du dabei?',
+    body: [inviteWhen(inv.at, now), inv.place && `📍 ${inv.place}`, inv.note].filter(Boolean).join(' · ') + ' – bist du dabei?',
   }));
 }
 
