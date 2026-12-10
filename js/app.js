@@ -2,37 +2,37 @@
 
 // Die Nummer hinter ?v= bei jeder Änderung erhöhen (auch in index.html),
 // damit Handys sofort die neuen Dateien laden statt alter gespeicherter.
-import { PEOPLE, CATEGORIES, CHORES, PUSH_TYPES } from './config.js?v=67';
-import { parseEuro, formatEuro, splitAmount, itemShares, expenseShares, computeBalances, suggestTransfers } from './money.js?v=67';
+import { PEOPLE, CATEGORIES, CHORES, PUSH_TYPES } from './config.js?v=68';
+import { parseEuro, formatEuro, splitAmount, itemShares, expenseShares, computeBalances, suggestTransfers } from './money.js?v=68';
 import {
   mondayOf, addDays, isoWeek, weekKey, weekIndex, planWeek, weeksUntilDue,
   guessAreaIcon, DEFAULT_AREA_ICON, AREA_ICON_CHOICES,
-} from './chores.js?v=67';
-import { fetchEvents, groupByDay, newEventLink, eventResource, eventFormValues } from './calendar.js?v=67';
-import { SHOP_CATEGORIES, guessCategory, parseShoppingInput } from './shopcats.js?v=67';
-import { isAwayForWeek, isAwayOn, upcomingAbsences } from './absences.js?v=67';
-import { compressImage, RECEIPT_OPTIONS } from './images.js?v=67';
-import { isHomePlace, mapsRouteUrl, mapsSearchUrl } from './places.js?v=67';
-import { INVITE_TEMPLATES, isInviteActive, inviteWhen, guessInviteEmoji, inviteParticipants, isRatingOpen, ratingSummary, bestEvenings } from './invites.js?v=67';
-import { allStations, isStreamUrl, isWebUrl, playlistService } from './radio.js?v=67';
-import { visibleQuickNotes, agoText, QUICK_NOTE_MAX } from './quicknotes.js?v=67';
-import { monthKey, addMonths, initialLastBooked, dueMonths, recurringExpenseId } from './recurring.js?v=67';
-import { monthStats, monthTrend, currentMonth } from './stats.js?v=67';
-import { toPlain, expensesCsv } from './export.js?v=67';
-import { firebaseConfig } from './firebase-config.js?v=67';
-import { weisheitDesTages } from './koelsch.js?v=67';
-import { noteTextHtml, continueList } from './notetext.js?v=67';
-import { loadTips, upcomingTips, tipDay, searchTips, TIP_FILTERS } from './tipps.js?v=67';
-import { guessDateFromText, pollExpired, pollDay } from './polls.js?v=67';
-import { startIcons, icon } from './icons.js?v=67';
-import { REMINDER_EVERY, REMINDER_TEMPLATES, isDue, dueText, sortReminders, reminderIcon } from './reminders.js?v=67';
-import { askConfirm, closeSheet, enableSheetSwipe, enableLongPress, openActionMenu, haptic } from './sheets.js?v=67';
+} from './chores.js?v=68';
+import { fetchEvents, groupByDay, newEventLink, eventResource, eventFormValues } from './calendar.js?v=68';
+import { SHOP_CATEGORIES, guessCategory, parseShoppingInput } from './shopcats.js?v=68';
+import { isAwayForWeek, isAwayOn, upcomingAbsences } from './absences.js?v=68';
+import { compressImage, RECEIPT_OPTIONS } from './images.js?v=68';
+import { isHomePlace, mapsRouteUrl, mapsSearchUrl } from './places.js?v=68';
+import { INVITE_TEMPLATES, isInviteActive, inviteWhen, guessInviteEmoji, inviteParticipants, isRatingOpen, ratingSummary, bestEvenings } from './invites.js?v=68';
+import { allStations, isStreamUrl, isWebUrl, playlistService } from './radio.js?v=68';
+import { visibleQuickNotes, agoText, QUICK_NOTE_MAX } from './quicknotes.js?v=68';
+import { monthKey, addMonths, initialLastBooked, dueMonths, recurringExpenseId } from './recurring.js?v=68';
+import { monthStats, monthTrend, currentMonth } from './stats.js?v=68';
+import { toPlain, expensesCsv } from './export.js?v=68';
+import { firebaseConfig } from './firebase-config.js?v=68';
+import { weisheitDesTages } from './koelsch.js?v=68';
+import { noteTextHtml, continueList } from './notetext.js?v=68';
+import { loadTips, upcomingTips, tipDay, searchTips, TIP_FILTERS } from './tipps.js?v=68';
+import { guessDateFromText, pollExpired, pollDay } from './polls.js?v=68';
+import { startIcons, icon } from './icons.js?v=68';
+import { REMINDER_EVERY, REMINDER_TEMPLATES, isDue, dueText, sortReminders, reminderIcon } from './reminders.js?v=68';
+import { askConfirm, closeSheet, enableSheetSwipe, enableLongPress, openActionMenu, haptic } from './sheets.js?v=68';
 
 // Emojis der Bedienung als gezeichnete Symbole anzeigen (Daten bleiben unverändert)
 startIcons(document.body);
 
 const PERSON_IDS = PEOPLE.map((p) => p.id);
-// Versionsnummer aus der Adresse dieser Datei (app.js?v=67) – zeigt, ob das Handy die neueste Version hat
+// Versionsnummer aus der Adresse dieser Datei (app.js?v=68) – zeigt, ob das Handy die neueste Version hat
 const APP_VERSION = new URL(import.meta.url).searchParams.get('v') ?? '?';
 const $ = (selector) => document.querySelector(selector);
 
@@ -206,9 +206,9 @@ async function start() {
   const configured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('HIER');
   try {
     if (params.has('demo')) {
-      backend = (await import('./demo.js?v=67')).createDemoBackend();
+      backend = (await import('./demo.js?v=68')).createDemoBackend();
     } else if (configured) {
-      backend = (await import('./firebase.js?v=67')).createFirebaseBackend(firebaseConfig);
+      backend = (await import('./firebase.js?v=68')).createFirebaseBackend(firebaseConfig);
     } else {
       showScreen('setup');
       window.koelleIntro?.ready(null);
@@ -383,6 +383,7 @@ const PAGE_TITLES = {
   einkauf: { icon: '🛒', text: 'Einkauf' },
   putzplan: { icon: '🧹', text: 'Putzplan' },
   infos: { icon: '📌', text: 'Infos' },
+  kalender: { icon: '📅', text: 'Kalender' },
 };
 
 // Ist die große Überschrift weggescrollt, steht der Name des Bereichs klein in der Kopfzeile.
@@ -431,6 +432,7 @@ function switchTab(tab, direction = 0) {
   // Große Überschrift oben (wie in Apple-Apps); Start und Einstellungen haben ihre eigene
   const title = PAGE_TITLES[tab];
   $('#page-title').hidden = !title;
+  $('#page-back').hidden = tab !== 'kalender';
   $('#page-title').textContent = title ? `${title.icon} ${title.text}` : '';
   $('#topbar-title').textContent = title?.text ?? (tab === 'settings' ? 'Einstellungen' : '');
   updateTopbarTitle();
@@ -685,7 +687,7 @@ function balancesCard(balances) {
       <li class="row">
         ${avatar(p.id)}
         <span class="row-name">${esc(p.name)}${p.id === state.me ? ' (du)' : ''}<small>${label}</small></span>
-        <span class="amount ${amountClass(b)}">${b === 0 ? '–' : `${b > 0 ? '+' : '−'} ${formatEuro(Math.abs(b))}`}</span>
+        <span class="amount ${amountClass(b)}">${b === 0 ? '–' : `${b > 0 ? '+' : '−'}${formatEuro(Math.abs(b))}`}</span>
       </li>`;
   }).join('');
   return `<section class="card"><h2>Kontostände</h2><ul class="rows">${rows}</ul></section>`;
@@ -1885,7 +1887,7 @@ function deleteEventNow(id) {
 function renderKalender() {
   const cal = state.calendar;
   const el = $('#tab-kalender');
-  const back = '<button class="back-link" data-action="tab" data-tab="start">‹ Zur Übersicht</button>';
+  const back = ''; // „‹ Übersicht“ steht über der großen Überschrift (#page-back)
   if (!cal.config) {
     el.innerHTML = `${back}
       <section class="card soon">
@@ -1944,7 +1946,7 @@ function renderKalender() {
     ${titleHint}
     <section class="card">
       <div class="card-head">
-        <h2>Nächste Termine</h2>
+        <h2>📅 Nächste 12 Monate</h2>
         <button class="link-btn" data-action="calendar-reload">${cal.loading ? 'Lädt …' : 'Aktualisieren'}</button>
       </div>
       ${body}
@@ -2555,7 +2557,7 @@ function startTiles() {
       <button class="card tile" data-action="tab" data-tab="einkauf">
         <span class="tile-icon">🛒</span>
         <span class="tile-label">${shopTrip ? `🏃 ${esc(personName(shopTrip.person))} kauft ein` : 'Einkaufsliste'}</span>
-        <strong class="tile-value">${openShop.length ? `${openShop.length} ${openShop.length === 1 ? 'Sache fehlt' : 'Sachen fehlen'}` : 'alles da'}</strong>
+        <strong class="tile-value">${openShop.length ? `${openShop.length} offen` : 'alles da'}</strong>
       </button>
     </div>`;
 }
@@ -2717,7 +2719,7 @@ function startCalendarCard() {
   const first = groups[0]?.events[0];
   return foldCard('events', {
     title: '📅 Nächste Termine',
-    action: '<button class="link-btn" data-action="tab" data-tab="kalender">Ganzer Kalender ›</button>',
+    action: '<button class="link-btn" data-action="tab" data-tab="kalender">Kalender ›</button>',
     body: bodyWithAdd,
     summary: first ? `${dayTitle(groups[0].day)}: ${esc(first.title)}` : '',
   });
@@ -2733,7 +2735,7 @@ function startChoreCard(myChores) {
   }
   const openOnes = myChores.filter((c) => !c.doneBy);
   return foldCard('chore', {
-    title: '🧹 Deine Aufgabe diese Woche',
+    title: '🧹 Deine Aufgabe',
     action: '<button class="link-btn" data-action="tab" data-tab="putzplan">Putzplan ›</button>',
     summary: openOnes.length ? `Noch offen: ${openOnes.map((c) => `${c.chore.icon} ${esc(c.chore.name)}`).join(', ')}` : 'Alles erledigt ✓',
     body: myChores.map((c) => `

@@ -1448,3 +1448,11 @@ body.syncing main > .tab { display: none; }
 
 /* Runde 4: ✕ auf Vorschaubildern – unsichtbar größere Tippfläche */
 .thumb-remove::after { content: ""; position: absolute; inset: -8px; }
+
+/* Runde 5: lange Titel in Listen auf zwei Zeilen statt „Wocheneinkauf …“ */
+.entry-title { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.chore .entry-title, .reminder .entry-title { display: block; -webkit-line-clamp: unset; }
+#page-back { display: block; margin: 6px -8px -10px; }
+#page-back[hidden] { display: none; }
+/* Hinweis-Streifen (Demo/Offline) so breit wie der Inhalt – auf dem iPad nicht über die ganze Breite */
+@media (min-width: 760px) { .demo-banner { max-width: 688px; margin-left: auto; margin-right: auto; } }
