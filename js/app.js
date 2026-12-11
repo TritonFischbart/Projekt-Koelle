@@ -2,37 +2,37 @@
 
 // Die Nummer hinter ?v= bei jeder Änderung erhöhen (auch in index.html),
 // damit Handys sofort die neuen Dateien laden statt alter gespeicherter.
-import { PEOPLE, CATEGORIES, CHORES, PUSH_TYPES } from './config.js?v=69';
-import { parseEuro, formatEuro, splitAmount, itemShares, expenseShares, computeBalances, suggestTransfers } from './money.js?v=69';
+import { PEOPLE, CATEGORIES, CHORES, PUSH_TYPES } from './config.js?v=70';
+import { parseEuro, formatEuro, splitAmount, itemShares, expenseShares, computeBalances, suggestTransfers } from './money.js?v=70';
 import {
   mondayOf, addDays, isoWeek, weekKey, weekIndex, planWeek, weeksUntilDue,
   guessAreaIcon, DEFAULT_AREA_ICON, AREA_ICON_CHOICES,
-} from './chores.js?v=69';
-import { fetchEvents, groupByDay, newEventLink, eventResource, eventFormValues } from './calendar.js?v=69';
-import { SHOP_CATEGORIES, guessCategory, parseShoppingInput } from './shopcats.js?v=69';
-import { isAwayForWeek, isAwayOn, upcomingAbsences } from './absences.js?v=69';
-import { compressImage, RECEIPT_OPTIONS } from './images.js?v=69';
-import { isHomePlace, mapsRouteUrl, mapsSearchUrl } from './places.js?v=69';
-import { INVITE_TEMPLATES, isInviteActive, inviteWhen, guessInviteEmoji, inviteParticipants, isRatingOpen, ratingSummary, bestEvenings } from './invites.js?v=69';
-import { allStations, isStreamUrl, isWebUrl, playlistService } from './radio.js?v=69';
-import { visibleQuickNotes, agoText, QUICK_NOTE_MAX } from './quicknotes.js?v=69';
-import { monthKey, addMonths, initialLastBooked, dueMonths, recurringExpenseId } from './recurring.js?v=69';
-import { monthStats, monthTrend, currentMonth } from './stats.js?v=69';
-import { toPlain, expensesCsv } from './export.js?v=69';
-import { firebaseConfig } from './firebase-config.js?v=69';
-import { weisheitDesTages } from './koelsch.js?v=69';
-import { noteTextHtml, continueList } from './notetext.js?v=69';
-import { loadTips, upcomingTips, tipDay, searchTips, TIP_FILTERS } from './tipps.js?v=69';
-import { guessDateFromText, pollExpired, pollDay } from './polls.js?v=69';
-import { startIcons, icon } from './icons.js?v=69';
-import { REMINDER_EVERY, REMINDER_TEMPLATES, isDue, dueText, sortReminders, reminderIcon } from './reminders.js?v=69';
-import { askConfirm, closeSheet, enableSheetSwipe, enableLongPress, openActionMenu, haptic } from './sheets.js?v=69';
+} from './chores.js?v=70';
+import { fetchEvents, groupByDay, newEventLink, eventResource, eventFormValues } from './calendar.js?v=70';
+import { SHOP_CATEGORIES, guessCategory, parseShoppingInput } from './shopcats.js?v=70';
+import { isAwayForWeek, isAwayOn, upcomingAbsences } from './absences.js?v=70';
+import { compressImage, RECEIPT_OPTIONS } from './images.js?v=70';
+import { isHomePlace, mapsRouteUrl, mapsSearchUrl } from './places.js?v=70';
+import { INVITE_TEMPLATES, isInviteActive, inviteWhen, guessInviteEmoji, inviteParticipants, isRatingOpen, ratingSummary, bestEvenings } from './invites.js?v=70';
+import { allStations, isStreamUrl, isWebUrl, playlistService } from './radio.js?v=70';
+import { visibleQuickNotes, agoText, QUICK_NOTE_MAX } from './quicknotes.js?v=70';
+import { monthKey, addMonths, initialLastBooked, dueMonths, recurringExpenseId } from './recurring.js?v=70';
+import { monthStats, monthTrend, currentMonth } from './stats.js?v=70';
+import { toPlain, expensesCsv } from './export.js?v=70';
+import { firebaseConfig } from './firebase-config.js?v=70';
+import { weisheitDesTages } from './koelsch.js?v=70';
+import { noteTextHtml, continueList } from './notetext.js?v=70';
+import { loadTips, upcomingTips, tipDay, searchTips, TIP_FILTERS } from './tipps.js?v=70';
+import { guessDateFromText, pollExpired, pollDay } from './polls.js?v=70';
+import { startIcons, icon } from './icons.js?v=70';
+import { REMINDER_EVERY, REMINDER_TEMPLATES, isDue, dueText, sortReminders, reminderIcon } from './reminders.js?v=70';
+import { askConfirm, closeSheet, enableSheetSwipe, enableLongPress, openActionMenu, haptic } from './sheets.js?v=70';
 
 // Emojis der Bedienung als gezeichnete Symbole anzeigen (Daten bleiben unverändert)
 startIcons(document.body);
 
 const PERSON_IDS = PEOPLE.map((p) => p.id);
-// Versionsnummer aus der Adresse dieser Datei (app.js?v=69) – zeigt, ob das Handy die neueste Version hat
+// Versionsnummer aus der Adresse dieser Datei (app.js?v=70) – zeigt, ob das Handy die neueste Version hat
 const APP_VERSION = new URL(import.meta.url).searchParams.get('v') ?? '?';
 const $ = (selector) => document.querySelector(selector);
 
@@ -206,9 +206,9 @@ async function start() {
   const configured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('HIER');
   try {
     if (params.has('demo')) {
-      backend = (await import('./demo.js?v=69')).createDemoBackend();
+      backend = (await import('./demo.js?v=70')).createDemoBackend();
     } else if (configured) {
-      backend = (await import('./firebase.js?v=69')).createFirebaseBackend(firebaseConfig);
+      backend = (await import('./firebase.js?v=70')).createFirebaseBackend(firebaseConfig);
     } else {
       showScreen('setup');
       window.koelleIntro?.ready(null);
@@ -464,6 +464,34 @@ function renderAll() {
     + ratableInvites().filter((i) => !i.ratings?.[state.me]).length;
   document.querySelector('.tabbar [data-tab=start]').classList.toggle('has-badge', waiting > 0);
   updateAppBadge(open + waiting);
+  markNewItems();
+}
+
+// Neu Hinzugefügtes gleitet kurz sanft ein (wie bei Apple Erinnerungen/Bring!). Beim ersten Laden
+// nicht – sonst würde alles auf einmal einfliegen. Merkt sich, welche Einträge schon zu sehen waren.
+const seenItems = new Set();
+const addedAt = new Map(); // id → Zeitpunkt, an dem das Einblenden begann
+let seenReadyAt = 0;
+function markNewItems() {
+  const now = Date.now();
+  const ids = [...state.shopping, ...state.expenses, ...state.quickNotes, ...state.notes].map((x) => x.id);
+  const fresh = ids.filter((id) => id && !seenItems.has(id));
+  fresh.forEach((id) => seenItems.add(id));
+  if (!seenReadyAt) seenReadyAt = now + 2500;
+  if (now >= seenReadyAt && !document.body.classList.contains('syncing') && fresh.length <= 5) {
+    fresh.forEach((id) => addedAt.set(id, now));
+  }
+  // Wird gleich nochmal neu gezeichnet (z. B. zweite Datenänderung), läuft die Bewegung weiter statt neu zu starten.
+  addedAt.forEach((start, id) => {
+    if (now - start > 450) { addedAt.delete(id); return; }
+    const sel = CSS.escape(id);
+    document.querySelectorAll(`main [data-menu][data-id="${sel}"], main .note[data-id="${sel}"]`).forEach((el) => {
+      const target = el.closest('li') ?? el;
+      if (target.classList.contains('just-added')) return;
+      target.style.animationDelay = `-${now - start}ms`;
+      target.classList.add('just-added');
+    });
+  });
 }
 
 // Rote Zahl am App-Symbol (Home-Bildschirm, ab iOS 16.4 mit erlaubten Mitteilungen):
@@ -1077,7 +1105,7 @@ function choreItem(c, offset) {
       <button class="link-btn" data-action="chore-undo" data-id="${c.docId}">Rückgängig</button>`;
   } else {
     if (mine && offset <= 0) actions += `<button class="btn small primary" data-action="chore-done" data-id="${c.docId}">Erledigt ✓</button>`;
-    if (!mine) actions += `<button class="btn small" data-action="chore-take" data-id="${c.docId}">Ich übernehme</button>`;
+    if (!mine) actions += `<button class="link-btn take-btn" data-action="chore-take" data-id="${c.docId}">↔️ Ich übernehme</button>`;
     if (swapped && (mine || c.planned === state.me)) actions += `<button class="link-btn" data-action="chore-giveback" data-id="${c.docId}">Zurückgeben</button>`;
   }
 
@@ -1377,12 +1405,16 @@ function renderEinkauf() {
         <p class="hint">Trägt deine besorgten Sachen als Ausgabe ein – du musst nur noch den Betrag eingeben.</p>` : ''}
     </section>` : '';
 
+  // Die Liste steht oben (wie bei Bring!/AnyList). Der Einkaufs-Knopf rutscht darunter –
+  // nur wenn gerade jemand unterwegs ist, steht der Hinweis ganz oben.
+  const tripOnTop = activeTrips().length > 0;
   $('#shop-list').innerHTML = `
-    ${tripCard()}
+    ${tripOnTop ? tripCard() : ''}
     <section class="card">
       <div class="card-head"><h2>Fehlt noch</h2><span class="card-head-actions"><button class="link-btn" data-action="shop-share">${icon('share')} Teilen</button><button class="link-btn" data-action="shoporder-open">↕️ Reihenfolge</button></span></div>
       ${openList}
     </section>
+    ${tripOnTop ? '' : tripCard()}
     ${doneCard}`;
 
   $('#shop-quick').innerHTML = renderQuickPicks();
@@ -1410,7 +1442,7 @@ function tripCard() {
   const myPart = mine
     ? `<div class="trip-me"><span>🛒 Du bist unterwegs – die anderen wissen Bescheid.</span><button class="btn outline" data-action="trip-end">Bin zurück</button></div>`
     : `<button class="btn outline full" data-action="trip-start">🏃 Ich geh jetzt einkaufen</button>
-      <p class="hint">Die anderen bekommen Bescheid und können schnell noch etwas auf die Liste setzen.</p>`;
+      ${others.length ? '' : '<p class="hint">Die anderen bekommen Bescheid und können schnell noch etwas auf die Liste setzen.</p>'}`;
   return `<section class="card trip${others.length ? ' trip-active' : ''}">${otherLines}${myPart}</section>`;
 }
 function tripStart() {
@@ -1447,7 +1479,7 @@ function renderQuickPicks() {
         <h2>Schnellauswahl</h2>
         <button class="link-btn" data-action="quick-edit">${state.quickEdit ? 'Fertig' : 'Bearbeiten'}</button>
       </div>
-      <div class="quick-chips">${picks.map((f) => `
+      <div class="quick-chips no-swipe">${picks.map((f) => `
         <button class="quick-chip" data-action="${action}" data-id="${esc(f.id)}">
           ${state.quickEdit ? '✕' : '＋'} ${esc(f.name)}
         </button>`).join('')}</div>
@@ -2055,17 +2087,17 @@ function renderInfos() {
     <article class="card note${n.pinned ? ' pinned' : ''}" data-id="${esc(n.id)}">
       <div class="card-head">
         <h2>${n.pinned ? '<span class="pin-mark" aria-label="Angeheftet">📌</span> ' : ''}${esc(n.title)}</h2>
-        <span class="note-actions">
-          <button class="link-btn" data-action="note-pin" data-id="${esc(n.id)}">${n.pinned ? 'Lösen' : 'Anheften'}</button>
-          <button class="link-btn" data-action="note-edit" data-id="${esc(n.id)}">Bearbeiten</button>
-        </span>
       </div>
       ${n.text ? `<div class="note-text">${noteTextHtml(n.text, esc)}</div>` : ''}
       ${imagesOf(n.id).length ? `<div class="note-thumbs">${imagesOf(n.id).map((img) => `
         <button class="note-thumb" data-action="image-open" data-id="${esc(img.id)}"><img src="${img.data}" alt="Bild"></button>`).join('')}</div>` : ''}
       <div class="note-foot">
         <span>${esc(personName(n.updatedBy ?? n.createdBy))} · ${new Date(toMillis(n.updatedAt ?? n.createdAt) || Date.now()).toLocaleDateString('de-DE', { day: 'numeric', month: 'short' })}</span>
-        ${n.text ? `<button class="link-btn" data-action="note-copy" data-id="${esc(n.id)}">Text kopieren</button>` : ''}
+        <span class="note-actions">
+          ${n.text ? `<button class="link-btn" data-action="note-copy" data-id="${esc(n.id)}">Kopieren</button>` : ''}
+          <button class="link-btn" data-action="note-pin" data-id="${esc(n.id)}">${n.pinned ? 'Lösen' : 'Anheften'}</button>
+          <button class="link-btn" data-action="note-edit" data-id="${esc(n.id)}">Bearbeiten</button>
+        </span>
       </div>
     </article>`).join('');
 
@@ -4010,7 +4042,13 @@ function onClick(event) {
     case 'push-test': pushTest(); break;
     case 'claim': claim(el.dataset.person); break;
     case 'tab': switchTab(el.dataset.tab); break;
-    case 'fold': toggleFold(el.dataset.fold, el.dataset.default === '1'); renderAll(); break;
+    case 'fold': {
+      toggleFold(el.dataset.fold, el.dataset.default === '1');
+      renderAll();
+      const card = document.querySelector(`[data-fold="${CSS.escape(el.dataset.fold)}"][aria-expanded="true"]`)?.closest('.card.foldable');
+      card?.classList.add('just-opened');
+      break;
+    }
     case 'panel-open': openPanel(el.dataset.panel); break;
     case 'quicknote-new': openQuickForm(); break;
     case 'paypal-open': openPaypalForm(); break;
