@@ -100,7 +100,8 @@ früheren Gesprächen besprochen und entschieden wurde.
 | `js/demo.js` | Demo-Backend mit Beispieldaten (`?demo`) |
 | `js/icons.js` | Gezeichnete Symbole (Lucide, ISC) statt Emojis: `icon()`, `pic()`, `startIcons()` – ersetzt Emojis in der Anzeige automatisch |
 | `fonts/` | Schriften Archivo (Überschriften) und DM Sans (Text), selbst gehostet, OFL-Lizenz |
-| `manifest.webmanifest`, `icons/` | App-Symbol (Ehrenfelder Wappen in Rot-Weiß) für den Home-Bildschirm |
+| `manifest.webmanifest`, `icons/` | App-Symbol für den Home-Bildschirm (Skyline aus dem Intro, PNGs) + Wappen `icon.svg` (Browser-Tab, Logo in der App) |
+| `tools/app-icon/` | Vorlage `icon.html` für das App-Symbol; `node tools/app-icon/render.mjs` erzeugt die PNGs neu – gehört nicht zur Website |
 | `ANLEITUNG.md` | Einrichtungs-Anleitung für Lukas (Firebase, Pages, Kalender) |
 | `tools/chatgpt-kontrolle.mjs`, `.mcp.json`, `.claude/settings.json` | ChatGPT-Gegenprüfung (Tool `ask_chatgpt`, siehe unten) – gehört nicht zur Website |
 
@@ -233,6 +234,13 @@ Einkäufe, die schon als Ausgabe eingetragen wurden, haben `expensed: true`.
   Ehrenfeld): **Ehrenfelder Wappen** – Schild mit Dreiturm-Krone und Zahnrad, oben rot, unten weiß,
   vor rot-weißem Strahlenkranz (weiße Streifen, roter Rahmen – wie das Mosaik; `icons/icon.svg`; PNGs daraus gerendert, `apple-touch-icon.png` ohne
   runde Ecken, weil iOS selbst rundet). Vorher: Kölner Dom.
+- **App-Symbol auf dem Home-Bildschirm (seit 11. Dez. 2026, v71, Wunsch von Lukas):** wie das Intro – großer Schriftzug
+  **KÖLLE**, darunter die Köln-Skyline als Linie, **EHRENFELD** darunter (Lukas wollte den Ehrenfeld-Bezug). Der
+  Helios-Leuchtturm (Ehrenfeld) ist größer und leuchtet; Strahlenkranz aus dem Wappen im Hintergrund. Vorlage
+  `tools/app-icon/icon.html`, Bilder per `render.mjs` (`icon-192/512.png`, `icon-maskable-512.png` für Android,
+  `apple-touch-icon.png` ohne Transparenz). Das Wappen (`icons/icon.svg`) bleibt Browser-Symbol und Logo in der App;
+  `icon-192.png` nutzen auch Push-Nachrichten und das Radio (Sperrbildschirm). Neues Symbol aufs Handy: App vom
+  Home-Bildschirm löschen und neu hinzufügen (iOS übernimmt es sonst nicht).
 - Design konsequent in den **Kölner Stadtfarben Rot und Weiß** (`--brand: #ed1c24`, kräftiges Rot wie beim 1. FC Köln,
   rote Kopfzeile, weißer Hintergrund, rotes Logo). Anfangs war es grün – Lukas wollte
   ausdrücklich **kein Grün mehr im Design**. Wer Geld bekommt/schuldet, zeigen Text und
