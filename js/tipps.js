@@ -72,3 +72,39 @@ export function searchTips(tips, query) {
     });
   });
 }
+
+// ---------- Tag-Filter (wie bei Rausgegangen: Heute / Morgen / Wochenende) ----------
+export const TIP_DAYS = [
+  { id: 'heute', label: 'Heute' },
+  { id: 'morgen', label: 'Morgen' },
+  { id: 'wochenende', label: 'Wochenende' },
+];
+const isoOf = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+// Welche Tage gehören zum Filter? Wochenende = kommender (oder laufender) Fr–So.
+export function tipFilterDays(id, todayIso) {
+  const [y, m, d] = todayIso.split('-').map(Number);
+  const today = new Date(y, m - 1, d);
+  const plus = (n) => isoOf(new Date(y, m - 1, d + n));
+  if (id === 'heute') return [todayIso];
+  if (id === 'morgen') return [plus(1)];
+  if (id === 'wochenende') {
+    const wd = today.getDay(); // 0 = So
+    if (wd === 0) return [todayIso];
+    if (wd === 6) return [todayIso, plus(1)];
+    const toFri = (5 - wd + 7) % 7;
+    return [plus(toFri), plus(toFri + 1), plus(toFri + 2)].filter((x) => x >= todayIso);
+  }
+  return [];
+}
+export function tipsOnDays(tips, days) {
+  if (!days?.length) return tips;
+  return tips.filter((t) => days.some((day) => t.date <= day && (t.dateTo ?? t.date) >= day));
+}
+// Uhrzeit aus „19:30 Uhr“, „ab 20 Uhr“, „7–14 Uhr“ (erste Zahl) – sonst null
+export function tipStartTime(text = '') {
+  const m = /(\d{1,2})(?:[:.](\d{2}))?\s*(?:uhr|[–-])/i.exec(text) ?? /\b(\d{1,2})[:.](\d{2})\b/.exec(text);
+  if (!m) return null;
+  const h = Number(m[1]);
+  if (h > 23) return null;
+  return `${String(h).padStart(2, '0')}:${m[2] ?? '00'}`;
+}

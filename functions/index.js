@@ -13,7 +13,7 @@ import { eventsUrl, normalizeEvent, groupByDay } from './shared/calendar.js';
 import {
   wants, inviteMessages, pollMessages, expenseMessages, choreWeekStartMessages,
   expenseChangeMessages, noteMessages, inviteAnswerMessages, pollClosedMessages, absenceMessages,
-  choreReminderMessages, calendarMessages, shoppingMessages, tripMessages, quickNoteMessages, dueJobs, reminderMessages,
+  choreReminderMessages, calendarMessages, wasteMessages, shoppingMessages, tripMessages, quickNoteMessages, dueJobs, reminderMessages,
 } from './logic.js';
 
 setGlobalOptions({ region: 'europe-west3', maxInstances: 2 });
@@ -83,6 +83,24 @@ export const pushTest = onDocumentCreated('pushTests/{id}', async (e) => {
   await e.data.ref.delete();
 });
 
+// Termine eines Tages aus dem WG-Kalender (null, wenn kein Kalender verbunden oder Google einen Fehler meldet)
+async function dayEvents(day, label) {
+  const cfg = (await db.collection('settings').doc('kalender').get()).data();
+  if (!cfg?.calendarId || !cfg?.apiKey) {
+    console.log(`PUSH ${label}: kein Kalender verbunden`);
+    return null;
+  }
+  const to = new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1);
+  // Der API-Schlüssel ist auf die Website beschränkt -> als Website ausweisen
+  const res = await fetch(eventsUrl(cfg.calendarId, cfg.apiKey, day, to), { headers: { Referer: APP_URL } });
+  if (!res.ok) {
+    console.log(`PUSH ${label}: Google antwortet mit Fehler ${res.status}`);
+    return null;
+  }
+  const items = ((await res.json()).items ?? []).filter((i) => i.status !== 'cancelled').map(normalizeEvent);
+  return groupByDay(items, day).find((g) => g.day.toDateString() === day.toDateString())?.events ?? [];
+}
+
 // Ein stündlicher Lauf für alle Erinnerungen (ein Zeitplan-Job ist im Gratis-Kontingent)
 export const pushHourly = onSchedule({ schedule: '0 * * * *', timeZone: 'Europe/Berlin' }, async () => {
   const now = new Date();
@@ -98,24 +116,20 @@ export const pushHourly = onSchedule({ schedule: '0 * * * *', timeZone: 'Europe/
       };
       await send(job === 'choreWeekStart' ? choreWeekStartMessages(data, now) : choreReminderMessages(data, now));
     }
-    if (job === 'calendar') {
-      const cfg = (await db.collection('settings').doc('kalender').get()).data();
-      if (!cfg?.calendarId || !cfg?.apiKey) {
-        console.log('PUSH calendar: kein Kalender verbunden');
-        continue;
+    if (job === 'calendar' || job === 'waste') {
+      // 8 Uhr: Termine heute · 19 Uhr: Müllabfuhr morgen
+      const day = job === 'calendar' ? new Date(now.getFullYear(), now.getMonth(), now.getDate())
+        : new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      const events = await dayEvents(day, job);
+      if (!events) continue;
+      if (job === 'calendar') {
+        console.log(`PUSH calendar: ${events.length} Termin(e) heute`);
+        await send(calendarMessages(events));
+      } else {
+        const messages = wasteMessages(events);
+        console.log(`PUSH waste: ${messages.length ? messages[0].title : 'morgen keine Abfuhr'}`);
+        await send(messages);
       }
-      const from = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const to = new Date(from.getFullYear(), from.getMonth(), from.getDate() + 1);
-      // Der API-Schlüssel ist auf die Website beschränkt -> als Website ausweisen
-      const res = await fetch(eventsUrl(cfg.calendarId, cfg.apiKey, from, to), { headers: { Referer: APP_URL } });
-      if (!res.ok) {
-        console.log(`PUSH calendar: Google antwortet mit Fehler ${res.status}`);
-        continue;
-      }
-      const items = ((await res.json()).items ?? []).filter((i) => i.status !== 'cancelled').map(normalizeEvent);
-      const today = groupByDay(items, now).find((g) => g.day.toDateString() === now.toDateString());
-      console.log(`PUSH calendar: ${today?.events.length ?? 0} Termin(e) heute`);
-      await send(calendarMessages(today?.events ?? []));
     }
     if (job === 'reminders' || job === 'remindersWeekly') {
       await send(reminderMessages(await docs('reminders'), now, { weekly: job === 'remindersWeekly' }));

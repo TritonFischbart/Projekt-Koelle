@@ -165,3 +165,27 @@ export function eventFormValues(e) {
     description: e.description ?? '',
   };
 }
+
+// ---------- Monatsansicht ----------
+// Wochen eines Monats als Raster (Montag zuerst). Tage aus Nachbarmonaten füllen die Ränder auf.
+export function monthGrid(year, month) {
+  const first = new Date(year, month, 1);
+  const lead = (first.getDay() + 6) % 7; // Montag = 0
+  const start = new Date(year, month, 1 - lead);
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const weeks = Math.ceil((lead + daysInMonth) / 7);
+  return Array.from({ length: weeks }, (_, w) => Array.from({ length: 7 }, (_, d) => {
+    const day = new Date(start.getFullYear(), start.getMonth(), start.getDate() + w * 7 + d);
+    return { day, inMonth: day.getMonth() === month };
+  }));
+}
+
+// Alle Termine, die an diesem Tag stattfinden (auch mehrtägige, die vorher begonnen haben).
+// Ganztägige zuerst, dann nach Uhrzeit.
+export function eventsOnDay(events, day) {
+  const from = startOfDay(day);
+  const to = new Date(from.getFullYear(), from.getMonth(), from.getDate() + 1);
+  return (events ?? [])
+    .filter((e) => e.start < to && (e.end > from || (e.end.getTime() === e.start.getTime() && e.start >= from)))
+    .sort((a, b) => (b.allDay - a.allDay) || (a.start - b.start));
+}
