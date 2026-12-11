@@ -1,6 +1,6 @@
 # 📋 Stand & Aufgaben – Projekt Kölle
 
-Stand: **11. Dez. 2026** (Version 72). Diese Datei sammelt alles Offene an einem Ort.
+Stand: **11. Dez. 2026** (Version 73). Diese Datei sammelt alles Offene an einem Ort.
 Künftige Sitzungen: hier nachsehen, erledigte Punkte abhaken, Neues ergänzen.
 Ausführliche Details zu jeder Funktion stehen in `CLAUDE.md`.
 
@@ -8,6 +8,7 @@ Ausführliche Details zu jeder Funktion stehen in `CLAUDE.md`.
 
 | Wann | Was |
 |---|---|
+| 11.12. | 🏙️ **App-Symbol angepasst** (Version 73): „EHRENFELD“-Schriftzug raus, dafür das Ehrenfelder Wappen ganz dezent hinter der Skyline. |
 | 11.12. | 🗓️ **Runde 7** (Version 72): Kalender-Monatsansicht, Einkauf-Vorschläge beim Tippen, Einkauf bearbeiten (Menge/Hinweis), Zahlung mit eigenem Betrag, Wochentipps mit Heute/Morgen/Wochenende und „Wer kommt mit?“, Push 🗑️ Müllabfuhr am Vorabend 19 Uhr. |
 | 11.12. | 🏙️ **Neues App-Symbol** (Version 71): Schriftzug KÖLLE mit Skyline aus dem Intro und „EHRENFELD“, Helios-Leuchtturm hervorgehoben. Aufs Handy: App-Symbol löschen und neu hinzufügen. |
 | 11.12. | 🔎 **Runde 6 – Blick eines Neulings** (Version 70): Einkaufsliste steht oben, Schnellauswahl als eine Zeile, ruhigere „Ich übernehme“-Knöpfe, Notiz-Knöpfe unten, neue Einträge gleiten sanft ein, Karten klappen weich auf. |

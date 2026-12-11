@@ -248,8 +248,10 @@ Einkäufe, die schon als Ausgabe eingetragen wurden, haben `expensed: true`.
   vor rot-weißem Strahlenkranz (weiße Streifen, roter Rahmen – wie das Mosaik; `icons/icon.svg`; PNGs daraus gerendert, `apple-touch-icon.png` ohne
   runde Ecken, weil iOS selbst rundet). Vorher: Kölner Dom.
 - **App-Symbol auf dem Home-Bildschirm (seit 11. Dez. 2026, v71, Wunsch von Lukas):** wie das Intro – großer Schriftzug
-  **KÖLLE**, darunter die Köln-Skyline als Linie, **EHRENFELD** darunter (Lukas wollte den Ehrenfeld-Bezug). Der
-  Helios-Leuchtturm (Ehrenfeld) ist größer und leuchtet; Strahlenkranz aus dem Wappen im Hintergrund. Vorlage
+  **KÖLLE**, darunter die Köln-Skyline als Linie im Vordergrund. Ehrenfeld-Bezug (v73, Wunsch von Lukas): das
+  Ehrenfelder Wappen (Krone, Schild, Zahnrad) als dezente weiße Linienzeichnung (16 % Deckkraft) mittig hinter der
+  Skyline – soll nicht zum Mittelpunkt werden; der Schriftzug „EHRENFELD“ wurde wieder entfernt. Der
+  Helios-Leuchtturm (Ehrenfeld) ist größer und leuchtet; Strahlenkranz im Hintergrund. Vorlage
   `tools/app-icon/icon.html`, Bilder per `render.mjs` (`icon-192/512.png`, `icon-maskable-512.png` für Android,
   `apple-touch-icon.png` ohne Transparenz). Das Wappen (`icons/icon.svg`) bleibt Browser-Symbol und Logo in der App;
   `icon-192.png` nutzen auch Push-Nachrichten und das Radio (Sperrbildschirm). Neues Symbol aufs Handy: App vom

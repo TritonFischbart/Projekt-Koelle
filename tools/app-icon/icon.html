@@ -8,16 +8,27 @@ html,body{margin:0}
 .rays{position:absolute;left:50%;top:58%;width:1400px;height:1400px;margin:-700px 0 0 -700px;
  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.10) 0deg 4deg,transparent 4deg 10deg);
  -webkit-mask:radial-gradient(closest-side,#000 8%,transparent 42%)}
-.word{position:absolute;left:0;right:0;top:104px;text-align:center;font-weight:900;font-stretch:125%;
+.word{position:absolute;left:0;right:0;top:118px;text-align:center;font-weight:900;font-stretch:125%;
  font-size:96px;line-height:1;letter-spacing:.01em}
-.sub{position:absolute;left:0;right:0;top:378px;text-align:center;font-weight:800;font-stretch:125%;font-size:27px;letter-spacing:.3em;padding-left:.3em;opacity:.9}
+/* EHRENFELD-Schriftzug entfernt (11.12.2026) */
+.x-sub{position:absolute;left:0;right:0;top:378px;text-align:center;font-weight:800;font-stretch:125%;font-size:27px;letter-spacing:.3em;padding-left:.3em;opacity:.9}
 .fg{position:absolute;inset:0}
 .maskable .fg{transform:scale(.8)}
-svg{position:absolute;left:36px;top:202px;width:440px;overflow:visible}
+svg.sky{position:absolute;left:36px;top:226px;width:440px;overflow:visible}
+/* Ehrenfelder Wappen ganz dezent hinter der Skyline */
+.wappen{position:absolute;left:181px;top:176px;width:150px;opacity:.16}
 </style></head><body><div class="ic"><div class="rays"></div><div class="fg">
+<svg class="wappen" viewBox="136 92 240 380" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M150 210 V150 H168 V132 H184 V150 H196 V132 H212 V150 H222 V176 M290 176 V150 H300 V132 H316 V150 H328 V132 H344 V150 H362 V210 M222 176 V124 H226 V102 H242 V124 H270 V102 H286 V124 H290 V176"/>
+<rect x="146" y="176" width="220" height="30" rx="4"/>
+<path d="M146 206 H366 V328 C366 398 318 432 256 462 C194 432 146 398 146 328 Z"/>
+<path d="M146 300 H366" opacity=".6"/>
+<path d="M309.4 322.3 L321.7 323.4 L321.7 336.6 L309.4 337.7 L308.2 344.0 L306.2 350.0 L316.2 357.1 L309.5 368.6 L298.4 363.4 L294.2 368.2 L289.4 372.4 L294.6 383.5 L283.1 390.2 L276.0 380.2 L270.0 382.2 L263.7 383.4 L262.6 395.7 L249.4 395.7 L248.3 383.4 L242.0 382.2 L236.0 380.2 L228.9 390.2 L217.4 383.5 L222.6 372.4 L217.8 368.2 L213.6 363.4 L202.5 368.6 L195.8 357.1 L205.8 350.0 L203.8 344.0 L202.6 337.7 L190.3 336.6 L190.3 323.4 L202.6 322.3 L203.8 316.0 L205.8 310.0 L195.8 302.9 L202.5 291.4 L213.6 296.6 L217.8 291.8 L222.6 287.6 L217.4 276.5 L228.9 269.8 L236.0 279.8 L242.0 277.8 L248.3 276.6 L249.4 264.3 L262.6 264.3 L263.7 276.6 L270.0 277.8 L276.0 279.8 L283.1 269.8 L294.6 276.5 L289.4 287.6 L294.2 291.8 L298.4 296.6 L309.5 291.4 L316.2 302.9 L306.2 310.0 L308.2 316.0 Z"/>
+<circle cx="256" cy="330" r="15"/>
+</svg>
+
 <div class="word">KÖLLE</div>
-<div class="sub">EHRENFELD</div>
-<svg viewBox="0 0 360 120" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+<svg class="sky" viewBox="0 0 360 120" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
 <g transform="translate(32 100) scale(1.5) translate(-32 -100)"><path d="M22 100 L27 54 H37 L42 100 M26 54 V46 H38 V54 M25 46 L32 38 L39 46 M32 38 V33"/></g><path stroke-width="3" opacity=".75" d="M41 46 L60 39 M23 46 L6 41"/><path d="M48 100 V80 L58 71 L68 80 V100 M68 100 V86 H82 V100 M56 88 h4 M73 92 h4"/>
 <path d="M102 100 L104 46 M110 100 L108 46 M96 46 H116 L113 40 H99 Z M106 40 V14 M103 26 H109"/>
 <path d="M160 100 V56 L170 16 L180 56 V100 M180 100 V56 L190 16 L200 56 V100 M170 16 V10 M190 16 V10 M200 100 V70 L222 62 L232 70 V100 M140 100 V74 L160 66 M166 70 v10 M186 70 v10"/>
