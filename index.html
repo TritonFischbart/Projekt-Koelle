@@ -8,11 +8,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Kölle">
   <title>Projekt Kölle</title>
-  <link rel="icon" href="icons/icon.svg?v=71" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=71">
-  <link rel="manifest" href="manifest.webmanifest?v=71">
-  <link rel="stylesheet" href="css/style.css?v=71">
-  <script type="module" src="js/app.js?v=71"></script>
+  <link rel="icon" href="icons/icon.svg?v=72" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=72">
+  <link rel="manifest" href="manifest.webmanifest?v=72">
+  <link rel="stylesheet" href="css/style.css?v=72">
+  <script type="module" src="js/app.js?v=72"></script>
 </head>
 <body>
   <!-- Intro beim Öffnen: Schriftzug KÖLLE, die Stadt zeichnet sich als Linie, Begrüßung auf Kölsch, eure WG
@@ -86,7 +86,7 @@
   <!-- Firebase ist noch nicht eingerichtet -->
   <div id="screen-setup" class="screen center" hidden>
     <div class="welcome">
-      <img src="icons/icon.svg?v=71" alt="" class="logo">
+      <img src="icons/icon.svg?v=72" alt="" class="logo">
       <h1>Projekt Kölle</h1>
       <p id="setup-text">Fast geschafft! Die Verbindung zur gemeinsamen Datenbank (Firebase) ist noch nicht eingerichtet. Wie das geht, steht in der Datei <strong>ANLEITUNG.md</strong>.</p>
       <a class="btn primary" href="?demo">Demo ansehen</a>
@@ -96,7 +96,7 @@
   <!-- Anmelden -->
   <div id="screen-login" class="screen center" hidden>
     <div class="welcome">
-      <img src="icons/icon.svg?v=71" alt="" class="logo">
+      <img src="icons/icon.svg?v=72" alt="" class="logo">
       <h1>Projekt Kölle</h1>
       <p>Die WG-Seite von Jana, Jul und Lukas.</p>
       <button class="btn primary" data-action="login">Mit Google anmelden</button>
@@ -129,7 +129,7 @@
       <span class="pull-text visually-hidden">Zum Aktualisieren ziehen</span>
     </div>
     <header class="topbar">
-      <button type="button" class="brand" data-action="koelsch" aria-label="Projekt Kölle – Kölsche Weisheit des Tages"><img src="icons/icon.svg?v=71" alt=""> Projekt Kölle</button>
+      <button type="button" class="brand" data-action="koelsch" aria-label="Projekt Kölle – Kölsche Weisheit des Tages"><img src="icons/icon.svg?v=72" alt=""> Projekt Kölle</button>
       <span class="topbar-title" id="topbar-title" aria-hidden="true"></span>
       <span class="topbar-actions">
         <button class="icon-btn settings-btn" id="radio-btn" data-action="radio-open" aria-label="WG-Radio">📻</button>
@@ -159,6 +159,7 @@
           <button type="submit" class="btn primary">Dazu</button>
         </form>
         <p id="shop-last" class="shop-last" aria-live="polite" hidden></p>
+        <div id="shop-suggest" class="shop-suggest no-swipe" aria-label="Vorschläge" hidden></div>
         <div id="shop-quick"></div>
         <div id="shop-list" class="stack"></div>
       </section>
@@ -432,6 +433,59 @@
       <p class="error" id="q-error"></p>
       <div class="form-actions">
         <button type="button" class="btn danger" id="q-delete" data-action="quicknote-delete-form" hidden>Löschen</button>
+        <button type="submit" class="btn primary">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Formular: Zahlung mit eigenem Betrag (wie „Begleichen“ bei Splitwise) -->
+  <dialog id="pay-dialog" class="sheet">
+    <form id="pay-form" class="sheet-form" novalidate>
+      <div class="sheet-head">
+        <h2>Zahlung eintragen</h2>
+        <button type="button" class="icon-btn" data-action="close-form" aria-label="Schließen">✕</button>
+      </div>
+      <div class="pay-row">
+        <label class="field"><span class="label">Wer hat gezahlt?</span><select id="pay-from"></select></label>
+        <label class="field"><span class="label">An wen?</span><select id="pay-to"></select></label>
+      </div>
+      <label class="field">
+        <span class="label">Betrag</span>
+        <span class="amount-input">
+          <input id="pay-amount" inputmode="decimal" autocomplete="off" placeholder="0,00">
+          <span>€</span>
+        </span>
+        <span class="hint">Zum Beispiel, wenn jemand erst einen Teil zurückzahlt oder bar bezahlt hat.</span>
+      </label>
+      <p class="error" id="pay-error"></p>
+      <div class="form-actions">
+        <button type="submit" class="btn primary">Eintragen</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Formular: Einkauf bearbeiten (Name, Menge, Hinweis – wie bei Bring!) -->
+  <dialog id="shopedit-dialog" class="sheet">
+    <form id="shopedit-form" class="sheet-form" novalidate>
+      <div class="sheet-head">
+        <h2>Eintrag bearbeiten</h2>
+        <button type="button" class="icon-btn" data-action="close-form" aria-label="Schließen">✕</button>
+      </div>
+      <label class="field">
+        <span class="label">Was?</span>
+        <input id="se-name" maxlength="60" autocomplete="off" placeholder="z. B. Milch">
+      </label>
+      <label class="field">
+        <span class="label">Menge (optional)</span>
+        <input id="se-amount" maxlength="20" autocomplete="off" placeholder="z. B. 2×, 500 g, 3 Dosen">
+      </label>
+      <label class="field">
+        <span class="label">Hinweis (optional)</span>
+        <input id="se-note" maxlength="80" autocomplete="off" placeholder="z. B. laktosefrei, die von Alnatura">
+        <span class="hint">Steht klein unter dem Namen – damit der, der einkauft, das Richtige mitbringt.</span>
+      </label>
+      <p class="error" id="se-error"></p>
+      <div class="form-actions">
         <button type="submit" class="btn primary">Speichern</button>
       </div>
     </form>

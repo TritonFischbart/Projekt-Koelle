@@ -139,7 +139,7 @@ früheren Gesprächen besprochen und entschieden wurde.
 | `chores/{KW}_{bereich}` | Putzplan-Status pro Woche: `assignee, doneBy, doneAt` |
 | `settings/putzplan` | In der App bearbeitete Putzbereiche (`areas[]`: `id, name, icon, details, every`) |
 | `settings/kalender` | `calendarId`, `apiKey` |
-| `shopping` | Einkaufsliste: `name, category, addedBy, doneBy, doneAt` |
+| `shopping` | Einkaufsliste: `name, category, addedBy, doneBy, doneAt`, optional `amount`, `note` (Hinweis) |
 | `favorites/{name}` | Wie oft etwas gekauft wurde + gemerkte Kategorie (Schnellauswahl), `boughtAt`/`boughtBy` = zuletzt besorgt (`set` überschreibt – Felder immer mitgeben!) |
 | `reminders` | „Ab und zu“: `name, every (Monate 1/2/3/6/12), lastDone ("2026-12-10" oder null), lastBy, createdBy, updatedBy` |
 | `recurring` | Daueraufträge: `description, amountCents, paidBy, splitAmong, category, dayOfMonth (1–28), lastBooked ("2026-11")` |
@@ -154,7 +154,7 @@ früheren Gesprächen besprochen und entschieden wurde.
 | `settings/radio` | WG-Radio: eigene Sender `stations[] {id, name, url}`, `playlistUrl` |
 | `shoppingTrips/{person}` | „Ich geh jetzt einkaufen“: `person, at` (ISO-Zeit); gilt 2 Std., „Bin zurück“ löscht |
 | `pushTokens/{token}` | Ein Gerät, das Nachrichten bekommt: `person, device` (ungültige räumt der Dienst auf) |
-| `pushSettings/{person}` | Welche Nachrichtenarten eine Person will: `types {invites, polls, expenses, notes, absences, chores, calendar, trips, reminders, shopping}` |
+| `pushSettings/{person}` | Welche Nachrichtenarten eine Person will: `types {invites, polls, expenses, notes, absences, chores, calendar, waste, trips, reminders, shopping}` |
 | `pushTests` | „Test-Nachricht senden“ – der Dienst schickt sie und löscht den Eintrag |
 | `polls` | Abstimmungen: `question, options[], until?, time? ("19:30"), place?, votes {person: index}, closed, closedAt, closedBy` (Stimme per `votes.{person}` speichern) |
 
@@ -195,6 +195,19 @@ Einkäufe, die schon als Ausgabe eingetragen wurden, haben `expensed: true`.
   alles wie vorher. `switchTab` setzt `document.body.dataset.tab`.
   ChatGPT-Gegenprüfung für v64–v69 war nicht möglich: `api.openai.com` ist in der Cloud-Umgebung dieses Projekts gesperrt
   (eingebaute Umgebung ohne Network Secret). Stattdessen hat Claude den Push-Teil selbst nochmal geprüft (keine Fehler).
+- **Runde 7 (11. Dez. 2026, v72, Wunsch von Lukas: „alle“ + Splitwise/Bring!/Rausgegangen als Vorbild):**
+  **Kalender-Monatsansicht** (Umschalter „Liste | Monat“, pro Gerät `localStorage` `koelle.calView`; Raster mit Punkten,
+  Tag antippen = Termine darunter, „＋ Termin an diesem Tag“ füllt das Datum vor; `monthGrid`/`eventsOnDay` in `calendar.js`;
+  vergangene Tage leer, weil nur ab heute geladen wird). **Einkauf-Vorschläge beim Tippen** (`shopSuggestions` +
+  `COMMON_ITEMS` in `shopcats.js`, eigene Favoriten zuerst; antippen = sofort auf die Liste, Menge bleibt). **Einkauf
+  bearbeiten** (lange drücken → „Bearbeiten“: Name, Menge, Hinweis = neues optionales Feld `note` in `shopping`,
+  `#shopedit-dialog`). **Zahlung mit eigenem Betrag** (Splitwise „Begleichen“: „Anderen Betrag eintragen …“ unter
+  „So gleicht ihr aus“, `#pay-dialog`, speichert normal in `payments`). **Wochentipps** (Rausgegangen): Tag-Filter
+  Alle/Heute/Morgen/Wochenende (`tipFilterDays`, `tipsOnDays`) und „Wer kommt mit?“ macht aus einem Tipp eine
+  „Wer hat Bock?“-Aktion (`inviteFromTip`, Uhrzeit per `tipStartTime`; schon begonnen → „Jetzt“).
+  **Push Müllabfuhr** (neue Art `waste`, Standard an, Okay von Lukas): 19 Uhr am Vorabend, wenn morgen im WG-Kalender ein
+  Termin mit Tonne/Müll/Abfuhr/Wertstoff steht („🗑️ Morgen: Papiertonne und Gelbe Tonne“; `wasteMessages`, `dayEvents` in
+  `functions/index.js`). Seg-Umschalter-Stil: `.seg`/`.seg-btn`.
 - **Runde 6 (11. Dez. 2026, v70, „als Neuling testen“, Wunsch von Lukas):** Einkauf: Liste steht oben, „Ich geh jetzt
   einkaufen“ rutscht darunter (nur wenn jemand unterwegs ist, steht der Hinweis oben); Schnellauswahl ist eine Zeile zum
   Seitwärts-Scrollen (`.quick-chips.no-swipe`, im Bearbeiten-Modus wieder umbrochen). Putzplan: „Ich übernehme“ ist ein
@@ -438,7 +451,7 @@ Einkäufe, die schon als Ausgabe eingetragen wurden, haben `expensed: true`.
   „jetzt … (vorher …)“; Daueraufträge still; Abrechnen zählt nicht) · 📌 Schwarzes Brett: neue oder
   geänderte Notiz (nur Titel/Text, Verschieben/Anheften nicht) · 🌴 neue Abwesenheit · 🧹 Putzplan
   (Mo 9 Uhr: deine Aufgabe; So 18 Uhr: falls noch offen) · 📅 Termine heute (8 Uhr) · 🛒 Einkaufsliste (19 Uhr) ·
-  🔁 Ab und zu (10 Uhr am Fälligkeitstag, Sa 11 Uhr was noch offen ist).
+  🔁 Ab und zu (10 Uhr am Fälligkeitstag, Sa 11 Uhr was noch offen ist) · 🗑️ Müllabfuhr (19 Uhr am Vorabend, aus dem Kalender).
   Änderungen kamen am 5. Nov. 2026 dazu (Wunsch von Lukas: „wenn jemand etwas ändert“). Gelöschtes
   wird nicht gemeldet (wegen „Rückgängig“). 🏃 „Ich geh jetzt einkaufen“ · Funktionen: `pushTrip`, `pushExpenseChange`, `pushNote`,
   `pushInviteAnswer`, `pushPollClosed`, `pushAbsence`, `pushAbsenceChange`.

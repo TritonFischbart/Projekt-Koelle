@@ -2,37 +2,37 @@
 
 // Die Nummer hinter ?v= bei jeder Änderung erhöhen (auch in index.html),
 // damit Handys sofort die neuen Dateien laden statt alter gespeicherter.
-import { PEOPLE, CATEGORIES, CHORES, PUSH_TYPES } from './config.js?v=71';
-import { parseEuro, formatEuro, splitAmount, itemShares, expenseShares, computeBalances, suggestTransfers } from './money.js?v=71';
+import { PEOPLE, CATEGORIES, CHORES, PUSH_TYPES } from './config.js?v=72';
+import { parseEuro, formatEuro, splitAmount, itemShares, expenseShares, computeBalances, suggestTransfers } from './money.js?v=72';
 import {
   mondayOf, addDays, isoWeek, weekKey, weekIndex, planWeek, weeksUntilDue,
   guessAreaIcon, DEFAULT_AREA_ICON, AREA_ICON_CHOICES,
-} from './chores.js?v=71';
-import { fetchEvents, groupByDay, newEventLink, eventResource, eventFormValues } from './calendar.js?v=71';
-import { SHOP_CATEGORIES, guessCategory, parseShoppingInput } from './shopcats.js?v=71';
-import { isAwayForWeek, isAwayOn, upcomingAbsences } from './absences.js?v=71';
-import { compressImage, RECEIPT_OPTIONS } from './images.js?v=71';
-import { isHomePlace, mapsRouteUrl, mapsSearchUrl } from './places.js?v=71';
-import { INVITE_TEMPLATES, isInviteActive, inviteWhen, guessInviteEmoji, inviteParticipants, isRatingOpen, ratingSummary, bestEvenings } from './invites.js?v=71';
-import { allStations, isStreamUrl, isWebUrl, playlistService } from './radio.js?v=71';
-import { visibleQuickNotes, agoText, QUICK_NOTE_MAX } from './quicknotes.js?v=71';
-import { monthKey, addMonths, initialLastBooked, dueMonths, recurringExpenseId } from './recurring.js?v=71';
-import { monthStats, monthTrend, currentMonth } from './stats.js?v=71';
-import { toPlain, expensesCsv } from './export.js?v=71';
-import { firebaseConfig } from './firebase-config.js?v=71';
-import { weisheitDesTages } from './koelsch.js?v=71';
-import { noteTextHtml, continueList } from './notetext.js?v=71';
-import { loadTips, upcomingTips, tipDay, searchTips, TIP_FILTERS } from './tipps.js?v=71';
-import { guessDateFromText, pollExpired, pollDay } from './polls.js?v=71';
-import { startIcons, icon } from './icons.js?v=71';
-import { REMINDER_EVERY, REMINDER_TEMPLATES, isDue, dueText, sortReminders, reminderIcon } from './reminders.js?v=71';
-import { askConfirm, closeSheet, enableSheetSwipe, enableLongPress, openActionMenu, haptic } from './sheets.js?v=71';
+} from './chores.js?v=72';
+import { fetchEvents, groupByDay, newEventLink, eventResource, eventFormValues, monthGrid, eventsOnDay } from './calendar.js?v=72';
+import { SHOP_CATEGORIES, guessCategory, parseShoppingInput, shopSuggestions } from './shopcats.js?v=72';
+import { isAwayForWeek, isAwayOn, upcomingAbsences } from './absences.js?v=72';
+import { compressImage, RECEIPT_OPTIONS } from './images.js?v=72';
+import { isHomePlace, mapsRouteUrl, mapsSearchUrl } from './places.js?v=72';
+import { INVITE_TEMPLATES, isInviteActive, inviteWhen, guessInviteEmoji, inviteParticipants, isRatingOpen, ratingSummary, bestEvenings } from './invites.js?v=72';
+import { allStations, isStreamUrl, isWebUrl, playlistService } from './radio.js?v=72';
+import { visibleQuickNotes, agoText, QUICK_NOTE_MAX } from './quicknotes.js?v=72';
+import { monthKey, addMonths, initialLastBooked, dueMonths, recurringExpenseId } from './recurring.js?v=72';
+import { monthStats, monthTrend, currentMonth } from './stats.js?v=72';
+import { toPlain, expensesCsv } from './export.js?v=72';
+import { firebaseConfig } from './firebase-config.js?v=72';
+import { weisheitDesTages } from './koelsch.js?v=72';
+import { noteTextHtml, continueList } from './notetext.js?v=72';
+import { loadTips, upcomingTips, tipDay, searchTips, TIP_FILTERS, TIP_DAYS, tipFilterDays, tipsOnDays, tipStartTime } from './tipps.js?v=72';
+import { guessDateFromText, pollExpired, pollDay } from './polls.js?v=72';
+import { startIcons, icon } from './icons.js?v=72';
+import { REMINDER_EVERY, REMINDER_TEMPLATES, isDue, dueText, sortReminders, reminderIcon } from './reminders.js?v=72';
+import { askConfirm, closeSheet, enableSheetSwipe, enableLongPress, openActionMenu, haptic } from './sheets.js?v=72';
 
 // Emojis der Bedienung als gezeichnete Symbole anzeigen (Daten bleiben unverändert)
 startIcons(document.body);
 
 const PERSON_IDS = PEOPLE.map((p) => p.id);
-// Versionsnummer aus der Adresse dieser Datei (app.js?v=71) – zeigt, ob das Handy die neueste Version hat
+// Versionsnummer aus der Adresse dieser Datei (app.js?v=72) – zeigt, ob das Handy die neueste Version hat
 const APP_VERSION = new URL(import.meta.url).searchParams.get('v') ?? '?';
 const $ = (selector) => document.querySelector(selector);
 
@@ -206,9 +206,9 @@ async function start() {
   const configured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('HIER');
   try {
     if (params.has('demo')) {
-      backend = (await import('./demo.js?v=71')).createDemoBackend();
+      backend = (await import('./demo.js?v=72')).createDemoBackend();
     } else if (configured) {
-      backend = (await import('./firebase.js?v=71')).createFirebaseBackend(firebaseConfig);
+      backend = (await import('./firebase.js?v=72')).createFirebaseBackend(firebaseConfig);
     } else {
       showScreen('setup');
       window.koelleIntro?.ready(null);
@@ -769,12 +769,13 @@ function transfersCard(transfers, hasEntries) {
         </li>`).join('')}</ul>`
     : '<p class="empty">Niemand schuldet jemandem etwas. 🎉</p>';
 
+  const custom = transfers.length ? '<button class="link-btn pay-custom" data-action="pay-custom">Anderen Betrag eintragen …</button>' : '';
   const settle = hasEntries
     ? `<button class="btn outline full" data-action="settle-all">Alles ausgeglichen – neu starten</button>
        <p class="hint">Setzt alles auf 0. Die Einträge bleiben unter „Frühere Abrechnungen“ sichtbar.</p>`
     : '';
 
-  return `<section class="card"><h2>So gleicht ihr aus</h2>${list}${settle}</section>`;
+  return `<section class="card"><h2>So gleicht ihr aus</h2>${list}${custom}${settle}</section>`;
 }
 
 // ---------- Monatsübersicht ----------
@@ -1380,13 +1381,13 @@ function renderEinkauf() {
           <li class="shop-row">
             <button class="shop-item" data-action="shop-toggle" data-id="${esc(i.id)}" data-menu="shop">
               <span class="shop-check" aria-hidden="true"></span>
-              <span class="shop-name">${i.amount ? `<span class="shop-amount">${esc(i.amount)}</span> ` : ''}${esc(i.name)}</span>
+              <span class="shop-name">${i.amount ? `<span class="shop-amount">${esc(i.amount)}</span> ` : ''}${esc(i.name)}${i.note ? `<small class="shop-note free">${esc(i.note)}</small>` : ''}</span>
               <span class="shop-meta">${esc(personName(i.addedBy))}</span>
             </button>
             <button class="icon-btn small" data-action="shop-category" data-id="${esc(i.id)}" aria-label="Kategorie von ${esc(i.name)} ändern">${g.cat.icon}</button>
             <button class="icon-btn small" data-action="shop-delete" data-id="${esc(i.id)}" aria-label="${esc(i.name)} löschen">✕</button>
           </li>`).join('')}</ul>`).join('')}
-       <p class="hint">Antippen, wenn du es besorgt hast. Falsche Kategorie? Tippe auf das Symbol rechts.</p>`
+       <p class="hint">Antippen = besorgt. Lange drücken = bearbeiten (Menge, Hinweis). Falsche Kategorie? Tippe auf das Symbol rechts.</p>`
     : '<p class="empty">Alles da! Nichts auf der Liste. 🎉</p>';
 
   const myBought = myUnbilledShopping();
@@ -1666,7 +1667,27 @@ function daysAgoText(millis) {
   return `vor ${Math.round(days / 30)} Monaten`;
 }
 
+// Vorschläge beim Tippen (wie Bring!): Antippen setzt es sofort auf die Liste.
+function updateShopSuggest() {
+  const box = $('#shop-suggest');
+  const parts = $('#shop-input').value.split(',');
+  const { name } = parseShoppingInput(parts.at(-1) ?? '');
+  const list = shopSuggestions(name, state.favorites, openShoppingNames());
+  box.hidden = !list.length;
+  box.innerHTML = list.map((n) => `<button type="button" class="quick-chip" data-action="shop-suggest" data-name="${esc(n)}">＋ ${esc(n)}</button>`).join('');
+}
+function addSuggestion(name) {
+  const input = $('#shop-input');
+  const parts = input.value.split(',');
+  const { amount } = parseShoppingInput(parts.pop() ?? '');
+  addShoppingItems([...parts.map((x) => x.trim()).filter(Boolean), { name, amount: amount ?? '' }]);
+  input.value = '';
+  haptic();
+  updateShopLast();
+}
+
 function updateShopLast() {
+  updateShopSuggest();
   const box = $('#shop-last');
   const last = $('#shop-input').value.split(',').pop();
   const { name } = parseShoppingInput(last ?? '');
@@ -1677,6 +1698,32 @@ function updateShopLast() {
   box.textContent = onList
     ? `${fav.name} steht schon auf der Liste.`
     : `${fav.name} – zuletzt besorgt ${daysAgoText(toMillis(fav.boughtAt))}${fav.boughtBy ? ` von ${personName(fav.boughtBy)}` : ''}.`;
+}
+
+// Eintrag bearbeiten: Name, Menge und Hinweis (lange drücken → „Bearbeiten“)
+function openShopEdit(id) {
+  const item = state.shopping.find((i) => i.id === id);
+  if (!item) return;
+  state.editingShop = id;
+  $('#se-name').value = item.name ?? '';
+  $('#se-amount').value = item.amount ?? '';
+  $('#se-note').value = item.note ?? '';
+  $('#se-error').textContent = '';
+  $('#shopedit-dialog').showModal();
+}
+function onSubmitShopEdit(event) {
+  event.preventDefault();
+  const item = state.shopping.find((i) => i.id === state.editingShop);
+  const name = $('#se-name').value.trim();
+  if (!name) { $('#se-error').textContent = 'Bitte einen Namen eintragen.'; return; }
+  closeSheet($('#shopedit-dialog'));
+  if (!item) return;
+  const changes = { name, amount: $('#se-amount').value.trim(), note: $('#se-note').value.trim() };
+  // Neuer Name → Kategorie neu raten (außer sie war gemerkt)
+  if (name.toLowerCase() !== item.name.toLowerCase()) {
+    changes.category = state.favorites.find((f) => f.id === favoriteId(name))?.category ?? guessCategory(name);
+  }
+  backend.update('shopping', item.id, changes).catch(showError);
 }
 
 function shopDelete(id) {
@@ -1806,10 +1853,11 @@ function updateEventFormMode() {
   $('#e-date-label').textContent = allDay ? 'Von (Datum)' : 'Datum';
 }
 
-function openEventForm(e = null) {
+function openEventForm(e = null, date = '') {
   if (!state.calendar.config) return;
   state.editingEvent = e?.id ?? null;
-  const v = e ? eventFormValues(e) : { title: '', allDay: false, date: todayISO(), dateTo: todayISO(), from: '19:00', to: '20:00', location: '', description: '' };
+  const day = /^\d{4}-\d{2}-\d{2}$/.test(date) && date >= todayISO() ? date : todayISO();
+  const v = e ? eventFormValues(e) : { title: '', allDay: false, date: day, dateTo: day, from: '19:00', to: '20:00', location: '', description: '' };
   $('#e-head').textContent = e ? 'Termin bearbeiten' : 'Neuer Termin';
   $('#e-title').value = v.title;
   $('#e-allday').checked = v.allDay;
@@ -1917,6 +1965,66 @@ function deleteEventNow(id) {
     });
 }
 
+// Ein Termin als Zeile (Liste und Monatsansicht)
+function eventItem(e, day) {
+  return `
+            <li><button type="button" class="event" data-action="event-open" data-id="${esc(e.id)}">
+              <span class="event-time">${eventTime(e, day)}</span>
+              <span class="event-main">
+                <span class="event-title${e.hiddenTitle ? ' muted' : ''}">${esc(e.title)}</span>
+                ${e.location ? `<span class="event-sub">📍 ${esc(e.location)}</span>` : ''}
+                ${e.description ? '<span class="event-sub">📝 Mit Beschreibung</span>' : ''}
+              </span>
+              <span class="event-arrow" aria-hidden="true">›</span>
+            </button></li>`;
+}
+
+// Monatsansicht (wie Apple/Google Kalender): Raster mit Punkten, darunter die Termine des gewählten Tages.
+// Ansicht merkt sich jedes Gerät. Geladen sind Termine ab heute für 12 Monate.
+const CAL_VIEW_KEY = 'koelle.calView';
+let calView = 'list';
+try { calView = localStorage.getItem(CAL_VIEW_KEY) === 'month' ? 'month' : 'list'; } catch { /* privater Modus */ }
+const calMonth = { offset: 0, selected: null };
+const CAL_MAX_OFFSET = 12;
+function setCalView(view) {
+  calView = view === 'month' ? 'month' : 'list';
+  try { localStorage.setItem(CAL_VIEW_KEY, calView); } catch { /* privater Modus */ }
+  renderKalender();
+}
+function calendarMonth(events) {
+  const now = new Date();
+  const base = new Date(now.getFullYear(), now.getMonth() + calMonth.offset, 1);
+  const selected = calMonth.selected ?? (calMonth.offset === 0 ? new Date(now.getFullYear(), now.getMonth(), now.getDate()) : base);
+  const weeks = monthGrid(base.getFullYear(), base.getMonth());
+  const isPast = (d) => d < new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const cells = weeks.flat().map(({ day, inMonth }) => {
+    const list = isPast(day) ? [] : eventsOnDay(events, day);
+    const dots = list.slice(0, 3).map(() => '<i></i>').join('');
+    const cls = ['cal-day', inMonth ? '' : 'out', sameDay(day, now) ? 'today' : '', sameDay(day, selected) ? 'sel' : '', isPast(day) ? 'past' : '']
+      .filter(Boolean).join(' ');
+    const label = `${day.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}${list.length ? `, ${list.length} ${list.length === 1 ? 'Termin' : 'Termine'}` : ''}`;
+    return `<button type="button" class="${cls}" data-action="cal-day" data-day="${day.getFullYear()}-${day.getMonth() + 1}-${day.getDate()}" aria-label="${esc(label)}"${sameDay(day, selected) ? ' aria-pressed="true"' : ''}>
+      <span class="cal-num">${day.getDate()}</span><span class="cal-dots" aria-hidden="true">${dots}</span></button>`;
+  }).join('');
+  const dayEvents = isPast(selected) ? [] : eventsOnDay(events, selected);
+  return `
+    <div class="cal-month">
+      <div class="cal-nav">
+        <button type="button" class="icon-btn" data-action="cal-month" data-step="-1" aria-label="Voriger Monat"${calMonth.offset <= 0 ? ' disabled' : ''}>‹</button>
+        <strong>${base.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' })}</strong>
+        <button type="button" class="icon-btn" data-action="cal-month" data-step="1" aria-label="Nächster Monat"${calMonth.offset >= CAL_MAX_OFFSET ? ' disabled' : ''}>›</button>
+      </div>
+      <div class="cal-grid no-swipe">
+        ${['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map((d) => `<span class="cal-wd">${d}</span>`).join('')}
+        ${cells}
+      </div>
+      <h3 class="day-title${sameDay(selected, now) ? ' today' : ''}">${dayTitle(selected)}</h3>
+      ${dayEvents.length ? `<ul class="events">${dayEvents.map((e) => eventItem(e, selected)).join('')}</ul>`
+        : `<p class="empty small">${isPast(selected) ? 'Vergangene Termine zeigt die App nicht.' : 'Nichts eingetragen.'}</p>`}
+      <button type="button" class="link-btn cal-add" data-action="event-new" data-date="${selected.getFullYear()}-${String(selected.getMonth() + 1).padStart(2, '0')}-${String(selected.getDate()).padStart(2, '0')}">＋ Termin an diesem Tag</button>
+    </div>`;
+}
+
 function renderKalender() {
   const cal = state.calendar;
   const el = $('#tab-kalender');
@@ -1938,6 +2046,8 @@ function renderKalender() {
       <button class="btn outline full" data-action="calendar-settings">Einstellungen prüfen</button>`;
   } else if (!cal.events) {
     body = '<div class="center-pad"><div class="spinner"></div></div>';
+  } else if (calView === 'month') {
+    body = calendarMonth(cal.events);
   } else {
     const groups = groupByDay(cal.events);
     // Monats-Überschrift, sobald ein neuer Monat beginnt (nicht für den laufenden Monat)
@@ -1953,15 +2063,7 @@ function renderKalender() {
         <div class="day">
           <h3 class="day-title${sameDay(g.day, new Date()) ? ' today' : ''}">${dayTitle(g.day)}</h3>
           <ul class="events">${g.events.map((e) => `
-            <li><button type="button" class="event" data-action="event-open" data-id="${esc(e.id)}">
-              <span class="event-time">${eventTime(e, g.day)}</span>
-              <span class="event-main">
-                <span class="event-title${e.hiddenTitle ? ' muted' : ''}">${esc(e.title)}</span>
-                ${e.location ? `<span class="event-sub">📍 ${esc(e.location)}</span>` : ''}
-                ${e.description ? '<span class="event-sub">📝 Mit Beschreibung</span>' : ''}
-              </span>
-              <span class="event-arrow" aria-hidden="true">›</span>
-            </button></li>`).join('')}</ul>
+${eventItem(e, g.day)}`).join('')}</ul>
         </div>`).join('')
       : '<p class="empty">In den nächsten 12 Monaten steht nichts an.</p>';
   }
@@ -1979,9 +2081,13 @@ function renderKalender() {
     ${titleHint}
     <section class="card">
       <div class="card-head">
-        <h2>📅 Nächste 12 Monate</h2>
+        <h2>📅 ${calView === 'month' ? 'Monat' : 'Nächste 12 Monate'}</h2>
         <button class="link-btn" data-action="calendar-reload">${cal.loading ? 'Lädt …' : 'Aktualisieren'}</button>
       </div>
+      ${cal.events && !cal.error ? `<div class="seg" role="tablist" aria-label="Ansicht">
+        <button type="button" role="tab" class="seg-btn${calView === 'list' ? ' active' : ''}" aria-selected="${calView === 'list'}" data-action="cal-view" data-view="list">Liste</button>
+        <button type="button" role="tab" class="seg-btn${calView === 'month' ? ' active' : ''}" aria-selected="${calView === 'month'}" data-action="cal-view" data-view="month">Monat</button>
+      </div>` : ''}
       ${body}
     </section>
     <button class="btn primary full" data-action="event-new">＋ Termin eintragen</button>
@@ -2697,6 +2803,10 @@ function tipsCard() {
       ${searchOpen ? `<input type="search" id="tips-search" class="tips-search" placeholder="Flohmarkt, Band, Party …" value="${esc(q)}" autocomplete="off" enterkeyhint="search">
       <div class="chips tips-filters no-swipe">${TIP_FILTERS.map((f) => `
         <button class="chip-btn${q.toLowerCase() === f.q ? ' active' : ''}" data-action="tips-filter" data-q="${f.q}">${f.label}</button>`).join('')}</div>` : ''}
+      <div class="seg tips-days no-swipe" role="group" aria-label="Wann?">
+        <button type="button" class="seg-btn${!state.tipsDay ? ' active' : ''}" data-action="tips-day" data-day="">Alle</button>
+        ${TIP_DAYS.map((d) => `<button type="button" class="seg-btn${state.tipsDay === d.id ? ' active' : ''}" data-action="tips-day" data-day="${d.id}">${d.label}</button>`).join('')}
+      </div>
       <div id="tips-list">${tipsListHtml(tips, today)}</div>
       <p class="hint left tips-hint">Jeden Montag neu zusammengesucht – Angaben ohne Gewähr, im Zweifel beim Veranstalter nachsehen.</p>`,
   });
@@ -2705,9 +2815,13 @@ function tipsCard() {
 // Nur die Liste neu zeichnen (beim Tippen bleibt das Suchfeld so erhalten)
 function tipsListHtml(all, today) {
   const q = (state.tipsQuery ?? '').trim();
-  const found = searchTips(all, q);
-  if (!found.length) return `<p class="empty">Nichts gefunden für „${esc(q)}“. Probier ein anderes Wort.</p>`;
-  const shown = q || state.tipsAll ? found : found.slice(0, 4);
+  const dayLabel = TIP_DAYS.find((d) => d.id === state.tipsDay)?.label;
+  const found = searchTips(tipsOnDays(all, tipFilterDays(state.tipsDay, today)), q);
+  if (!found.length) {
+    return q ? `<p class="empty">Nichts gefunden für „${esc(q)}“${dayLabel ? ` (${dayLabel})` : ''}. Probier ein anderes Wort.</p>`
+      : `<p class="empty">${dayLabel === 'Wochenende' ? 'Fürs Wochenende' : `Für ${dayLabel?.toLowerCase()}`} ist nichts dabei.</p>`;
+  }
+  const shown = q || state.tipsAll || state.tipsDay ? found : found.slice(0, 4);
   return `
     ${q ? `<p class="hint left tips-count">${found.length} ${found.length === 1 ? 'Treffer' : 'Treffer'}</p>` : ''}
     <ul class="tips">${shown.map((t) => `
@@ -2718,10 +2832,11 @@ function tipsListHtml(all, today) {
           <span class="tip-sub">${esc(tipDay(t, today))}${t.time ? ` · ${esc(t.time)}` : ''}</span>
           ${t.place ? `<span class="tip-place">${placeLink(t.place)}</span>` : ''}
           ${t.text ? `<span class="tip-text">${esc(t.text)}</span>` : ''}
+          <button type="button" class="link-btn tip-invite" data-action="tip-invite" data-key="${esc(`${t.date}|${t.title}`)}">🙋 Wer kommt mit?</button>
         </span>
         <span class="tip-arrow" aria-hidden="true">›</span>
       </div></li>`).join('')}</ul>
-    ${!q && found.length > 4 ? `<button class="link-btn tips-more" data-action="tips-toggle">${state.tipsAll ? 'Weniger anzeigen' : `Alle ${found.length} Tipps anzeigen`}</button>` : ''}`;
+    ${!q && !state.tipsDay && found.length > 4 ? `<button class="link-btn tips-more" data-action="tips-toggle">${state.tipsAll ? 'Weniger anzeigen' : `Alle ${found.length} Tipps anzeigen`}</button>` : ''}`;
 }
 
 function updateTipsList() {
@@ -3320,6 +3435,37 @@ function openInviteForm(inv = null) {
   state.inviteKind = inv?.kind ?? 'other';
   state.inviteEmojiChosen = Boolean(inv);
   $('#invite-dialog').showModal();
+  updateRoutePreviews();
+}
+
+// Aus einem Wochentipp eine „Wer hat Bock?“-Aktion machen (wie „Mit Freunden teilen“ bei Rausgegangen)
+function inviteFromTip(key) {
+  const tip = (state.tips?.tips ?? []).find((t) => `${t.date}|${t.title}` === key);
+  if (!tip) return;
+  openInviteForm();
+  const today = isoDay(new Date());
+  // Bei mehrtägigen Sachen (Weihnachtsmarkt) ab heute
+  const day = tip.date < today ? today : tip.date;
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const time = tipStartTime(tip.time) ?? '19:00';
+  const nowHm = `${String(new Date().getHours()).padStart(2, '0')}:${String(new Date().getMinutes()).padStart(2, '0')}`;
+  // Heute schon angefangen (z. B. Markt seit 7 Uhr) → „Jetzt“
+  const when = day === today ? (time <= nowHm ? 'now' : 'today') : day === isoDay(tomorrow) ? 'tomorrow' : 'date';
+  $('#i-emoji').value = tip.emoji || '🙋';
+  const max = $('#i-title').maxLength > 0 ? $('#i-title').maxLength : 60;
+  const withAsk = `${tip.title} – wer kommt mit?`;
+  $('#i-title').value = withAsk.length <= max ? withAsk : tip.title.slice(0, max);
+  $('#i-place').value = tip.place ?? '';
+  const noteMax = $('#i-note').maxLength > 0 ? $('#i-note').maxLength : 80;
+  $('#i-note').value = tip.url && tip.url.length <= noteMax ? tip.url : '';
+  $(`#invite-form input[name=iWhen][value=${when}]`).checked = true;
+  $('#i-time').value = time;
+  $('#i-time').hidden = when === 'now';
+  $('#i-date').hidden = when !== 'date';
+  $('#i-date').value = day;
+  state.inviteKind = 'other';
+  state.inviteEmojiChosen = true;
   updateRoutePreviews();
 }
 
@@ -4001,6 +4147,38 @@ async function markPaid(from, to, amountCents) {
   toast('Als bezahlt abgehakt ✓');
 }
 
+// Zahlung mit eigenem Betrag (Teilbetrag, bar bezahlt …) – vorausgefüllt mit dem ersten Vorschlag, der dich betrifft
+function openPayForm() {
+  const transfers = suggestTransfers(computeBalances(PERSON_IDS, activeExpenses(), activePayments()), PERSON_IDS);
+  const t = transfers.find((x) => x.from === state.me || x.to === state.me) ?? transfers[0];
+  const options = PEOPLE.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
+  $('#pay-from').innerHTML = options;
+  $('#pay-to').innerHTML = options;
+  $('#pay-from').value = t?.from ?? state.me;
+  $('#pay-to').value = t?.to ?? PEOPLE.find((p) => p.id !== state.me).id;
+  $('#pay-amount').value = t ? (t.amountCents / 100).toFixed(2).replace('.', ',') : '';
+  $('#pay-error').textContent = '';
+  $('#pay-dialog').showModal();
+}
+function onSubmitPay(event) {
+  event.preventDefault();
+  const from = $('#pay-from').value;
+  const to = $('#pay-to').value;
+  const amountCents = parseEuro($('#pay-amount').value);
+  const problem = from === to ? 'Bitte zwei verschiedene Personen wählen.'
+    : !(amountCents > 0) ? 'Bitte einen Betrag eintragen.' : '';
+  if (problem) { $('#pay-error').textContent = problem; return; }
+  closeSheet($('#pay-dialog'));
+  backend.add('payments', {
+    from, to, amountCents,
+    date: todayISO(),
+    createdAt: backend.now(),
+    createdBy: state.me,
+    settlementId: null,
+  }).catch(showError);
+  toast(`Zahlung über ${formatEuro(amountCents)} eingetragen ✓`);
+}
+
 function undoPayment(id) {
   const payment = state.payments.find((p) => p.id === id);
   if (payment) removeWithUndo('Überweisung entfernt', [{ col: 'payments', doc: payment }]);
@@ -4110,6 +4288,9 @@ function onClick(event) {
     case 'chore-done-start': choreDoneThisWeek(el.dataset.id); break;
     case 'absence-new': openAbsenceForm(); break;
     case 'tips-toggle': state.tipsAll = !state.tipsAll; renderStart(); break;
+    case 'tips-day': state.tipsDay = el.dataset.day || ''; renderStart(); break;
+    case 'tip-invite': inviteFromTip(el.dataset.key); break;
+    case 'pay-custom': openPayForm(); break;
     case 'tips-filter':
       state.tipsQuery = (state.tipsQuery ?? '').toLowerCase() === el.dataset.q ? '' : el.dataset.q;
       $('#tips-search').value = state.tipsQuery;
@@ -4178,8 +4359,27 @@ function onClick(event) {
     case 'quick-remove': quickRemove(el.dataset.id); break;
     case 'calendar-settings': openCalendarForm(); break;
     case 'calendar-reload': loadEvents(); break;
+    case 'shop-suggest': addSuggestion(el.dataset.name); break;
+    case 'cal-view': setCalView(el.dataset.view); break;
+    case 'cal-month': {
+      calMonth.offset = Math.min(CAL_MAX_OFFSET, Math.max(0, calMonth.offset + Number(el.dataset.step)));
+      const now = new Date();
+      const first = new Date(now.getFullYear(), now.getMonth() + calMonth.offset, 1);
+      calMonth.selected = calMonth.offset === 0 ? null : first;
+      renderKalender();
+      break;
+    }
+    case 'cal-day': {
+      const [y, m, d] = el.dataset.day.split('-').map(Number);
+      const day = new Date(y, m - 1, d);
+      const now = new Date();
+      calMonth.offset = Math.min(CAL_MAX_OFFSET, Math.max(0, (y - now.getFullYear()) * 12 + (m - 1 - now.getMonth())));
+      calMonth.selected = day;
+      renderKalender();
+      break;
+    }
     case 'event-open': openEvent(el.dataset.id); break;
-    case 'event-new': openEventForm(); break;
+    case 'event-new': openEventForm(null, el.dataset.date); break;
     case 'event-edit': openEventForm(state.calendar.events?.find((x) => x.id === el.dataset.id)); break;
     case 'event-delete': deleteEvent(el.dataset.id); break;
     case 'koelsch': openKoelsch(); break;
@@ -4260,6 +4460,8 @@ $('#n-file').addEventListener('change', (event) => {
 $('#absence-form').addEventListener('submit', onSubmitAbsence);
 $('#newevent-form').addEventListener('submit', onSubmitEvent);
 $('#quick-form').addEventListener('submit', onSubmitQuick);
+$('#shopedit-form').addEventListener('submit', onSubmitShopEdit);
+$('#pay-form').addEventListener('submit', onSubmitPay);
 $('#radio-edit-form').addEventListener('submit', onSubmitRadioEdit);
 $('#poll-date-form').addEventListener('submit', (e) => { e.preventDefault(); savePollDate($('#pd-date').value); });
 $('#f-receipt-file').addEventListener('change', (e) => {
@@ -4374,6 +4576,8 @@ $('#shop-form').addEventListener('submit', onSubmitShopping);
 $('#paypal-form').addEventListener('submit', onSubmitPaypal);
 $('#reminder-form').addEventListener('submit', onSubmitReminder);
 $('#shop-input').addEventListener('input', updateShopLast);
+// Vorschlag antippen, ohne dass die Tastatur zugeht
+$('#shop-suggest').addEventListener('pointerdown', (e) => { if (e.target.closest('button')) e.preventDefault(); });
 $('#f-desc').addEventListener('input', applyDescriptionSuggestion);
 $('#rm-name').addEventListener('input', reminderTemplateEvery);
 // Tippen neben ein Formular schließt es.
@@ -4406,6 +4610,7 @@ function showItemMenu(el) {
     if (!item) return;
     openActionMenu(item.name, [
       { label: 'Besorgt', icon: icon('check'), run: () => shopToggle(id) },
+      { label: 'Bearbeiten', icon: icon('pencil'), run: () => openShopEdit(id) },
       { label: 'Kategorie ändern', icon: icon('arrow-up-down'), run: () => openShopCategory(id) },
       { label: 'Löschen', icon: icon('trash-2'), danger: true, run: () => shopDelete(id) },
     ]);

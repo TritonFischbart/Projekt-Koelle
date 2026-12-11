@@ -69,3 +69,40 @@ export function parseShoppingInput(text) {
   if (m) return { amount: fmt(m[2], m[3]), name: m[1].trim() };
   return { amount: '', name: t };
 }
+
+// Häufige Sachen als Vorschläge beim Tippen (wie der Katalog bei Bring!) – zusätzlich zu dem,
+// was ihr selbst schon eingetragen habt.
+export const COMMON_ITEMS = [
+  'Äpfel', 'Bananen', 'Zitronen', 'Tomaten', 'Gurke', 'Paprika', 'Zwiebeln', 'Knoblauch', 'Kartoffeln', 'Karotten',
+  'Salat', 'Avocado', 'Champignons', 'Brot', 'Brötchen', 'Toast', 'Milch', 'Hafermilch', 'Butter', 'Joghurt',
+  'Quark', 'Sahne', 'Käse', 'Mozzarella', 'Feta', 'Eier', 'Hackfleisch', 'Hähnchen', 'Lachs', 'Tofu',
+  'Pizza', 'Spinat', 'Nudeln', 'Reis', 'Mehl', 'Zucker', 'Salz', 'Pfeffer', 'Olivenöl', 'Sonnenblumenöl',
+  'Passierte Tomaten', 'Tomatenmark', 'Kichererbsen', 'Linsen', 'Mais', 'Haferflocken', 'Müsli', 'Marmelade',
+  'Honig', 'Nutella', 'Kaffee', 'Tee', 'Schokolade', 'Chips', 'Kekse', 'Wasser', 'Saft', 'Orangensaft',
+  'Bier', 'Kölsch', 'Wein', 'Cola', 'Klopapier', 'Küchenrolle', 'Taschentücher', 'Zahnpasta', 'Duschgel',
+  'Shampoo', 'Deo', 'Spülmittel', 'Spülmaschinentabs', 'Waschmittel', 'Müllbeutel', 'Schwämme', 'Alufolie',
+  'Frischhaltefolie', 'Backpapier', 'Batterien', 'Glühbirne', 'Allzweckreiniger', 'WC-Reiniger',
+];
+
+// Vorschläge für das, was gerade getippt wird: eigene (oft gekaufte) zuerst, dann häufige Sachen.
+// Passt, wenn der Name oder ein Wortteil mit dem Getippten beginnt („milch“ findet auch „Hafermilch“).
+export function shopSuggestions(typed, favorites = [], exclude = new Set(), max = 5) {
+  const q = String(typed ?? '').trim().toLowerCase();
+  if (!q) return [];
+  const matches = (name) => {
+    const n = name.toLowerCase();
+    return n !== q && (n.startsWith(q) || n.split(/[\s-]+/).some((w) => w.startsWith(q)) || (q.length >= 3 && n.endsWith(q)));
+  };
+  const seen = new Set(exclude);
+  const out = [];
+  const add = (name) => {
+    const key = name.toLowerCase();
+    if (seen.has(key) || !matches(name)) return;
+    seen.add(key);
+    out.push(name);
+  };
+  [...favorites].sort((a, b) => (b.count ?? 0) - (a.count ?? 0)).forEach((f) => add(f.name));
+  COMMON_ITEMS.forEach(add);
+  // Was mit dem Getippten anfängt, zuerst
+  return out.sort((a, b) => Number(!a.toLowerCase().startsWith(q)) - Number(!b.toLowerCase().startsWith(q))).slice(0, max);
+}

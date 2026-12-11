@@ -1,7 +1,7 @@
 // Nur zum Testen (wird nicht bereitgestellt): node functions/test-logic.mjs
 process.env.TZ = 'Europe/Berlin';
 import assert from 'node:assert';
-import { wants, inviteMessages, pollMessages, expenseMessages, expenseChangeMessages, noteMessages, inviteAnswerMessages, pollClosedMessages, absenceMessages, tripMessages, quickNoteMessages, choreWeekStartMessages, choreReminderMessages, calendarMessages, shoppingMessages, dueJobs, weekChores, reminderMessages } from './logic.js';
+import { wants, inviteMessages, pollMessages, expenseMessages, expenseChangeMessages, noteMessages, inviteAnswerMessages, pollClosedMessages, absenceMessages, tripMessages, quickNoteMessages, choreWeekStartMessages, choreReminderMessages, calendarMessages, wasteMessages, shoppingMessages, dueJobs, weekChores, reminderMessages } from './logic.js';
 import { mondayOf, weekKey } from './shared/chores.js';
 
 // Einstellungen: Standard + eigene Wahl
@@ -81,7 +81,13 @@ assert.equal(shoppingMessages([{ name: 'Milch', amount: '2×' }, { name: 'Brot' 
 assert.deepEqual(dueJobs(new Date(2026, 10, 2, 9)), ['choreWeekStart']);
 assert.deepEqual(dueJobs(new Date(2026, 10, 8, 18)), ['choreReminder']);
 assert.deepEqual(dueJobs(new Date(2026, 10, 3, 8)), ['calendar']);
-assert.deepEqual(dueJobs(new Date(2026, 10, 3, 19)), ['shopping']);
+assert.deepEqual(dueJobs(new Date(2026, 10, 3, 19)), ['shopping', 'waste']);
+assert.equal(wasteMessages([{ title: 'WG-Abend' }]).length, 0);
+const waste = wasteMessages([{ title: '🔵 Papiertonne', allDay: true }, { title: '🟡 Gelbe Tonne', allDay: true }, { title: 'Kino' }]);
+assert.equal(waste.length, 3);
+assert.equal(waste[0].type, 'waste');
+assert.equal(waste[0].title, '🗑️ Morgen: Papiertonne und Gelbe Tonne');
+assert.equal(wasteMessages([{ title: 'Restmüll' }])[0].title, '🗑️ Morgen: Restmüll');
 assert.deepEqual(dueJobs(new Date(2026, 10, 3, 12)), []);
 assert.deepEqual(dueJobs(new Date(2026, 10, 3, 10)), ['reminders']);
 assert.deepEqual(dueJobs(new Date(2026, 11, 12, 11)), ['remindersWeekly']); // Samstag

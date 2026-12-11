@@ -223,6 +223,23 @@ export function calendarMessages(todayEvents) {
   return PERSON_IDS.map((person) => ({ person, type: 'calendar', title: '📅 Heute in der WG', body: text }));
 }
 
+// Müllabfuhr am Vorabend: Termine wie „🔵 Papiertonne“, „🟡 Gelbe Tonne“, „Restmüll“, „Sperrmüll“
+const WASTE_WORDS = /tonne|müll|muell|abfuhr|gelber sack|altpapier|wertstoff/i;
+export const isWasteEvent = (e) => Boolean(e?.title) && WASTE_WORDS.test(e.title);
+export function wasteMessages(tomorrowEvents) {
+  const waste = (tomorrowEvents ?? []).filter(isWasteEvent);
+  if (!waste.length) return [];
+  // Vorangestellte Farb-Emojis weglassen („🔵 Papiertonne“ → „Papiertonne“), doppelte zusammenfassen
+  const names = [...new Set(waste.map((e) => e.title.replace(/^[^\p{L}\d]+/u, '').trim() || e.title))];
+  const text = names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} und ${names.at(-1)}`;
+  return PERSON_IDS.map((person) => ({
+    person,
+    type: 'waste',
+    title: `🗑️ Morgen: ${text}`,
+    body: 'Heute Abend rausstellen – wer macht’s?',
+  }));
+}
+
 export function shoppingMessages(openItems) {
   if (!openItems?.length) return [];
   const names = openItems.slice(0, 6).map((i) => (i.amount ? `${i.amount} ${i.name}` : i.name)).join(', ');
@@ -271,7 +288,7 @@ export function dueJobs(now = new Date()) {
   if (day === 1 && hour === 9) jobs.push('choreWeekStart');
   if (day === 0 && hour === 18) jobs.push('choreReminder');
   if (hour === 8) jobs.push('calendar');
-  if (hour === 19) jobs.push('shopping');
+  if (hour === 19) jobs.push('shopping', 'waste');
   if (hour === 10) jobs.push('reminders');
   if (day === 6 && hour === 11) jobs.push('remindersWeekly');
   return jobs;

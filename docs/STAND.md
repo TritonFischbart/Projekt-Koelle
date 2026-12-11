@@ -1,6 +1,6 @@
 # 📋 Stand & Aufgaben – Projekt Kölle
 
-Stand: **11. Dez. 2026** (Version 71). Diese Datei sammelt alles Offene an einem Ort.
+Stand: **11. Dez. 2026** (Version 72). Diese Datei sammelt alles Offene an einem Ort.
 Künftige Sitzungen: hier nachsehen, erledigte Punkte abhaken, Neues ergänzen.
 Ausführliche Details zu jeder Funktion stehen in `CLAUDE.md`.
 
@@ -8,6 +8,7 @@ Ausführliche Details zu jeder Funktion stehen in `CLAUDE.md`.
 
 | Wann | Was |
 |---|---|
+| 11.12. | 🗓️ **Runde 7** (Version 72): Kalender-Monatsansicht, Einkauf-Vorschläge beim Tippen, Einkauf bearbeiten (Menge/Hinweis), Zahlung mit eigenem Betrag, Wochentipps mit Heute/Morgen/Wochenende und „Wer kommt mit?“, Push 🗑️ Müllabfuhr am Vorabend 19 Uhr. |
 | 11.12. | 🏙️ **Neues App-Symbol** (Version 71): Schriftzug KÖLLE mit Skyline aus dem Intro und „EHRENFELD“, Helios-Leuchtturm hervorgehoben. Aufs Handy: App-Symbol löschen und neu hinzufügen. |
 | 11.12. | 🔎 **Runde 6 – Blick eines Neulings** (Version 70): Einkaufsliste steht oben, Schnellauswahl als eine Zeile, ruhigere „Ich übernehme“-Knöpfe, Notiz-Knöpfe unten, neue Einträge gleiten sanft ein, Karten klappen weich auf. |
 | 10.12. | 📐 **iPad zweispaltig** (Version 69): Startseite zeigt auf dem iPad zwei Spalten. ChatGPT-Gegenprüfung ging nicht (OpenAI in der Projekt-Umgebung gesperrt) – Push-Teil von Claude nochmal geprüft. |
@@ -59,8 +60,7 @@ Ausführliche Details zu jeder Funktion stehen in `CLAUDE.md`.
 
 1. **Echttest-Woche**: Erst mal alles Neue eine Woche im Alltag nutzen und Rückmeldungen sammeln,
    statt sofort Neues zu bauen. Die App hat gerade viele frische Funktionen.
-2. **Müllabfuhr am Vorabend melden** (#14): Push „Morgen kommt die Biotonne“ um 19 Uhr –
-   wäre eine neue Push-Art, braucht Lukas' Okay.
+2. ~~Müllabfuhr am Vorabend melden~~ – erledigt 11.12. (Version 72).
 3. ~~Startseite entschlacken~~ – erledigt 10.12. („Startseite anpassen“).
 4. **Gemeinsamer Vorrat / „Haben wir noch…?“** (erster Schritt erledigt 10.12.: „zuletzt besorgt“ beim Tippen) – Einkaufsliste merkt sich, was oft gekauft wird; man könnte
    daraus Erinnerungen machen („Klopapier wurde vor 3 Wochen gekauft“). Nur als Idee.
