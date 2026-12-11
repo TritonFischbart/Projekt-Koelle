@@ -194,6 +194,13 @@ Einkäufe, die schon als Ausgabe eingetragen wurden, haben `expensed: true`.
   alles wie vorher. `switchTab` setzt `document.body.dataset.tab`.
   ChatGPT-Gegenprüfung für v64–v69 war nicht möglich: `api.openai.com` ist in der Cloud-Umgebung dieses Projekts gesperrt
   (eingebaute Umgebung ohne Network Secret). Stattdessen hat Claude den Push-Teil selbst nochmal geprüft (keine Fehler).
+- **Runde 6 (11. Dez. 2026, v70, „als Neuling testen“, Wunsch von Lukas):** Einkauf: Liste steht oben, „Ich geh jetzt
+  einkaufen“ rutscht darunter (nur wenn jemand unterwegs ist, steht der Hinweis oben); Schnellauswahl ist eine Zeile zum
+  Seitwärts-Scrollen (`.quick-chips.no-swipe`, im Bearbeiten-Modus wieder umbrochen). Putzplan: „Ich übernehme“ ist ein
+  ruhiger Text-Knopf (`.take-btn`, Symbol ↔ = `arrow-left-right`). Schwarzes Brett: Kopieren/Anheften/Bearbeiten stehen
+  unten in der Fußzeile, damit Titel die ganze Breite haben. Neu Hinzugefügtes (Einkauf, Ausgaben, Kurz notiert, Notizen)
+  gleitet kurz ein (`markNewItems` am Ende von `renderAll`, nicht beim ersten Laden, läuft über Neuzeichnen weiter);
+  aufgeklappte Karten blenden ihren Inhalt ein (`.just-opened`).
 - **Runde 5 (10. Dez. 2026, v68, „Blick von außen“):** Kalender hat große Überschrift „Kalender“ mit „‹ Übersicht“
   darüber (`#page-back`, `PAGE_TITLES.kalender`). Karten-Köpfe kürzer, damit sie nicht umbrechen („Deine Aufgabe“,
   Link „Kalender ›“). Einkaufs-Kachel „5 offen“. Listentitel (`.entry-title`) zweizeilig statt „…“. Kontostand „−51,46 €“

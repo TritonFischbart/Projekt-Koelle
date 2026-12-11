@@ -1,6 +1,6 @@
 # 📋 Stand & Aufgaben – Projekt Kölle
 
-Stand: **10. Dez. 2026** (Version 69). Diese Datei sammelt alles Offene an einem Ort.
+Stand: **11. Dez. 2026** (Version 70). Diese Datei sammelt alles Offene an einem Ort.
 Künftige Sitzungen: hier nachsehen, erledigte Punkte abhaken, Neues ergänzen.
 Ausführliche Details zu jeder Funktion stehen in `CLAUDE.md`.
 
@@ -8,6 +8,7 @@ Ausführliche Details zu jeder Funktion stehen in `CLAUDE.md`.
 
 | Wann | Was |
 |---|---|
+| 11.12. | 🔎 **Runde 6 – Blick eines Neulings** (Version 70): Einkaufsliste steht oben, Schnellauswahl als eine Zeile, ruhigere „Ich übernehme“-Knöpfe, Notiz-Knöpfe unten, neue Einträge gleiten sanft ein, Karten klappen weich auf. |
 | 10.12. | 📐 **iPad zweispaltig** (Version 69): Startseite zeigt auf dem iPad zwei Spalten. ChatGPT-Gegenprüfung ging nicht (OpenAI in der Projekt-Umgebung gesperrt) – Push-Teil von Claude nochmal geprüft. |
 | 10.12. | 👀 **Runde 5** (Version 68): Blick von außen – Kalender mit großer Überschrift, ruhigere Karten-Köpfe, ganze Titel in Listen, sauberere Beträge, iPad-Streifen. |
 | 10.12. | ✨ **Runde 4** (Version 67): alles durchgetestet (iPhone/iPad, hell/dunkel, keine Fehler); sanftere Übergänge, Abhak-Animation, leichtes Vibrieren, größere Tippflächen, zwei Anzeige-Fehler behoben. |
