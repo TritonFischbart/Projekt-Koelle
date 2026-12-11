@@ -1542,3 +1542,49 @@ body.syncing main > .tab { display: none; }
 /* Logo in der Kopfzeile: nur die Skyline aus dem Intro, weiß direkt auf Rot (Wunsch von Lukas, 11.12.2026) */
 .brand img.brand-sky { width: 46px; height: 14px; border-radius: 0; box-shadow: none; }
 @media (max-width: 389px) { .topbar .brand { gap: 7px; font-size: 0.9rem; } .brand img.brand-sky { width: 40px; height: 12px; } }
+
+/* ---------- Runde 8: Kölle-Handschrift (Linienzeichnungen, Knöpfe, Erfolgsmomente) ---------- */
+/* Skyline unter der Begrüßung – mit Sonne, Wolke, Abendsonne oder Mond je nach Uhrzeit */
+.art-skyline { display: block; width: 100%; height: auto; color: var(--brand); }
+.art-skyline .art-sun { fill: color-mix(in srgb, var(--brand) 14%, transparent); }
+.art-skyline .art-soft, .art-spot .art-soft { opacity: 0.55; }
+.start-sky-btn { display: block; width: 100%; max-width: 330px; margin: 12px 0 -2px; padding: 0; border: 0; background: none; color: inherit; }
+.start-sky-btn:active .start-sky { transform: scale(0.98); }
+.start-sky { transition: transform 0.15s var(--ease); }
+.art-skyline.draw path, .art-skyline.draw circle { stroke-dasharray: 1; stroke-dashoffset: 1;
+  animation: intro-draw 1s cubic-bezier(0.45, 0, 0.2, 1) calc(0.1s + var(--d, 0) * 0.08s) forwards; }
+.art-skyline.draw .art-sky > * { stroke-dasharray: none; stroke-dashoffset: 0; animation: art-pop 0.6s var(--ease) 0.7s both; }
+@keyframes art-pop { from { opacity: 0; transform: translateY(6px); } }
+.art-skyline .art-sky > * { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) { .art-skyline.draw path, .art-skyline.draw circle, .art-skyline.draw .art-sky > * { animation: none; stroke-dashoffset: 0; } }
+
+/* Leere Listen mit kleiner Zeichnung statt nur Text */
+.empty-art { display: grid; justify-items: center; gap: 8px; padding: 10px 8px 6px; text-align: center; color: var(--muted); }
+.empty-art p { margin: 0; max-width: 30ch; font-size: 0.92rem; }
+.empty-art strong { color: var(--text); }
+.art-spot { width: 56px; height: 56px; color: var(--brand); }
+.art-spot .art-sun { fill: var(--brand); }
+.empty-art .art-spot { animation: art-pop 0.4s var(--ease) both; }
+
+/* Große rote Felder (Kontostand, Putzplan) tragen die Skyline als Wasserzeichen */
+.hero.plus::after, .hero.minus::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 46%;
+  background: url('../icons/skyline.svg') right bottom / auto 100% no-repeat; opacity: 0.16; pointer-events: none;
+}
+.hero > * { position: relative; z-index: 1; }
+
+/* Knöpfe mit „Kante“: wirken greifbar und sinken beim Drücken ein – Kölle-Handschrift */
+.btn.primary { box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.2), 0 8px 18px -10px rgba(237, 28, 36, 0.7); }
+.btn.primary:active:not(:disabled) { transform: translateY(2px); box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.2), 0 3px 8px -6px rgba(237, 28, 36, 0.7); }
+.btn.outline, .btn.small:not(.primary) { box-shadow: inset 0 -2.5px 0 color-mix(in srgb, var(--brand) 22%, transparent); }
+.btn.outline:active:not(:disabled), .btn.small:not(.primary):active:not(:disabled) { transform: translateY(1.5px); box-shadow: none; background: var(--brand-soft); }
+.btn.small.primary { box-shadow: inset 0 -2.5px 0 rgba(0, 0, 0, 0.2); }
+
+/* Aktiver Bereich unten: Symbol hüpft kurz */
+.tabbar button[aria-current="page"] .tab-icon .ic { animation: tab-hop 0.35s var(--ease); }
+@keyframes tab-hop { 40% { transform: translateY(-3px) scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .tabbar button[aria-current="page"] .tab-icon .ic { animation: none; } }
+
+/* Kölle-Konfetti */
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 1000; overflow: hidden; }
+.confetti i { position: absolute; width: 8px; height: 12px; border-radius: 2px; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12); }

@@ -98,6 +98,7 @@ früheren Gesprächen besprochen und entschieden wurde.
 | `.github/workflows/deploy-functions.yml` | Stellt `functions/` bei Firebase bereit (braucht Secret `FIREBASE_SERVICE_ACCOUNT`) |
 | `firebase.json`, `.firebaserc` | Firebase-Projekt-Einstellungen für die Bereitstellung |
 | `js/demo.js` | Demo-Backend mit Beispieldaten (`?demo`) |
+| `js/art.js` | Kölle-Grafiken: Skyline mit Himmel (`skylineArt`), Zeichnungen für leere Listen (`emptyArt`), Konfetti (`confetti`), Sprüche (`joot`) |
 | `js/icons.js` | Gezeichnete Symbole (Lucide, ISC) statt Emojis: `icon()`, `pic()`, `startIcons()` – ersetzt Emojis in der Anzeige automatisch |
 | `fonts/` | Schriften Archivo (Überschriften) und DM Sans (Text), selbst gehostet, OFL-Lizenz |
 | `manifest.webmanifest`, `icons/` | App-Symbol für den Home-Bildschirm (Skyline aus dem Intro, PNGs), `logo.svg`/`skyline.svg` (Logo in der App), Wappen `icon.svg` (Browser-Tab) |
@@ -195,6 +196,14 @@ Einkäufe, die schon als Ausgabe eingetragen wurden, haben `expensed: true`.
   alles wie vorher. `switchTab` setzt `document.body.dataset.tab`.
   ChatGPT-Gegenprüfung für v64–v69 war nicht möglich: `api.openai.com` ist in der Cloud-Umgebung dieses Projekts gesperrt
   (eingebaute Umgebung ohne Network Secret). Stattdessen hat Claude den Push-Teil selbst nochmal geprüft (keine Fehler).
+- **Runde 8 (11. Dez. 2026, v75, „Wiedererkennungswert, Bock auf die App“, Wunsch von Lukas):** eigene Bildsprache in
+  `js/art.js` (Linienzeichnungen wie Intro/App-Symbol, `currentColor`): **Skyline unter der Begrüßung** mit Himmel je
+  nach Uhrzeit (`skyOf`: Morgensonne, Sonne + Wolke, Abendsonne, Mond + Sterne), zeichnet sich beim ersten Anzeigen
+  (`skylineDrawn`), antippen = Kölsche Weisheit. **Leere Listen mit Zeichnung** (`emptyArt(kind, text)`: koelsch, dom,
+  house, note, vote, coins, bag). **Skyline als Wasserzeichen** in roten Hero-Feldern (`.hero.plus/.minus::after`).
+  **Knöpfe mit Kante** (innen unten dunkler, sinken beim Drücken ein). Aktives Leisten-Symbol hüpft. **Kölle-Konfetti**
+  in Rot-Weiß (`confetti()`) + kölscher Spruch (`joot()`): letzte Einkaufssache besorgt, Putzaufgabe erledigt, letzte
+  Überweisung, Abrechnen. Bei „Bewegung reduzieren“ alles ohne Animation.
 - **Runde 7 (11. Dez. 2026, v72, Wunsch von Lukas: „alle“ + Splitwise/Bring!/Rausgegangen als Vorbild):**
   **Kalender-Monatsansicht** (Umschalter „Liste | Monat“, pro Gerät `localStorage` `koelle.calView`; Raster mit Punkten,
   Tag antippen = Termine darunter, „＋ Termin an diesem Tag“ füllt das Datum vor; `monthGrid`/`eventsOnDay` in `calendar.js`;

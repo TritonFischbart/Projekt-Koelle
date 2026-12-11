@@ -10,6 +10,7 @@ Ausführliche Details zu jeder Funktion stehen in `CLAUDE.md`.
 |---|---|
 | 11.12. | 🏙️ **Logo in der App = Skyline** (Version 74): oben in der Kopfzeile steht die Skyline als weiße Linie, auf dem Anmelde-Bildschirm die rote Kachel mit Skyline (ohne „KÖLLE“). |
 | 11.12. | 🏙️ **App-Symbol angepasst** (Version 73): „EHRENFELD“-Schriftzug raus, dafür das Ehrenfelder Wappen ganz dezent hinter der Skyline. |
+| 11.12. | 🎨 **Runde 8 – Kölle-Handschrift** (Version 75): Skyline unter der Begrüßung (Sonne/Mond je nach Uhrzeit, antippen = Kölsche Weisheit), Zeichnungen bei leeren Listen, Skyline im Kontostand, Knöpfe mit Kante, Konfetti + kölscher Spruch bei Erfolgen. |
 | 11.12. | 🗓️ **Runde 7** (Version 72): Kalender-Monatsansicht, Einkauf-Vorschläge beim Tippen, Einkauf bearbeiten (Menge/Hinweis), Zahlung mit eigenem Betrag, Wochentipps mit Heute/Morgen/Wochenende und „Wer kommt mit?“, Push 🗑️ Müllabfuhr am Vorabend 19 Uhr. |
 | 11.12. | 🏙️ **Neues App-Symbol** (Version 71): Schriftzug KÖLLE mit Skyline aus dem Intro und „EHRENFELD“, Helios-Leuchtturm hervorgehoben. Aufs Handy: App-Symbol löschen und neu hinzufügen. |
 | 11.12. | 🔎 **Runde 6 – Blick eines Neulings** (Version 70): Einkaufsliste steht oben, Schnellauswahl als eine Zeile, ruhigere „Ich übernehme“-Knöpfe, Notiz-Knöpfe unten, neue Einträge gleiten sanft ein, Karten klappen weich auf. |
