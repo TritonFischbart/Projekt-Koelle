@@ -2,37 +2,37 @@
 
 // Die Nummer hinter ?v= bei jeder Änderung erhöhen (auch in index.html),
 // damit Handys sofort die neuen Dateien laden statt alter gespeicherter.
-import { PEOPLE, CATEGORIES, CHORES, PUSH_TYPES } from './config.js?v=70';
-import { parseEuro, formatEuro, splitAmount, itemShares, expenseShares, computeBalances, suggestTransfers } from './money.js?v=70';
+import { PEOPLE, CATEGORIES, CHORES, PUSH_TYPES } from './config.js?v=71';
+import { parseEuro, formatEuro, splitAmount, itemShares, expenseShares, computeBalances, suggestTransfers } from './money.js?v=71';
 import {
   mondayOf, addDays, isoWeek, weekKey, weekIndex, planWeek, weeksUntilDue,
   guessAreaIcon, DEFAULT_AREA_ICON, AREA_ICON_CHOICES,
-} from './chores.js?v=70';
-import { fetchEvents, groupByDay, newEventLink, eventResource, eventFormValues } from './calendar.js?v=70';
-import { SHOP_CATEGORIES, guessCategory, parseShoppingInput } from './shopcats.js?v=70';
-import { isAwayForWeek, isAwayOn, upcomingAbsences } from './absences.js?v=70';
-import { compressImage, RECEIPT_OPTIONS } from './images.js?v=70';
-import { isHomePlace, mapsRouteUrl, mapsSearchUrl } from './places.js?v=70';
-import { INVITE_TEMPLATES, isInviteActive, inviteWhen, guessInviteEmoji, inviteParticipants, isRatingOpen, ratingSummary, bestEvenings } from './invites.js?v=70';
-import { allStations, isStreamUrl, isWebUrl, playlistService } from './radio.js?v=70';
-import { visibleQuickNotes, agoText, QUICK_NOTE_MAX } from './quicknotes.js?v=70';
-import { monthKey, addMonths, initialLastBooked, dueMonths, recurringExpenseId } from './recurring.js?v=70';
-import { monthStats, monthTrend, currentMonth } from './stats.js?v=70';
-import { toPlain, expensesCsv } from './export.js?v=70';
-import { firebaseConfig } from './firebase-config.js?v=70';
-import { weisheitDesTages } from './koelsch.js?v=70';
-import { noteTextHtml, continueList } from './notetext.js?v=70';
-import { loadTips, upcomingTips, tipDay, searchTips, TIP_FILTERS } from './tipps.js?v=70';
-import { guessDateFromText, pollExpired, pollDay } from './polls.js?v=70';
-import { startIcons, icon } from './icons.js?v=70';
-import { REMINDER_EVERY, REMINDER_TEMPLATES, isDue, dueText, sortReminders, reminderIcon } from './reminders.js?v=70';
-import { askConfirm, closeSheet, enableSheetSwipe, enableLongPress, openActionMenu, haptic } from './sheets.js?v=70';
+} from './chores.js?v=71';
+import { fetchEvents, groupByDay, newEventLink, eventResource, eventFormValues } from './calendar.js?v=71';
+import { SHOP_CATEGORIES, guessCategory, parseShoppingInput } from './shopcats.js?v=71';
+import { isAwayForWeek, isAwayOn, upcomingAbsences } from './absences.js?v=71';
+import { compressImage, RECEIPT_OPTIONS } from './images.js?v=71';
+import { isHomePlace, mapsRouteUrl, mapsSearchUrl } from './places.js?v=71';
+import { INVITE_TEMPLATES, isInviteActive, inviteWhen, guessInviteEmoji, inviteParticipants, isRatingOpen, ratingSummary, bestEvenings } from './invites.js?v=71';
+import { allStations, isStreamUrl, isWebUrl, playlistService } from './radio.js?v=71';
+import { visibleQuickNotes, agoText, QUICK_NOTE_MAX } from './quicknotes.js?v=71';
+import { monthKey, addMonths, initialLastBooked, dueMonths, recurringExpenseId } from './recurring.js?v=71';
+import { monthStats, monthTrend, currentMonth } from './stats.js?v=71';
+import { toPlain, expensesCsv } from './export.js?v=71';
+import { firebaseConfig } from './firebase-config.js?v=71';
+import { weisheitDesTages } from './koelsch.js?v=71';
+import { noteTextHtml, continueList } from './notetext.js?v=71';
+import { loadTips, upcomingTips, tipDay, searchTips, TIP_FILTERS } from './tipps.js?v=71';
+import { guessDateFromText, pollExpired, pollDay } from './polls.js?v=71';
+import { startIcons, icon } from './icons.js?v=71';
+import { REMINDER_EVERY, REMINDER_TEMPLATES, isDue, dueText, sortReminders, reminderIcon } from './reminders.js?v=71';
+import { askConfirm, closeSheet, enableSheetSwipe, enableLongPress, openActionMenu, haptic } from './sheets.js?v=71';
 
 // Emojis der Bedienung als gezeichnete Symbole anzeigen (Daten bleiben unverändert)
 startIcons(document.body);
 
 const PERSON_IDS = PEOPLE.map((p) => p.id);
-// Versionsnummer aus der Adresse dieser Datei (app.js?v=70) – zeigt, ob das Handy die neueste Version hat
+// Versionsnummer aus der Adresse dieser Datei (app.js?v=71) – zeigt, ob das Handy die neueste Version hat
 const APP_VERSION = new URL(import.meta.url).searchParams.get('v') ?? '?';
 const $ = (selector) => document.querySelector(selector);
 
@@ -206,9 +206,9 @@ async function start() {
   const configured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('HIER');
   try {
     if (params.has('demo')) {
-      backend = (await import('./demo.js?v=70')).createDemoBackend();
+      backend = (await import('./demo.js?v=71')).createDemoBackend();
     } else if (configured) {
-      backend = (await import('./firebase.js?v=70')).createFirebaseBackend(firebaseConfig);
+      backend = (await import('./firebase.js?v=71')).createFirebaseBackend(firebaseConfig);
     } else {
       showScreen('setup');
       window.koelleIntro?.ready(null);
