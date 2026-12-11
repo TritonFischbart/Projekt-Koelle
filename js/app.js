@@ -2,37 +2,38 @@
 
 // Die Nummer hinter ?v= bei jeder Änderung erhöhen (auch in index.html),
 // damit Handys sofort die neuen Dateien laden statt alter gespeicherter.
-import { PEOPLE, CATEGORIES, CHORES, PUSH_TYPES } from './config.js?v=74';
-import { parseEuro, formatEuro, splitAmount, itemShares, expenseShares, computeBalances, suggestTransfers } from './money.js?v=74';
+import { PEOPLE, CATEGORIES, CHORES, PUSH_TYPES } from './config.js?v=75';
+import { parseEuro, formatEuro, splitAmount, itemShares, expenseShares, computeBalances, suggestTransfers } from './money.js?v=75';
 import {
   mondayOf, addDays, isoWeek, weekKey, weekIndex, planWeek, weeksUntilDue,
   guessAreaIcon, DEFAULT_AREA_ICON, AREA_ICON_CHOICES,
-} from './chores.js?v=74';
-import { fetchEvents, groupByDay, newEventLink, eventResource, eventFormValues, monthGrid, eventsOnDay } from './calendar.js?v=74';
-import { SHOP_CATEGORIES, guessCategory, parseShoppingInput, shopSuggestions } from './shopcats.js?v=74';
-import { isAwayForWeek, isAwayOn, upcomingAbsences } from './absences.js?v=74';
-import { compressImage, RECEIPT_OPTIONS } from './images.js?v=74';
-import { isHomePlace, mapsRouteUrl, mapsSearchUrl } from './places.js?v=74';
-import { INVITE_TEMPLATES, isInviteActive, inviteWhen, guessInviteEmoji, inviteParticipants, isRatingOpen, ratingSummary, bestEvenings } from './invites.js?v=74';
-import { allStations, isStreamUrl, isWebUrl, playlistService } from './radio.js?v=74';
-import { visibleQuickNotes, agoText, QUICK_NOTE_MAX } from './quicknotes.js?v=74';
-import { monthKey, addMonths, initialLastBooked, dueMonths, recurringExpenseId } from './recurring.js?v=74';
-import { monthStats, monthTrend, currentMonth } from './stats.js?v=74';
-import { toPlain, expensesCsv } from './export.js?v=74';
-import { firebaseConfig } from './firebase-config.js?v=74';
-import { weisheitDesTages } from './koelsch.js?v=74';
-import { noteTextHtml, continueList } from './notetext.js?v=74';
-import { loadTips, upcomingTips, tipDay, searchTips, TIP_FILTERS, TIP_DAYS, tipFilterDays, tipsOnDays, tipStartTime } from './tipps.js?v=74';
-import { guessDateFromText, pollExpired, pollDay } from './polls.js?v=74';
-import { startIcons, icon } from './icons.js?v=74';
-import { REMINDER_EVERY, REMINDER_TEMPLATES, isDue, dueText, sortReminders, reminderIcon } from './reminders.js?v=74';
-import { askConfirm, closeSheet, enableSheetSwipe, enableLongPress, openActionMenu, haptic } from './sheets.js?v=74';
+} from './chores.js?v=75';
+import { fetchEvents, groupByDay, newEventLink, eventResource, eventFormValues, monthGrid, eventsOnDay } from './calendar.js?v=75';
+import { SHOP_CATEGORIES, guessCategory, parseShoppingInput, shopSuggestions } from './shopcats.js?v=75';
+import { isAwayForWeek, isAwayOn, upcomingAbsences } from './absences.js?v=75';
+import { compressImage, RECEIPT_OPTIONS } from './images.js?v=75';
+import { isHomePlace, mapsRouteUrl, mapsSearchUrl } from './places.js?v=75';
+import { INVITE_TEMPLATES, isInviteActive, inviteWhen, guessInviteEmoji, inviteParticipants, isRatingOpen, ratingSummary, bestEvenings } from './invites.js?v=75';
+import { allStations, isStreamUrl, isWebUrl, playlistService } from './radio.js?v=75';
+import { visibleQuickNotes, agoText, QUICK_NOTE_MAX } from './quicknotes.js?v=75';
+import { monthKey, addMonths, initialLastBooked, dueMonths, recurringExpenseId } from './recurring.js?v=75';
+import { monthStats, monthTrend, currentMonth } from './stats.js?v=75';
+import { toPlain, expensesCsv } from './export.js?v=75';
+import { firebaseConfig } from './firebase-config.js?v=75';
+import { weisheitDesTages } from './koelsch.js?v=75';
+import { noteTextHtml, continueList } from './notetext.js?v=75';
+import { loadTips, upcomingTips, tipDay, searchTips, TIP_FILTERS, TIP_DAYS, tipFilterDays, tipsOnDays, tipStartTime } from './tipps.js?v=75';
+import { guessDateFromText, pollExpired, pollDay } from './polls.js?v=75';
+import { startIcons, icon } from './icons.js?v=75';
+import { skylineArt, skyOf, emptyArt, confetti, joot } from './art.js?v=75';
+import { REMINDER_EVERY, REMINDER_TEMPLATES, isDue, dueText, sortReminders, reminderIcon } from './reminders.js?v=75';
+import { askConfirm, closeSheet, enableSheetSwipe, enableLongPress, openActionMenu, haptic } from './sheets.js?v=75';
 
 // Emojis der Bedienung als gezeichnete Symbole anzeigen (Daten bleiben unverändert)
 startIcons(document.body);
 
 const PERSON_IDS = PEOPLE.map((p) => p.id);
-// Versionsnummer aus der Adresse dieser Datei (app.js?v=74) – zeigt, ob das Handy die neueste Version hat
+// Versionsnummer aus der Adresse dieser Datei (app.js?v=75) – zeigt, ob das Handy die neueste Version hat
 const APP_VERSION = new URL(import.meta.url).searchParams.get('v') ?? '?';
 const $ = (selector) => document.querySelector(selector);
 
@@ -206,9 +207,9 @@ async function start() {
   const configured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('HIER');
   try {
     if (params.has('demo')) {
-      backend = (await import('./demo.js?v=74')).createDemoBackend();
+      backend = (await import('./demo.js?v=75')).createDemoBackend();
     } else if (configured) {
-      backend = (await import('./firebase.js?v=74')).createFirebaseBackend(firebaseConfig);
+      backend = (await import('./firebase.js?v=75')).createFirebaseBackend(firebaseConfig);
     } else {
       showScreen('setup');
       window.koelleIntro?.ready(null);
@@ -767,7 +768,7 @@ function transfersCard(transfers, hasEntries) {
             </span>
           </span>
         </li>`).join('')}</ul>`
-    : '<p class="empty">Niemand schuldet jemandem etwas. 🎉</p>';
+    : emptyArt('coins', 'Niemand schuldet jemandem etwas.');
 
   const custom = transfers.length ? '<button class="link-btn pay-custom" data-action="pay-custom">Anderen Betrag eintragen …</button>' : '';
   const settle = hasEntries
@@ -966,7 +967,7 @@ function friendlyDate(iso) {
 function entriesCard(expenses, payments) {
   const body = expenses.length + payments.length
     ? entryList(expenses, payments, false)
-    : '<p class="empty">Noch keine Ausgaben. Tippe unten auf „＋ Ausgabe“.</p>';
+    : emptyArt('coins', 'Noch keine Ausgaben. Tippe unten auf „＋ Ausgabe“.');
   return `<section class="card">
     <div class="card-head"><h2>Einträge</h2><button class="link-btn" data-action="search-open">🔍 Suchen</button></div>
     ${body}
@@ -1061,7 +1062,8 @@ function choreDoneThisWeek(docId) {
   if (!c) return;
   haptic();
   saveChore(c, { doneBy: state.me, doneAt: backend.now() });
-  toast(`${c.chore.name} erledigt – danke! 💪`, false, () => saveChore(c, { doneBy: null, doneAt: null }));
+  confetti();
+  toast(`${joot()} ${c.chore.name} erledigt – danke!`, false, () => saveChore(c, { doneBy: null, doneAt: null }));
 }
 
 function choreDone(docId) {
@@ -1069,7 +1071,8 @@ function choreDone(docId) {
   if (!c) return;
   haptic();
   saveChore(c, { doneBy: state.me, doneAt: backend.now() });
-  toast(`${c.chore.name} erledigt – danke! 💪`, false, () => saveChore(c, { doneBy: null, doneAt: null }));
+  confetti();
+  toast(`${joot()} ${c.chore.name} erledigt – danke!`, false, () => saveChore(c, { doneBy: null, doneAt: null }));
 }
 
 function choreUndo(docId) {
@@ -1388,7 +1391,7 @@ function renderEinkauf() {
             <button class="icon-btn small" data-action="shop-delete" data-id="${esc(i.id)}" aria-label="${esc(i.name)} löschen">✕</button>
           </li>`).join('')}</ul>`).join('')}
        <p class="hint">Antippen = besorgt. Lange drücken = bearbeiten (Menge, Hinweis). Falsche Kategorie? Tippe auf das Symbol rechts.</p>`
-    : '<p class="empty">Alles da! Nichts auf der Liste. 🎉</p>';
+    : emptyArt('bag', '<strong>Alles da!</strong> Nichts auf der Liste.');
 
   const myBought = myUnbilledShopping();
   const doneCard = done.length ? `
@@ -1638,6 +1641,11 @@ function shopToggle(id) {
   if (!item) return;
   haptic();
   if (!item.doneBy) state.justDone = { id, until: Date.now() + 1200 };
+  // Letzte Sache besorgt → Kölle-Konfetti
+  if (!item.doneBy && state.shopping.filter((i) => !i.doneBy).length === 1) {
+    confetti();
+    setTimeout(() => toast(`${joot()} Alles besorgt.`), 250);
+  }
   backend.update('shopping', id, item.doneBy
     ? { doneBy: null, doneAt: null }
     : { doneBy: state.me, doneAt: backend.now() }).catch(showError);
@@ -2065,7 +2073,7 @@ function renderKalender() {
           <ul class="events">${g.events.map((e) => `
 ${eventItem(e, g.day)}`).join('')}</ul>
         </div>`).join('')
-      : '<p class="empty">In den nächsten 12 Monaten steht nichts an.</p>';
+      : emptyArt('dom', 'In den nächsten 12 Monaten steht nichts an.');
   }
 
   const allHidden = cal.events?.length > 0 && cal.events.every((e) => e.hiddenTitle);
@@ -2667,6 +2675,7 @@ function renderStart() {
   }
 }
 
+let skylineDrawn = false;
 function renderStartContent() {
   const now = new Date();
   const hello = koelscheBegruessung(now);
@@ -2676,9 +2685,11 @@ function renderStartContent() {
     <section class="start-hello">
       <h1>${hello}, ${esc(personName(state.me))}!</h1>
       <p>${now.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}${meAway ? ' · du bist gerade nicht da 🌴' : ''}</p>
+      <button type="button" class="start-sky-btn" data-action="koelsch" aria-label="Kölsche Weisheit des Tages">${skylineArt({ sky: skyOf(now.getHours()), draw: !skylineDrawn, cls: 'start-sky' })}</button>
     </section>
     <div class="start-cards">${startCards().map((card) => card.render()).join('')}</div>
     <button class="link-btn start-customize" data-action="panel-open" data-panel="start-cards">↕️ Startseite anpassen</button>`;
+  skylineDrawn = true; // Die Linie zeichnet sich nur beim ersten Anzeigen, nicht bei jedem Neuzeichnen
   if (!state.tips && !state.tipsLoading) refreshTips();
 }
 
@@ -2862,7 +2873,7 @@ function startCalendarCard() {
           <span class="start-day-title${sameDay(g.day, new Date()) ? ' today' : ''}">${dayTitle(g.day)}</span>
           ${g.events.slice(0, 3).map((e) => `<button type="button" class="start-event" data-action="event-open" data-id="${esc(e.id)}"><span>${e.allDay ? 'ganztägig' : sameDay(e.start, g.day) ? timeOf(e.start) : 'läuft'}</span>${esc(e.title)}</button>`).join('')}
         </div>`).join('')
-        : '<p class="empty">Keine Termine in den nächsten Wochen.</p>';
+        : emptyArt('dom', 'Keine Termine in den nächsten Wochen.');
   const bodyWithAdd = `${body}<button class="link-btn start-event-add" data-action="event-new">＋ Termin eintragen</button>`;
   const first = groups[0]?.events[0];
   return foldCard('events', {
@@ -2914,7 +2925,7 @@ function absencesCard() {
   return foldCard('away', {
     title: '🌴 Wer ist weg?',
     action: '<button class="link-btn" data-action="absence-new">＋ Eintragen</button>',
-    body: items ? `<ul class="rows">${items}</ul>` : '<p class="empty">Alle sind da.</p>',
+    body: items ? `<ul class="rows">${items}</ul>` : emptyArt('house', 'Alle sind da.'),
     summary: names.length ? `Bald weg: ${esc(names.join(', '))}` : 'Alle sind da.',
   });
 }
@@ -2971,7 +2982,7 @@ function quickNotesCard() {
   return foldCard('quicknotes', {
     title: '📝 Kurz notiert',
     action: '<button class="link-btn" data-action="quicknote-new">＋ Neu</button>',
-    body: items ? `<ul class="quick-list">${items}</ul>` : '<p class="empty">Nichts notiert. Kurze Info für die anderen? „Bin heute spät da“, „Paket im Flur“ …</p>',
+    body: items ? `<ul class="quick-list">${items}</ul>` : emptyArt('note', 'Nichts notiert. Kurze Info für die anderen? „Bin heute spät da“, „Paket im Flur“ …'),
     summary: notes.length ? `${notes.length === 1 ? '1 Zettel' : `${notes.length} Zettel`}: ${esc(notes[0].text.slice(0, 60))}${notes[0].text.length > 60 ? '…' : ''}` : 'Nichts notiert.',
   });
 }
@@ -3395,7 +3406,7 @@ function invitesCard() {
   return foldCard('invites', {
     title: '🙋 Wer hat Bock?',
     action: '<button class="link-btn" data-action="invite-new">＋ Neu</button>',
-    body: `${items || (ratings ? '' : '<p class="empty">Gerade nichts los. Kochst du? Lust auf Film oder Bouldern? Frag die anderen!</p>')}${ratings}${best}`,
+    body: `${items || (ratings ? '' : emptyArt('koelsch', 'Gerade nichts los. Kochst du? Lust auf Film oder Bouldern? Frag die anderen!'))}${ratings}${best}`,
     summary: summaryParts.join(' · '),
   });
 }
@@ -3577,7 +3588,7 @@ function pollsCard() {
   return foldCard('polls', {
     title: '🗳️ Abstimmungen',
     action: '<button class="link-btn" data-action="poll-new">＋ Neu</button>',
-    body: cards || '<p class="empty">Gerade keine Abstimmung. Zum Beispiel: „Pizza oder Sushi am Freitag?“</p>',
+    body: cards || emptyArt('vote', 'Gerade keine Abstimmung. Zum Beispiel: „Pizza oder Sushi am Freitag?“'),
     summary: !polls.length ? 'Gerade keine Abstimmung.'
       : `${open.length ? `${open.length} offen` : 'Alle beendet'}${missing ? ` · <strong class="fold-alert">${missing === 1 ? 'deine Stimme fehlt' : `${missing}× fehlt deine Stimme`}</strong>` : ''}`,
   });
@@ -4144,6 +4155,7 @@ async function markPaid(from, to, amountCents) {
     createdBy: state.me,
     settlementId: null,
   }).catch(showError);
+  if (suggestTransfers(computeBalances(PERSON_IDS, activeExpenses(), activePayments()), PERSON_IDS).length <= 1) confetti();
   toast('Als bezahlt abgehakt ✓');
 }
 
@@ -4203,6 +4215,7 @@ async function settleAll() {
     expenses.map((e) => e.id),
     payments.map((p) => p.id),
   ).catch(showError);
+  confetti();
   toast('Abgerechnet – alles steht wieder auf 0 ✓');
 }
 
