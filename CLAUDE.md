@@ -100,7 +100,7 @@ früheren Gesprächen besprochen und entschieden wurde.
 | `js/demo.js` | Demo-Backend mit Beispieldaten (`?demo`) |
 | `js/icons.js` | Gezeichnete Symbole (Lucide, ISC) statt Emojis: `icon()`, `pic()`, `startIcons()` – ersetzt Emojis in der Anzeige automatisch |
 | `fonts/` | Schriften Archivo (Überschriften) und DM Sans (Text), selbst gehostet, OFL-Lizenz |
-| `manifest.webmanifest`, `icons/` | App-Symbol für den Home-Bildschirm (Skyline aus dem Intro, PNGs) + Wappen `icon.svg` (Browser-Tab, Logo in der App) |
+| `manifest.webmanifest`, `icons/` | App-Symbol für den Home-Bildschirm (Skyline aus dem Intro, PNGs), `logo.svg`/`skyline.svg` (Logo in der App), Wappen `icon.svg` (Browser-Tab) |
 | `tools/app-icon/` | Vorlage `icon.html` für das App-Symbol; `node tools/app-icon/render.mjs` erzeugt die PNGs neu – gehört nicht zur Website |
 | `ANLEITUNG.md` | Einrichtungs-Anleitung für Lukas (Firebase, Pages, Kalender) |
 | `tools/chatgpt-kontrolle.mjs`, `.mcp.json`, `.claude/settings.json` | ChatGPT-Gegenprüfung (Tool `ask_chatgpt`, siehe unten) – gehört nicht zur Website |
@@ -253,7 +253,10 @@ Einkäufe, die schon als Ausgabe eingetragen wurden, haben `expensed: true`.
   Skyline – soll nicht zum Mittelpunkt werden; der Schriftzug „EHRENFELD“ wurde wieder entfernt. Der
   Helios-Leuchtturm (Ehrenfeld) ist größer und leuchtet; Strahlenkranz im Hintergrund. Vorlage
   `tools/app-icon/icon.html`, Bilder per `render.mjs` (`icon-192/512.png`, `icon-maskable-512.png` für Android,
-  `apple-touch-icon.png` ohne Transparenz). Das Wappen (`icons/icon.svg`) bleibt Browser-Symbol und Logo in der App;
+  `apple-touch-icon.png` ohne Transparenz). **Logo in der App (v74, Wunsch von Lukas): nur die Skyline, ohne „KÖLLE“** – Kopfzeile: `icons/skyline.svg`
+  (weiße Linie direkt auf Rot, `.brand-sky`; unter 390 px Breite etwas kleiner, sonst stößt es an den Radio-Knopf);
+  Anmelde-/Einrichtungs-Bildschirm: `icons/logo.svg` (rote Kachel mit Skyline + dezentem Wappen, reines SVG ohne Schrift).
+  Das Wappen (`icons/icon.svg`) bleibt nur noch Browser-Symbol (Tab);
   `icon-192.png` nutzen auch Push-Nachrichten und das Radio (Sperrbildschirm). Neues Symbol aufs Handy: App vom
   Home-Bildschirm löschen und neu hinzufügen (iOS übernimmt es sonst nicht).
 - Design konsequent in den **Kölner Stadtfarben Rot und Weiß** (`--brand: #ed1c24`, kräftiges Rot wie beim 1. FC Köln,

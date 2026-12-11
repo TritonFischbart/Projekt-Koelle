@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 -4 358 108">
+  <!-- Projekt Kölle: Skyline als kleines Logo in der Kopfzeile (weiß, ohne Hintergrund) -->
+  <g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(32 100) scale(1.5) translate(-32 -100)"><path d="M22 100 L27 54 H37 L42 100 M26 54 V46 H38 V54 M25 46 L32 38 L39 46 M32 38 V33"/></g><path stroke-width="3" opacity=".75" d="M41 46 L60 39 M23 46 L6 41"/><path d="M48 100 V80 L58 71 L68 80 V100 M68 100 V86 H82 V100 M56 88 h4 M73 92 h4"/>
+<path d="M102 100 L104 46 M110 100 L108 46 M96 46 H116 L113 40 H99 Z M106 40 V14 M103 26 H109"/>
+<path d="M160 100 V56 L170 16 L180 56 V100 M180 100 V56 L190 16 L200 56 V100 M170 16 V10 M190 16 V10 M200 100 V70 L222 62 L232 70 V100 M140 100 V74 L160 66 M166 70 v10 M186 70 v10"/>
+<path d="M238 92 H356 M240 92 Q259 66 278 92 M278 92 Q297 66 316 92 M316 92 Q335 66 354 92 M259 79 V92 M297 79 V92 M335 79 V92"/><path d="M4 100 H356"/>
+</g>
+</svg>
