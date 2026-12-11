@@ -1538,3 +1538,7 @@ body.syncing main > .tab { display: none; }
 .shop-note { display: block; margin-top: 1px; color: var(--muted); font-size: 0.82rem; font-weight: 500; }
 .pay-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .pay-custom { display: block; margin: -6px auto 4px; font-size: 0.9rem; }
+
+/* Logo in der Kopfzeile: nur die Skyline aus dem Intro, weiß direkt auf Rot (Wunsch von Lukas, 11.12.2026) */
+.brand img.brand-sky { width: 46px; height: 14px; border-radius: 0; box-shadow: none; }
+@media (max-width: 389px) { .topbar .brand { gap: 7px; font-size: 0.9rem; } .brand img.brand-sky { width: 40px; height: 12px; } }
