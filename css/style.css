@@ -1540,8 +1540,13 @@ body.syncing main > .tab { display: none; }
 .pay-custom { display: block; margin: -6px auto 4px; font-size: 0.9rem; }
 
 /* Logo in der Kopfzeile: nur die Skyline aus dem Intro, weiß direkt auf Rot (Wunsch von Lukas, 11.12.2026) */
-.brand img.brand-sky { width: 46px; height: 14px; border-radius: 0; box-shadow: none; }
-@media (max-width: 389px) { .topbar .brand { gap: 7px; font-size: 0.9rem; } .brand img.brand-sky { width: 40px; height: 12px; } }
+/* Logo in der Kopfzeile: Kölle-Wappen (Krone, Schild mit Skyline, Zahnrad) – Wunsch von Lukas, 12.12.2026 */
+.brand img.brand-emblem { width: auto; height: 38px; border-radius: 0; box-shadow: none; filter: drop-shadow(0 1px 2px rgba(80, 0, 0, 0.35)); }
+/* Intro: das Wappen steigt über dem Schriftzug auf */
+.intro-emblem { width: 76px; height: auto; margin-bottom: 10px; filter: drop-shadow(0 6px 14px rgba(60, 0, 0, 0.35));
+  animation: intro-emblem 0.8s cubic-bezier(0.2, 0.9, 0.1, 1) both; }
+@keyframes intro-emblem { from { opacity: 0; transform: translateY(14px) scale(0.86); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .intro-emblem { animation: none; } }
 
 /* ---------- Runde 8: Kölle-Handschrift (Linienzeichnungen, Knöpfe, Erfolgsmomente) ---------- */
 /* Skyline unter der Begrüßung – mit Sonne, Wolke, Abendsonne oder Mond je nach Uhrzeit */

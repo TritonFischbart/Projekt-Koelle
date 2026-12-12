@@ -1,8 +1,8 @@
 // Demo-Modus (Adresse mit ?demo am Ende): Beispieldaten nur im Browser,
 // damit man die Seite ohne Firebase ausprobieren kann. Nichts wird gespeichert.
 
-import { weekKey } from './chores.js?v=75';
-import { normalizeEvent } from './calendar.js?v=75';
+import { weekKey } from './chores.js?v=76';
+import { normalizeEvent } from './calendar.js?v=76';
 
 // Gezeichneter Beispiel-Kassenbon
 function demoReceipt() {
