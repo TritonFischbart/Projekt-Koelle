@@ -101,8 +101,8 @@ früheren Gesprächen besprochen und entschieden wurde.
 | `js/art.js` | Kölle-Grafiken: Skyline mit Himmel (`skylineArt`), Zeichnungen für leere Listen (`emptyArt`), Konfetti (`confetti`), Sprüche (`joot`) |
 | `js/icons.js` | Gezeichnete Symbole (Lucide, ISC) statt Emojis: `icon()`, `pic()`, `startIcons()` – ersetzt Emojis in der Anzeige automatisch |
 | `fonts/` | Schriften Archivo (Überschriften) und DM Sans (Text), selbst gehostet, OFL-Lizenz |
-| `manifest.webmanifest`, `icons/` | App-Symbol für den Home-Bildschirm (Skyline aus dem Intro, PNGs), `logo.svg`/`skyline.svg` (Logo in der App), Wappen `icon.svg` (Browser-Tab) |
-| `tools/app-icon/` | Vorlage `icon.html` für das App-Symbol; `node tools/app-icon/render.mjs` erzeugt die PNGs neu – gehört nicht zur Website |
+| `manifest.webmanifest`, `icons/` | Kölle-Wappen: `emblem.svg` (Kopfzeile, Intro), `logo.svg` (rote Kachel: Anmeldung, Browser-Tab), PNGs fürs App-Symbol; `skyline.svg` (Wasserzeichen); altes Wappen `icon.svg` (nur noch Vorlage für Zahnrad/Strahlen) |
+| `tools/app-icon/` | `python3 tools/app-icon/emblem.py` erzeugt alle Wappen-SVGs, danach `node tools/app-icon/render.mjs` die PNGs – gehört nicht zur Website |
 | `ANLEITUNG.md` | Einrichtungs-Anleitung für Lukas (Firebase, Pages, Kalender) |
 | `tools/chatgpt-kontrolle.mjs`, `.mcp.json`, `.claude/settings.json` | ChatGPT-Gegenprüfung (Tool `ask_chatgpt`, siehe unten) – gehört nicht zur Website |
 
@@ -256,18 +256,15 @@ Einkäufe, die schon als Ausgabe eingetragen wurden, haben `expensed: true`.
   Ehrenfeld): **Ehrenfelder Wappen** – Schild mit Dreiturm-Krone und Zahnrad, oben rot, unten weiß,
   vor rot-weißem Strahlenkranz (weiße Streifen, roter Rahmen – wie das Mosaik; `icons/icon.svg`; PNGs daraus gerendert, `apple-touch-icon.png` ohne
   runde Ecken, weil iOS selbst rundet). Vorher: Kölner Dom.
-- **App-Symbol auf dem Home-Bildschirm (seit 11. Dez. 2026, v71, Wunsch von Lukas):** wie das Intro – großer Schriftzug
-  **KÖLLE**, darunter die Köln-Skyline als Linie im Vordergrund. Ehrenfeld-Bezug (v73, Wunsch von Lukas): das
-  Ehrenfelder Wappen (Krone, Schild, Zahnrad) als dezente weiße Linienzeichnung (16 % Deckkraft) mittig hinter der
-  Skyline – soll nicht zum Mittelpunkt werden; der Schriftzug „EHRENFELD“ wurde wieder entfernt. Der
-  Helios-Leuchtturm (Ehrenfeld) ist größer und leuchtet; Strahlenkranz im Hintergrund. Vorlage
-  `tools/app-icon/icon.html`, Bilder per `render.mjs` (`icon-192/512.png`, `icon-maskable-512.png` für Android,
-  `apple-touch-icon.png` ohne Transparenz). **Logo in der App (v74, Wunsch von Lukas): nur die Skyline, ohne „KÖLLE“** – Kopfzeile: `icons/skyline.svg`
-  (weiße Linie direkt auf Rot, `.brand-sky`; unter 390 px Breite etwas kleiner, sonst stößt es an den Radio-Knopf);
-  Anmelde-/Einrichtungs-Bildschirm: `icons/logo.svg` (rote Kachel mit Skyline + dezentem Wappen, reines SVG ohne Schrift).
-  Das Wappen (`icons/icon.svg`) bleibt nur noch Browser-Symbol (Tab);
-  `icon-192.png` nutzen auch Push-Nachrichten und das Radio (Sperrbildschirm). Neues Symbol aufs Handy: App vom
-  Home-Bildschirm löschen und neu hinzufügen (iOS übernimmt es sonst nicht).
+- **Kölle-Wappen = Logo überall (seit 12. Dez. 2026, v76, Wunsch von Lukas: „Skyline behalten, aber mehr Ehrenfelder
+  Wappen-Optik“, auch ins Intro und durchgängig):** Dreiturm-Krone + Schild mit dunkelrotem Rand; oben rot mit der
+  **Köln-Skyline in Weiß** (Helios-Leuchtturm größer, Colonius, Dom, Hohenzollernbrücke), darunter weiß mit rotem
+  **Zahnrad** (Ehrenfeld). Kein Schriftzug im Logo. Verwendet als App-Symbol (PNGs, rote Kachel mit Strahlenkranz),
+  Browser-Tab und Anmelde-Bildschirm (`logo.svg`), Kopfzeile (`emblem.svg`, 38 px hoch, `.brand-emblem`) und im **Intro**
+  über „PROJEKT KÖLLE“ (`.intro-emblem`, steigt auf). Alles erzeugt von `tools/app-icon/emblem.py` (Zahnrad/Strahlen aus
+  `icons/icon.svg`); PNGs per `render.mjs`. Vorher (11.12.): Schriftzug KÖLLE + Skyline als App-Symbol, nur Skyline in der
+  Kopfzeile. Neues Symbol aufs Handy: App vom Home-Bildschirm löschen und neu hinzufügen (iOS übernimmt es sonst nicht).
+  `icon-192.png` nutzen auch Push-Nachrichten und das Radio (Sperrbildschirm).
 - Design konsequent in den **Kölner Stadtfarben Rot und Weiß** (`--brand: #ed1c24`, kräftiges Rot wie beim 1. FC Köln,
   rote Kopfzeile, weißer Hintergrund, rotes Logo). Anfangs war es grün – Lukas wollte
   ausdrücklich **kein Grün mehr im Design**. Wer Geld bekommt/schuldet, zeigen Text und
@@ -289,7 +286,7 @@ Einkäufe, die schon als Ausgabe eingetragen wurden, haben `expensed: true`.
   einzeln aus einer Kante), darunter zeichnet sich **Köln als Linie** (Helios-Leuchtturm, Häuser, Colonius, Dom,
   Hohenzollernbrücke, Rhein – SVG mit `pathLength`), dann Begrüßung auf Kölsch mit Namen und das
   Datum (die WG-Zeile „J J L – Jana · Jul · Lukas“ hat Lukas am 10. Dez. wieder entfernen lassen); zum Schluss zieht es wie ein Vorhang nach oben weg (ca. 2,9 s mit Namen, 1,6 s vor der
-  Anmeldung, spätestens 5 s). Kein Wappen-Logo mehr im Intro. Liegt direkt in `index.html` (eigenes kleines Skript,
+  Anmeldung, spätestens 5 s). Seit v76 steht das Kölle-Wappen über dem Schriftzug. Liegt direkt in `index.html` (eigenes kleines Skript,
   damit es schon beim Laden da ist); die App meldet `window.koelleIntro.ready(name)`. Kommt bei **jedem echten Start**
   der App (Lukas: „startet nicht immer“ – die frühere 30-Min.-Sperre ist weg, 10. Dez.); nicht nach „Nach unten ziehen =
   aktualisieren“ (`sessionStorage` `koelle.noIntro`). Zurückwechseln aus dem Hintergrund lädt nichts neu → kein Intro. Antippen überspringt, bei „Bewegung reduzieren“ nur Ein-/Ausblenden.
