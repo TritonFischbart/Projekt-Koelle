@@ -204,6 +204,11 @@ Einkäufe, die schon als Ausgabe eingetragen wurden, haben `expensed: true`.
   **Knöpfe mit Kante** (innen unten dunkler, sinken beim Drücken ein). Aktives Leisten-Symbol hüpft. **Kölle-Konfetti**
   in Rot-Weiß (`confetti()`) + kölscher Spruch (`joot()`): letzte Einkaufssache besorgt, Putzaufgabe erledigt, letzte
   Überweisung, Abrechnen. Bei „Bewegung reduzieren“ alles ohne Animation.
+- **Radio- und Putzplan-Symbole (13. Dez. 2026, v77, Wunsch von Lukas):** 📻 zeigt jetzt ein **altes Röhrenradio**
+  (Antenne, Lautsprecher mit Stoffbespannung, Senderskala, Drehknopf, Füße – `PATHS.radio` in `icons.js`, gilt überall).
+  Putzplan ohne Emojis: eigene Zeichnungen in `art.js` (`spotArt`): **Sofa mit „z z“** = diese Woche frei (Putzplan-Kopf
+  und Start-Kachel), **blanker Eimer mit Funkeln** = „Alles blitzblank!“ (alles erledigt), **Besen + Eimer** im roten Feld
+  „Diese Woche bist du dran mit“ (`choreHero`, `startChoreCard`, CSS `.hero > .art-spot`, `.hero-note`).
 - **Runde 7 (11. Dez. 2026, v72, Wunsch von Lukas: „alle“ + Splitwise/Bring!/Rausgegangen als Vorbild):**
   **Kalender-Monatsansicht** (Umschalter „Liste | Monat“, pro Gerät `localStorage` `koelle.calView`; Raster mit Punkten,
   Tag antippen = Termine darunter, „＋ Termin an diesem Tag“ füllt das Datum vor; `monthGrid`/`eventsOnDay` in `calendar.js`;
