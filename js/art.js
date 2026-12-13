@@ -49,6 +49,12 @@ const SPOTS = {
   vote: '<path d="M12 34 H52 V54 H12 Z M24 34 L28 14 H44 L40 34"/><path class="art-soft" d="M31 24 l3 3 l6 -7 M20 44 h24"/>',
   // Zwei Münzen mit Haken = ausgeglichen
   coins: '<ellipse cx="26" cy="40" rx="14" ry="6"/><path d="M12 40 v6 a14 6 0 0 0 28 0 v-6"/><circle cx="42" cy="22" r="12"/><path class="art-soft" d="M37 22 l4 4 l7 -8"/>',
+  // Sofa mit „z z“ = diese Woche frei, nichts zu tun
+  sofa: '<path d="M12 34 v-6 a4 4 0 0 1 4 -4 h32 a4 4 0 0 1 4 4 v6"/><path d="M6 38 a4 4 0 0 1 8 0 v4 h36 v-4 a4 4 0 0 1 8 0 v10 H6 Z M11 48 v4 M53 48 v4"/><path class="art-soft" d="M32 26 v14 M38 8 h6 l-6 7 h6 M49 14 h4 l-4 5 h4"/>',
+  // Blitzblanker Eimer mit Funkeln = alles erledigt
+  shine: '<path d="M16 26 H48 L44 54 H20 Z M14 26 h36"/><path d="M19 26 a13 13 0 0 1 26 0"/><path class="art-soft" d="M25 39 l5 5 l9 -9 M54 8 v10 M49 13 h10 M10 10 v7 M6.5 13.5 h7 M56 30 v5 M53.5 32.5 h5"/>',
+  // Besen und Eimer mit Schaum = du bist dran
+  broom: '<path d="M40 4 L27 33"/><path d="M21 30 L33 35 L28 56 L8 47 Z"/><path class="art-soft" d="M14 45 l-2 5 M19 47 l-2 6 M24 49 l-1 6 M16 39 l12 5"/><path d="M38 38 H58 L55 56 H41 Z"/><path class="art-soft" d="M40 38 q2 -5 6 -3 q3 -5 7 0 q4 -1 4 3 M50 28 a2 2 0 1 0 0.1 0 M56 24 a1.5 1.5 0 1 0 0.1 0"/>',
   // Einkaufstüte mit Baguette
   bag: '<path d="M14 24 H50 L46 56 H18 Z M24 24 v-4 a8 8 0 0 1 16 0 v4"/><path class="art-soft" d="M42 26 L52 8 l4 2 L46 28"/>',
 };

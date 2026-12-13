@@ -1593,3 +1593,12 @@ body.syncing main > .tab { display: none; }
 /* Kölle-Konfetti */
 .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 1000; overflow: hidden; }
 .confetti i { position: absolute; width: 8px; height: 12px; border-radius: 2px; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12); }
+
+/* Putzplan: Zeichnungen statt Emojis (frei = Sofa, erledigt = blanker Eimer, dran = Besen + Eimer) */
+.hero > .art-spot { display: block; width: 72px; height: 72px; margin: 0 auto 6px; animation: art-pop 0.4s var(--ease) both; }
+.hero.plus > .art-spot, .hero.minus > .art-spot { color: #fff; }
+.hero.plus > .art-spot .art-soft { opacity: 0.75; }
+.hero-note { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
+.hero.even .hero-label { font-family: var(--font-display); font-stretch: 112%; font-weight: 800; font-size: 1.35rem; color: var(--brand); }
+.banner-icon .art-spot { display: block; width: 40px; height: 40px; }
+@media (prefers-reduced-motion: reduce) { .hero > .art-spot { animation: none; } }
