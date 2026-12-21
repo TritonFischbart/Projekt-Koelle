@@ -1,3 +1,4 @@
 {
-  "enabledMcpjsonServers": ["chatgpt"]
+  "enabledMcpjsonServers": ["chatgpt"],
+  "advisorModel": "opus"
 }
