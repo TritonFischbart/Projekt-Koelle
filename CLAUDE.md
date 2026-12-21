@@ -613,6 +613,7 @@ Claude entscheidet das und sagt es ihm zu Beginn in einem Satz.
   Screenshots prüfen. Das Ergebnis prüft das Hauptmodell kurz, bevor es übernommen wird.
 - Arbeitet Lukas selbst mit Sonnet an etwas, das Denkarbeit braucht: kurz darauf hinweisen („Dafür lieber Opus“).
 - Bei langen Sitzungen mit Themenwechsel: vorschlagen, eine neue Sitzung zu starten (spart Limit).
+- **Opus als Berater (`/advisor`, seit 21. Dez. 2026):** In `.claude/settings.json` ist `"advisorModel": "opus"` gesetzt. Arbeitet die Sitzung mit Sonnet, fragt Claude an wichtigen Stellen (Plan, wiederkehrender Fehler, Abschlussprüfung) selbst Opus um Rat. Für Routine-Sitzungen daher Sonnet als Hauptmodell empfehlen; Opus als Hauptmodell bleibt für echte Denkarbeit. Ausschalten: `/advisor off`.
 
 **Werkzeuge** (offizielle Plugins von Anthropic, einmal pro Konto installieren – Lukas tippt den Befehl in
 Claude Code, Claude erklärt Schritt für Schritt):
