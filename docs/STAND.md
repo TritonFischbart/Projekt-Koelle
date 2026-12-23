@@ -2,7 +2,7 @@
 
 Stand: **13. Dez. 2026** (Version 77). Diese Datei sammelt alles Offene an einem Ort.
 Künftige Sitzungen: hier nachsehen, erledigte Punkte abhaken, Neues ergänzen.
-Ausführliche Details zu jeder Funktion stehen in `CLAUDE.md`.
+Ausführliche Details zu jeder Funktion stehen in [`FUNKTIONEN.md`](FUNKTIONEN.md).
 
 ## ✅ Erledigt (zuletzt)
 
