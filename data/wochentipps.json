@@ -1,114 +1,111 @@
 {
-  "updated": "2026-12-21",
-  "from": "2026-12-21",
-  "to": "2026-12-27",
+  "updated": "2026-12-28",
+  "from": "2026-12-28",
+  "to": "2027-01-03",
   "tips": [
     {
-      "emoji": "🎄",
-      "title": "Ehrenfelder Weihnachtsmarkt",
-      "date": "2026-12-21",
-      "dateTo": "2026-12-23",
-      "time": "bis 23.12.",
-      "place": "Bumann & Sohn, Ehrenfeld",
-      "text": "Glühwein, Streetfood, lokale Stände und Live-Musik auf dem Außengelände. Eintritt frei. Zeiten vorher beim Veranstalter prüfen.",
-      "url": "https://www.koeln.de/?p=189729",
-      "tags": [
-        "weihnachtsmarkt",
-        "markt",
-        "kostenlos",
-        "live",
-        "veedel"
-      ]
-    },
-    {
-      "emoji": "🍷",
-      "title": "X-Mas Wintergarten im Herbrand's",
-      "date": "2026-12-21",
-      "dateTo": "2026-12-23",
-      "time": "bis 23.12.",
-      "place": "Herbrand's, Herbrandstraße 21",
-      "text": "Alternativer Weihnachtsmarkt im Garten des Herbrand's, gemütlich mit Glühwein und Essen.",
-      "url": "https://www.koeln.de/weihnachten/ll/alternative-weihnachtsmaerkte/",
-      "tags": [
-        "weihnachtsmarkt",
-        "markt",
-        "fest",
-        "veedel"
-      ]
-    },
-    {
-      "emoji": "🎄",
-      "title": "Weihnachtsmarkt Köln-West",
-      "date": "2026-12-21",
-      "dateTo": "2026-12-23",
-      "time": "bis 23.12.",
-      "place": "Köln-Ehrenfeld",
-      "text": "Stadtteil-Weihnachtsmarkt mit Ständen und Glühwein. Letzte Tage, am 24.12. ist Schluss.",
-      "url": "https://www.koeln.de/?p=187606",
-      "tags": [
-        "weihnachtsmarkt",
-        "markt",
-        "veedel"
-      ]
-    },
-    {
-      "emoji": "🍬",
-      "title": "Supercandy Pop-Up Museum",
-      "date": "2026-12-21",
-      "dateTo": "2027-01-06",
-      "time": "",
-      "place": "Ehrenfeld",
-      "text": "Bunte Mitmach-Ausstellung rund ums Thema Süßes. Gut für Kinder und Fotos.",
-      "url": "https://www.mvp.de/nordrhein-westfalen/veranstaltungen/supercandy-koeln-ehrenfeld-supercandy-pop-up-museum/",
+      "emoji": "🧊",
+      "title": "Polarwelten – Ausstellung",
+      "date": "2026-12-28",
+      "dateTo": "2027-04-11",
+      "time": "Di–Mi 10–19, Do–Sa 10–20, So 10–18 Uhr",
+      "place": "Oskar-Jäger-Straße 99, Ehrenfeld",
+      "text": "Gletscher, Eisberge und Polartiere als große Licht- und Klangshow (ca. 25 Minuten). Läuft bis 11. April 2027. Tickets mit Zeitfenster.",
+      "url": "https://www.koeln.de/veranstaltungen/polarwelten/",
       "tags": [
         "ausstellung",
         "kunst",
-        "kinder",
-        "familie"
-      ]
-    },
-    {
-      "emoji": "🎭",
-      "title": "Berühmt – ein Theatersolo",
-      "date": "2026-12-22",
-      "time": "19:30",
-      "place": "Theater&Ehrenfeld, Platenstraße 32",
-      "text": "Ein Theater-Solo im Theater&Ehrenfeld. Tickets ab 34,90 €.",
-      "url": "https://www.koeln.de/veranstaltungsort/theater-ehrenfeld/seite/3/",
-      "tags": [
-        "theater",
-        "solo",
-        "kultur"
-      ]
-    },
-    {
-      "emoji": "🎭",
-      "title": "Ein Weihnachtsmärchen (Mr. Scrooge)",
-      "date": "2026-12-26",
-      "time": "15:00",
-      "place": "KKT, Grüner Weg 5",
-      "text": "Kindertheater: Mr. Scrooge und eine Weihnachtsnacht voller Geister. Ab 5 Jahren, dauert gut eine Stunde.",
-      "url": "https://www.koeln.de/event/ein-weihnachtsmaerchen/2026-12-26/",
-      "tags": [
-        "theater",
-        "kinder",
         "familie",
-        "weihnachten"
+        "kinder",
+        "veedel"
       ]
     },
     {
-      "emoji": "🕺",
-      "title": "One More Time X-MAS",
-      "date": "2026-12-26",
-      "time": "",
-      "place": "Club Bahnhof Ehrenfeld",
-      "text": "Weihnachtsparty mit 2000er- und Club-Hits. Uhrzeit bitte auf der Club-Seite prüfen.",
-      "url": "https://www.clubbahnhofehrenfeld.de/events",
+      "emoji": "👻",
+      "title": "2:22 – Eine Geistergeschichte",
+      "date": "2027-01-05",
+      "dateTo": "2027-01-06",
+      "time": "19:30 Uhr",
+      "place": "Theater Ehrenfeld, Platenstraße 32",
+      "text": "Gruselig-spannendes Theaterstück. Am 5. und 6. Januar um 19:30 Uhr (ab 34,90 €).",
+      "url": "https://www.koeln.de/event/222-eine-geistergeschichte-2/",
+      "tags": [
+        "theater",
+        "veedel"
+      ]
+    },
+    {
+      "emoji": "🥕",
+      "title": "Wochenmarkt Neptunplatz",
+      "date": "2026-12-31",
+      "time": "Fr 7–14 Uhr",
+      "place": "Neptunplatz, Ehrenfeld",
+      "text": "Der Markt ist jeden Freitag. Rund um Silvester/Neujahr kann er vorverlegt sein – auf der Seite der Stadt Köln nachsehen.",
+      "url": "https://www.stadt-koeln.de/wirtschaft/maerkte/wochenmaerkte/ehrenfeld-neptunplatz",
+      "tags": [
+        "markt",
+        "veedel"
+      ]
+    },
+    {
+      "emoji": "🎉",
+      "title": "Silvester-Party im Herbrand's",
+      "date": "2026-12-31",
+      "time": "ab 21 Uhr",
+      "place": "Herbrand's, Herbrandstraße 21",
+      "text": "XXL-Party auf zwei Floors: Dance Classics und 80er-Hits. Tickets ab 25 €.",
+      "url": "https://herbrands.ticket.io/",
       "tags": [
         "party",
-        "tanzen",
-        "club",
-        "weihnachten"
+        "silvester",
+        "veedel"
+      ]
+    },
+    {
+      "emoji": "🪩",
+      "title": "Silvester: „Liberté, Egalité, Beyoncé“",
+      "date": "2026-12-31",
+      "time": "Uhrzeit beim Veranstalter prüfen",
+      "place": "Bumann & Sohn, Ehrenfeld",
+      "text": "R'n'B, Afrobeats und Pop zum Mitsingen, DJ Meskla.",
+      "url": "https://koeln.mitvergnuegen.com/2026/silvester-partys/",
+      "tags": [
+        "party",
+        "silvester",
+        "veedel"
+      ]
+    },
+    {
+      "emoji": "🎸",
+      "title": "Silvester im Sonic Ballroom",
+      "date": "2026-12-31",
+      "time": "Uhrzeit beim Veranstalter prüfen",
+      "place": "Sonic Ballroom, Oskar-Jäger-Straße 190",
+      "text": "Erst ein Rock-Konzert, danach Party mit freiem Eintritt (laut Bericht von „mit Vergnügen“, Datum bitte beim Club prüfen).",
+      "url": "https://koeln.mitvergnuegen.com/2026/silvester-partys/",
+      "tags": [
+        "konzert",
+        "band",
+        "live",
+        "party",
+        "silvester",
+        "kostenlos",
+        "rock"
+      ]
+    },
+    {
+      "emoji": "🥂",
+      "title": "New Year's Eve im Artheater",
+      "date": "2027-01-01",
+      "time": "Uhrzeit beim Veranstalter prüfen",
+      "place": "Artheater, Ehrenfeld",
+      "text": "Party ins neue Jahr, laut Eventliste kostenlos. Genaue Zeit bitte beim Artheater prüfen.",
+      "url": "https://wullup.com/events/koeln/silvester",
+      "tags": [
+        "party",
+        "silvester",
+        "kostenlos",
+        "veedel"
       ]
     }
   ]
